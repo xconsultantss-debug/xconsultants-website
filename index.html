@@ -33,7 +33,6 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":["AccountingService","ProfessionalService"],"@id":"https://xconsultants.co.uk/#org","name":"X Consultants","alternateName":"X Consultants UK","url":"https://xconsultants.co.uk/","logo":"https://xconsultants.co.uk/og-image.png","image":"https://xconsultants.co.uk/og-image.png","email":"contact@xconsultants.co.uk","slogan":"Clarity in Numbers. Confidence in Growth.","description":"Tax and business consultants in Reading, UK. Accountancy, VAT, corporation tax, self assessment, payroll and business advisory for directors, sole traders and SMEs.","address":{"@type":"PostalAddress","addressLocality":"Reading","addressRegion":"Berkshire","addressCountry":"GB"},"areaServed":[{"@type":"City","name":"Reading"},{"@type":"City","name":"Wokingham"},{"@type":"City","name":"Maidenhead"},{"@type":"City","name":"Bracknell"},{"@type":"City","name":"Slough"},{"@type":"City","name":"Henley-on-Thames"},{"@type":"AdministrativeArea","name":"Berkshire"},{"@type":"AdministrativeArea","name":"Thames Valley"},{"@type":"Country","name":"United Kingdom"}],"geo":{"@type":"GeoCoordinates","latitude":51.4543,"longitude":-0.9781},"contactPoint":{"@type":"ContactPoint","email":"contact@xconsultants.co.uk","contactType":"customer service","areaServed":"GB","availableLanguage":"English"},"sameAs":["https://x.com/Xconsultantss","https://www.facebook.com/profile.php?id=61577419919869","https://www.instagram.com/xconsultants/"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},"priceRange":"££","foundingDate":"2026-01","foundingLocation":{"@type":"Place","name":"Reading, Berkshire, UK"},"knowsAbout":["UK tax","VAT","Corporation tax","Self assessment","Bookkeeping","Payroll","Company formation","Capital gains tax","Stamp duty","Making Tax Digital","Dividend tax","IR35","Taxi driver tax"],"keywords":"accountants Reading, tax consultant Berkshire, bookkeeping, VAT, self assessment, corporation tax","hasOfferCatalog":{"@type":"OfferCatalog","name":"Accountancy Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"VAT Services","description":"VAT registration, scheme selection and MTD-compliant quarterly filings."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bookkeeping","description":"Cloud-native ledger management on Xero, QuickBooks or FreeAgent."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Year End Accounts","description":"Statutory accounts preparation and filing under FRS 102/105."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Self Assessment","description":"Personal tax returns and strategic planning."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corporation Tax","description":"CT600 preparation and marginal relief optimisation."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Payroll & CIS","description":"RTI-compliant payroll, pensions and CIS returns."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Company Formation","description":"Incorporation and tax-efficient structuring."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Taxi Driver Accounting","description":"Specialist support for Uber, Bolt and private hire drivers."}}]}},
-{"@type":"BreadcrumbList","@id":"https://xconsultants.co.uk/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xconsultants.co.uk/"},{"@type":"ListItem","position":2,"name":"Services","item":"https://xconsultants.co.uk/services"},{"@type":"ListItem","position":3,"name":"Tax Calculators","item":"https://xconsultants.co.uk/tools"},{"@type":"ListItem","position":4,"name":"Knowledge Hub","item":"https://xconsultants.co.uk/knowledge"},{"@type":"ListItem","position":5,"name":"About","item":"https://xconsultants.co.uk/about"},{"@type":"ListItem","position":6,"name":"Contact","item":"https://xconsultants.co.uk/contact"}]},
 {"@type":"WebSite","@id":"https://xconsultants.co.uk/#website","url":"https://xconsultants.co.uk/","name":"X Consultants","publisher":{"@id":"https://xconsultants.co.uk/#org"},"inLanguage":"en-GB","speakable":{"@type":"SpeakableSpecification","cssSelector":["#keyfacts",".faq-q",".faq-a"]}},
 {"@type":"FAQPage","@id":"https://xconsultants.co.uk/#faq","mainEntity":[
 {"@type":"Question","name":"How much is corporation tax in the UK for 2026/27?","acceptedAnswer":{"@type":"Answer","text":"The small profits rate is 19% on profits up to £50,000 and the main rate is 25% from £250,000. Profits between £50,000 and £250,000 receive marginal relief, creating an effective rate of 26.5% on that band."}},
@@ -52,6 +51,61 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B72E7'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
 <style>
+/* ============ GUIDE / ARTICLE PAGES ============ */
+.g-hero{padding:calc(var(--nav-h) + clamp(22px,4vw,46px)) 0 clamp(10px,1.6vw,18px)}
+.g-crumb{font-size:12px;color:var(--muted-2);letter-spacing:.04em;margin-bottom:16px}
+.g-crumb a{color:var(--muted);text-decoration:none}
+.g-crumb a:hover{color:var(--blue)}
+.g-crumb span{opacity:.5;margin:0 7px}
+.g-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.g-meta b{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(65,173,236,.25);border-radius:var(--pill);padding:5px 12px}
+.g-meta i{font-style:normal;font-size:12px;color:var(--muted-2)}
+.g-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:46px;align-items:start}
+.g-body{max-width:760px;min-width:0}
+.g-body h2{font-family:var(--serif);font-size:clamp(23px,3vw,31px);font-weight:500;letter-spacing:-.01em;margin:42px 0 14px;color:var(--txt)}
+.g-body h3{font-size:17px;font-weight:600;margin:28px 0 10px;color:var(--txt)}
+.g-body p{color:var(--muted);margin:0 0 15px;line-height:1.8;font-size:15.5px}
+.g-body p.g-lead{font-size:18px;line-height:1.72;color:var(--txt);margin-bottom:22px}
+.g-body a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(65,173,236,.3)}
+.g-body a:hover{border-bottom-color:var(--blue)}
+.g-body strong{color:var(--txt);font-weight:600}
+ul.g-list,ol.g-list{margin:0 0 18px;padding-left:20px}
+ul.g-list li,ol.g-list li{color:var(--muted);line-height:1.75;margin-bottom:9px;font-size:15.5px}
+.g-note{background:var(--glass);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:var(--rad-sm);padding:15px 18px;margin:22px 0;font-size:14.5px!important}
+.g-formula{background:rgba(65,173,236,.08);border:1px solid rgba(65,173,236,.22);border-radius:var(--rad-sm);padding:15px 18px;margin:18px 0;text-align:center;font-family:var(--serif);font-size:17px!important;color:var(--txt)!important}
+.g-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+.g-table th{text-align:left;padding:11px 13px;background:var(--glass-2);border-bottom:1px solid var(--line-2);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.g-table td{padding:11px 13px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+.g-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-table tr:last-child td{border-bottom:none}
+.g-table td strong{color:var(--txt)}
+.g-faq{margin-top:46px}
+.g-faq details{border:1px solid var(--line);border-radius:var(--rad-sm);background:var(--glass);margin-bottom:10px;overflow:hidden}
+.g-faq summary{padding:15px 18px;cursor:pointer;font-weight:600;color:var(--txt);font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.g-faq summary::-webkit-details-marker{display:none}
+.g-faq summary::after{content:'+';color:var(--blue);font-size:19px;flex:none;transition:transform .25s var(--ease)}
+.g-faq details[open] summary::after{transform:rotate(45deg)}
+.g-faq .g-ans{padding:0 18px 16px;color:var(--muted-2);line-height:1.75;font-size:14.5px}
+.g-cta{background:var(--grad);border-radius:var(--rad);padding:30px 28px;margin:46px 0 0;text-align:center}
+.g-cta h3{font-family:var(--serif);font-size:clamp(21px,2.6vw,27px);font-weight:500;color:#fff;margin-bottom:9px}
+.g-cta p{color:rgba(255,255,255,.88)!important;margin:0 auto 20px!important;max-width:470px;font-size:15px!important}
+.g-side{position:sticky;top:calc(var(--nav-h) + 20px)}
+.g-card{background:var(--glass);border:1px solid var(--line);border-radius:var(--rad-sm);padding:19px;margin-bottom:16px}
+.g-card h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:13px}
+.g-card a{display:block;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.5;padding:8px 0;border-bottom:1px solid var(--line)}
+.g-card a:last-child{border-bottom:none}
+.g-card a:hover{color:var(--blue)}
+.g-toolbtn{display:flex;align-items:center;gap:11px;background:var(--glass-2);border:1px solid var(--line-2);border-radius:var(--rad-sm);padding:13px 15px;text-decoration:none;color:var(--txt);font-size:14px;font-weight:600;transition:border-color .2s var(--ease)}
+.g-toolbtn:hover{border-color:var(--blue)}
+.g-index{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.g-item{display:block;background:var(--glass);border:1px solid var(--line);border-radius:var(--rad);padding:23px;text-decoration:none;transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.g-item:hover{transform:translateY(-4px);border-color:var(--line-2)}
+.g-item b{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.g-item h3{font-family:var(--serif);font-size:20px;font-weight:500;color:var(--txt);margin:11px 0 9px;line-height:1.3}
+.g-item p{color:var(--muted-2);font-size:14px;line-height:1.65;margin:0}
+.g-item .g-read{display:block;margin-top:14px;font-size:12px;color:var(--muted-2)}
+@media(max-width:940px){.g-wrap{grid-template-columns:1fr;gap:34px}.g-side{position:static}}
+@media(max-width:560px){.g-table{font-size:13px}.g-table th,.g-table td{padding:9px 9px}}
 /* ============ DESIGN TOKENS ============ */
 :root{
   --ink:#0A1322; --ink-2:#0D1830; --ink-3:#111F3C;
@@ -1185,28 +1239,21 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
 <!-- ================= KNOWLEDGE ================= -->
 <section class="page" data-page="knowledge">
-  <div class="page-hero wrap">
+  <div class="page-hero wrap tools-hero">
     <span class="eyebrow">Intellectual Capital</span>
-    <h1 class="display" style="font-size:clamp(42px,7vw,92px)">Insights &amp; <em>Briefs.</em></h1>
-    <p class="lead">Analytical precision regarding UK fiscal change and corporate architecture.</p>
+    <h1 class="display" style="font-size:clamp(30px,5vw,52px)">UK Tax <em>Guides.</em></h1>
+    <p class="lead">In-depth, plainly written guides to UK tax for 2026/27 &mdash; driver tax, corporation tax, dividends, self assessment and more. Free, and updated as the rules change.</p>
   </div>
   <div class="wrap">
-    <div class="rv" data-stagger id="articleList">
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-pie"/></svg></span><span class="date">Jun 2026</span><div><h3>Dividend tax just rose to 10.75% — your extraction model needs a rethink</h3><p>The 2026/27 basic and higher dividend rates climbed two points. We model the new optimal salary/dividend blend for single-director companies.</p><div class="more"><p>From 6 April 2026 the basic dividend rate is 10.75% and the higher rate 35.75%, while the £500 allowance stays frozen. For a director taking £40,000 in dividends above a £12,570 salary, that is roughly £800 more tax than last year.</p><p>The optimal blend now leans harder on pension contributions and, for some, retaining profit at corporate rates. Model your own position with our <a href="/tools/dividend" style="color:var(--blue)" onclick="event.stopPropagation()">Dividend Tax calculator</a>, or ask us to re-run your extraction plan.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Director's Brief</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-clipboard"/></svg></span><span class="date">May 2026</span><div><h3>MTD for Income Tax: the April 2026 go-live, one month in</h3><p>Quarterly digital reporting is now live for sole traders and landlords over £50k. What the first filing cycle taught our clients.</p><div class="more"><p>Sole traders and landlords with qualifying income over £50,000 must now keep digital records and file quarterly updates. The first cumulative submissions are due 7 August 2026 — and HMRC's penalty points regime applies.</p><p>Our cloud bookkeeping clients were compliant from day one. If you are still on spreadsheets, the catch-up window before your first deadline is short — <a href="/contact" style="color:var(--blue)" onclick="event.stopPropagation()">talk to us</a> about a fast migration.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Compliance</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-trend"/></svg></span><span class="date">Apr 2026</span><div><h3>BADR at 18%: exit timing after the April rise</h3><p>Business Asset Disposal Relief has stepped up again. We quantify the impact on sale proceeds and the case for planning ahead.</p><div class="more"><p>Business Asset Disposal Relief climbed from 14% to 18% on 6 April 2026 — the second step of the announced rises. On a £1m qualifying gain, that is £40,000 more tax than a disposal completed in 2025/26.</p><p>The £1m lifetime limit remains. If a sale is on your horizon, structuring and timing reviews matter more than ever — estimate the liability with our <a href="/tools/cgt" style="color:var(--blue)" onclick="event.stopPropagation()">Capital Gains calculator</a>.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Exit Planning</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-pin"/></svg></span><span class="date">Mar 2026</span><div><h3>Scotland's new 48% top rate — cross-border planning notes</h3><p>The 2026/27 Scottish Budget added pressure at the top. Residence, relocation and pension levers examined.</p><div class="more"><p>The 2026/27 Scottish Budget pushed the top rate to 48% above £125,140, with six bands now in play. A £160,000 earner in Scotland pays materially more than in the rest of the UK.</p><p>Residence is determined by where you live, not where you work — but pensions, dividend income (UK-wide rates) and incorporation all change the calculus. Compare both regimes in our <a href="/tools/salary" style="color:var(--blue)" onclick="event.stopPropagation()">Salary calculator</a> with the Scottish toggle.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Personal Tax</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-coins"/></svg></span><span class="date">Jun 2026</span><div><h3>Take-home pay on a £50,000 salary in 2026/27</h3><p>What £50k actually puts in your pocket after income tax, National Insurance and pension — and the levers that change it.</p><div class="more"><p>On a £50,000 salary with no pension contributions, you pay roughly £7,486 income tax and £2,994 employee National Insurance in 2026/27, leaving take-home pay of about £39,520 — £3,293 a month.</p><p>Salary-sacrifice pension contributions, the marriage allowance and student loan plans all shift the number. Check your exact figure in seconds with our <a href="/tools/salary" style="color:var(--blue)" onclick="event.stopPropagation()">salary take-home calculator</a>.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Personal Tax</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-rocket"/></svg></span><span class="date">May 2026</span><div><h3>Limited company vs sole trader in 2026: which saves more tax?</h3><p>The April dividend rises moved the crossover point. We run the numbers at £30k, £50k and £80k of profit.</p><div class="more"><p>At lower profits, sole trader simplicity often wins: Class 4 NI at 6% is now relatively gentle. As profits grow, a limited company still wins through the 19% small profits rate and timing flexibility — but the new 10.75%/35.75% dividend rates have narrowed the gap.</p><p>Liability protection, credibility and pension funding matter too. We model both routes for you as part of <a href="/services" style="color:var(--blue)" onclick="event.stopPropagation()">company formation advice</a>.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Structuring</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-home"/></svg></span><span class="date">Apr 2026</span><div><h3>First-time buyer stamp duty in 2026: the £300,000 nil-rate band</h3><p>What first-time buyers pay in SDLT, when relief disappears, and how joint purchases are treated.</p><div class="more"><p>First-time buyers pay no stamp duty up to £300,000 and 5% on the portion to £500,000. Above £500,000 the relief vanishes entirely and standard bands apply — a sharp cliff edge worth planning around.</p><p>Buying jointly? Every purchaser must be a first-time buyer to qualify. Estimate your bill with our <a href="/tools/sdlt" style="color:var(--blue)" onclick="event.stopPropagation()">stamp duty calculator</a>.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Property</span></div>
-      <div class="article"><span class="thumb"><svg class="ico" style="width:28px;height:28px"><use href="#i-building"/></svg></span><span class="date">Feb 2026</span><div><h3>Marginal relief: the 26.5% trap between £50k and £250k</h3><p>Most directors don't realise profits in the marginal band suffer an effective 26.5%. Three legitimate mitigation routes.</p><div class="more"><p>Corporation tax looks like 19% or 25%, but every pound of profit between £50,000 and £250,000 effectively suffers 26.5% — higher than the main rate itself.</p><p>Pension contributions, capital allowances and timing of income can pull profits out of the marginal band. See your effective rate in our <a href="/tools/corp" style="color:var(--blue)" onclick="event.stopPropagation()">Corporation Tax calculator</a>, then ask us about mitigation.</p></div><span class="hint">Read the brief ↓</span></div><span class="tag">Corporation Tax</span></div>
+    <div class="rv g-index" data-stagger id="articleList"></div>
     </div>
 
     <section style="padding-bottom:0"><div class="cta-banner rv-scale">
       <span class="eyebrow" style="position:relative">The Director's Circular</span>
       <h2 class="title" style="margin-top:18px">Analytical precision,<br><em>distributed monthly.</em></h2>
       <p class="lead">UK fiscal change and corporate architecture, decoded for owners and directors. No noise — one brief, once a month.</p>
-      <form id="circForm" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative">
+      <form id="circForm" name="circular" method="POST" data-netlify="true" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative">
+        <input type="hidden" name="form-name" value="circular">
         <input type="email" required placeholder="director@company.co.uk" style="background:rgba(255,255,255,.07);border:1px solid var(--line-2);border-radius:980px;padding:13px 22px;font-size:14px;color:var(--txt);outline:none;min-width:min(300px,80vw)">
         <button class="btn btn-primary" type="submit">Request Circular</button>
       </form>
@@ -1359,6 +1406,8 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 </section>
 </main>
 
+<section class="page" data-page="guide"><div id="guideBody"></div></section>
+
 <section class="page" data-page="salarylp">
   <div class="wrap" id="salaryLpBody"></div>
 </section>
@@ -1464,14 +1513,706 @@ const META={
   home:['X Consultants | Tax & Business Consultants in Reading, UK','Tax and business consultants in Reading. Expert accountancy, VAT, corporation tax, self assessment and free 2026/27 UK tax calculators for directors, sole traders and SMEs.'],
   services:['Accountancy Services in Reading | VAT, Bookkeeping, Year End Accounts & Payroll','VAT registration and MTD filings, cloud bookkeeping, year end accounts, self assessment, corporation tax, payroll, CIS and company formation - fixed monthly fees from a Reading-based tax and business consultancy.'],
   tools:['Free UK Tax Calculators 2026/27 | Salary, VAT, Corporation Tax, Dividend & More','Eight free UK tax calculators updated for 2026/27: salary take-home pay, VAT, corporation tax with marginal relief, dividend tax, self assessment, taxi driver tax, capital gains and stamp duty.'],
-  knowledge:['UK Tax Insights & Briefs | X Consultants Knowledge Hub','Expert analysis of UK fiscal change: 2026/27 dividend tax rises, Making Tax Digital, BADR, Scottish income tax and corporation tax marginal relief - from Reading-based tax consultants.'],
+  knowledge:['UK Tax Guides 2026/27 | Free, In-Depth Guides from X Consultants','Free in-depth UK tax guides for 2026/27: taxi and Uber driver tax returns, corporation tax marginal relief, dividend tax, self assessment, Making Tax Digital, BADR and stamp duty.'],
   about:['About X Consultants | Tax & Business Consultants in Reading, Berkshire','Meet X Consultants: a new practice founded in Reading in 2026, serving UK directors, sole traders, landlords and SMEs.'],
   contact:['Contact X Consultants | Book a Free Tax Consultation in Reading','Book a private consultation. Email contact@xconsultants.co.uk - a reply within one working day. Reading, Berkshire, UK.'],
   login:['Client Portal Login | X Consultants','Secure client portal for X Consultants clients: documents, enquiries and engagement details.'],
   portal:['Your Dashboard | X Consultants Client Portal','Secure client dashboard.'],
   privacy:['Privacy & Cookie Notice | X Consultants','How X Consultants collects, uses and protects your personal information, and how we use cookies and Google Analytics. Your rights under UK GDPR.'],
+  guide:['UK Tax Guides | X Consultants','In-depth guides to UK tax for 2026/27: taxi and Uber driver tax, corporation tax marginal relief, dividend tax, self assessment and Making Tax Digital.'],
   salarylp:['UK Salary After Tax Calculator 2026/27 | X Consultants','Work out take-home pay on any UK salary for the 2026/27 tax year, after income tax and National Insurance.']
 };
+/* ============================================================
+   GUIDES — long-form articles, one indexable URL each
+   /knowledge/<slug>
+============================================================ */
+const GUIDES={
+
+'taxi-driver-tax-return':{
+t:'Taxi Driver Tax Return 2026/27 | Tax, Expenses & Deadlines',
+d:'A complete guide to the taxi driver tax return for 2026/27. How much tax private hire and Uber drivers pay, every expense you can claim, mileage vs actual costs, deadlines and penalties.',
+tag:'Drivers', dateLabel:'November 2026', iso:'2026-11-28', read:'10 min read',
+h1:'The taxi driver <em>tax return.</em>',
+kicker:'Everything a private hire or Uber driver needs to file correctly for 2026/27 — and claim what you are owed.',
+body:`
+<p class="g-lead">If you drive a taxi, a private hire car, or for Uber, Bolt or Uber Eats, HMRC treats you as self-employed. That means you file a Self Assessment tax return each year and pay tax on your <strong>profit</strong> — not on the fares that land in your account.</p>
+<p>That distinction is where most drivers lose money. A driver taking £42,000 in fares does not pay tax on £42,000. After legitimate costs, the taxable figure is often closer to £26,000 — and the tax bill roughly halves. This guide covers exactly what you owe, what you can deduct, and how to get it right.</p>
+
+<h2>How much tax does a taxi driver actually pay?</h2>
+<p>You pay two things on your profit: income tax and Class 4 National Insurance. For 2026/27:</p>
+<table class="g-table">
+<thead><tr><th>Band</th><th>Profit</th><th>Income tax</th><th>Class 4 NI</th></tr></thead>
+<tbody>
+<tr><td>Personal allowance</td><td>Up to £12,570</td><td>0%</td><td>0%</td></tr>
+<tr><td>Basic rate</td><td>£12,570 – £50,270</td><td>20%</td><td>6%</td></tr>
+<tr><td>Higher rate</td><td>£50,270 – £125,140</td><td>40%</td><td>2%</td></tr>
+<tr><td>Additional rate</td><td>Over £125,140</td><td>45%</td><td>2%</td></tr>
+</tbody></table>
+<p>So in the basic rate band every extra £100 of profit costs you £26 in tax and NI. Every £100 of genuine expense you forget to claim costs you £26.</p>
+
+<h3>A worked example</h3>
+<p>Take a full-time private hire driver with £42,000 of gross fares and bonuses, and typical running costs:</p>
+<table class="g-table">
+<tbody>
+<tr><td>Gross fares and bonuses</td><td class="num">£42,000</td></tr>
+<tr><td>Fuel</td><td class="num">−£4,800</td></tr>
+<tr><td>Platform commission</td><td class="num">−£6,300</td></tr>
+<tr><td>Insurance and licensing</td><td class="num">−£2,200</td></tr>
+<tr><td>Maintenance and repairs</td><td class="num">−£1,500</td></tr>
+<tr><td>Phone and sundries</td><td class="num">−£600</td></tr>
+<tr><td><strong>Taxable profit</strong></td><td class="num"><strong>£26,600</strong></td></tr>
+<tr><td>Income tax</td><td class="num">−£2,806</td></tr>
+<tr><td>Class 4 NI</td><td class="num">−£842</td></tr>
+<tr><td><strong>Take-home</strong></td><td class="num"><strong>£22,952</strong></td></tr>
+</tbody></table>
+<p>Tax and NI come to £3,648 — about 8.7% of turnover. A driver who declared the full £42,000 with no expenses at all would pay <strong>£7,652</strong>. Keeping proper records is worth just over £4,000 a year to this driver.</p>
+
+<h2>Mileage method or actual costs?</h2>
+<p>You can claim vehicle running costs one of two ways. You must pick one per vehicle and stick with it for as long as you own that vehicle.</p>
+<h3>1. Simplified mileage</h3>
+<p>Claim a flat rate per business mile instead of tracking every receipt: <strong>55p per mile for the first 10,000 business miles, then 25p</strong>. A driver covering 25,000 business miles claims £5,500 + £3,750 = <strong>£9,250</strong>.</p>
+<p>This covers fuel, servicing, insurance, repairs and depreciation. You cannot also claim those separately — but you <em>can</em> still claim platform commission, licensing, your phone and other non-vehicle costs on top.</p>
+<h3>2. Actual costs</h3>
+<p>Add up what you genuinely spent and claim the business proportion. If 80% of your mileage is business, claim 80% of fuel, insurance, servicing and so on.</p>
+<h3>Which wins?</h3>
+<p>As a rule: <strong>high mileage in a cheap, economical car favours the mileage method. Lower mileage in an expensive vehicle favours actual costs.</strong> In the example above, actual costs gave £15,400 of deductions versus £9,250 on mileage — actual costs won comfortably. For a driver in a second-hand hybrid doing 30,000 miles, the answer often flips.</p>
+<p>Run both through the <a href="/tools/taxi">taxi driver tax calculator</a> before you decide — it switches between the two methods instantly.</p>
+
+<h2>Every expense a taxi driver can claim</h2>
+<p>These are allowable where the cost is wholly and exclusively for your driving work. Where there is private use, claim the business share only.</p>
+<ul class="g-list">
+<li><strong>Fuel or charging</strong> — business proportion</li>
+<li><strong>Platform commission and service fees</strong> — Uber, Bolt, Free Now, Addison Lee</li>
+<li><strong>Vehicle insurance</strong> — hire and reward cover</li>
+<li><strong>Private hire or hackney licence</strong> — driver and vehicle licence fees</li>
+<li><strong>MOT, servicing, tyres, repairs and valeting</strong></li>
+<li><strong>Vehicle lease or rental payments</strong>, or capital allowances if you own the car</li>
+<li><strong>Breakdown cover</strong></li>
+<li><strong>Mobile phone and data</strong> — business proportion</li>
+<li><strong>Dashcam, phone mount, sat-nav, card reader</strong></li>
+<li><strong>Water, sweets and cleaning supplies</strong> provided to passengers</li>
+<li><strong>Parking and tolls incurred on jobs</strong> — but never parking fines or speeding tickets</li>
+<li><strong>Accountancy fees and bookkeeping software</strong></li>
+<li><strong>Taxi association or union membership</strong></li>
+<li><strong>Use of home as an office</strong> — a flat £6 a week needs no receipts</li>
+</ul>
+<p class="g-note"><strong>Not allowable:</strong> fines and penalties of any kind, the cost of travelling from home to your first pick-up if you have a regular base, ordinary clothing, and meals while working (HMRC treats those as personal, with narrow exceptions for genuine overnight stays).</p>
+
+<h2>Deadlines and penalties</h2>
+<p>The tax year runs 6 April to 5 April. For the 2026/27 tax year:</p>
+<ul class="g-list">
+<li><strong>5 October 2027</strong> — register for Self Assessment if this is your first year</li>
+<li><strong>31 October 2027</strong> — paper return deadline</li>
+<li><strong>31 January 2028</strong> — online return and payment deadline</li>
+<li><strong>31 January 2028 and 31 July 2028</strong> — payments on account, if your bill exceeds £1,000</li>
+</ul>
+<p>Miss the January deadline and it is an automatic £100 penalty even if you owe nothing. After three months it becomes £10 a day up to £900, then further penalties at six and twelve months, plus interest on unpaid tax.</p>
+<p class="g-note"><strong>Payments on account catch new drivers out.</strong> In your first profitable year you may pay the full year&rsquo;s tax <em>plus</em> half of next year&rsquo;s on the same January date. Budget for roughly 150% of your first bill.</p>
+
+<h2>Making Tax Digital — what changes</h2>
+<p>If your self-employed and property income is over £50,000, Making Tax Digital for Income Tax now applies. You must keep digital records and send HMRC a quarterly update, instead of one return a year. Spreadsheets alone no longer satisfy the rules unless bridged by compatible software. If you are near the threshold, it is worth getting set up before you cross it.</p>
+
+<h2>What to do now</h2>
+<p>Three things make the difference between a stressful January and a quiet one:</p>
+<ol class="g-list">
+<li><strong>Separate your money.</strong> A dedicated bank account for driving income and costs turns bookkeeping from a weekend job into a ten-minute task.</li>
+<li><strong>Put tax aside weekly.</strong> Around 20% of profit for a basic-rate driver. It is far easier than finding a lump sum in January.</li>
+<li><strong>Log your mileage as you go.</strong> Reconstructing a year of journeys in hindsight is the single most common reason drivers under-claim.</li>
+</ol>
+`,
+faqs:[
+['How much tax do taxi drivers pay in the UK?','Taxi drivers pay income tax and Class 4 National Insurance on their profit, not their fares. For 2026/27 there is no tax on the first £12,570, then 20% income tax plus 6% Class 4 NI up to £50,270, and 40% plus 2% above that. A driver with £42,000 of fares and £15,400 of expenses has a £26,600 profit and pays roughly £3,648 in total.'],
+['Can I claim mileage as a taxi driver?','Yes. You can use HMRC simplified mileage at 55p per mile for the first 10,000 business miles and 25p after that, instead of claiming actual vehicle running costs. You must choose one method per vehicle and keep to it while you own that vehicle. Non-vehicle costs such as platform commission and licensing can still be claimed on top.'],
+['Do Uber drivers need to file a tax return?','Yes. Uber, Bolt and Uber Eats drivers are self-employed, so you must register for Self Assessment and file a return for any tax year in which you earned more than £1,000 from driving. Uber does not deduct tax for you.'],
+['When is the taxi driver tax return deadline?','For the 2026/27 tax year, the online Self Assessment deadline is 31 January 2028, with paper returns due by 31 October 2027. If this is your first year you must register by 5 October 2027. Late filing triggers an automatic £100 penalty.'],
+['What expenses can a private hire driver claim?','Fuel, platform commission, hire and reward insurance, licensing fees, servicing, repairs, tyres, MOT, lease or rental payments, breakdown cover, the business share of your mobile phone, dashcams and card readers, passenger refreshments, parking and tolls on jobs, accountancy fees and a flat £6 a week for working from home. Fines and penalties are never allowable.']
+],
+cta:{h:'We file taxi and private hire returns every week.',p:'Fixed fee, no jargon, and we check both expense methods to make sure you claim the larger one. Most drivers recover more than the fee in the first year.',b:'Get a fixed quote'},
+related:['uber-driver-tax','self-assessment-tax-return','sole-trader-vs-limited-company']
+},
+
+'uber-driver-tax':{
+t:'Uber Driver Tax UK 2026/27 | What You Owe, With Examples',
+d:'How Uber, Uber Eats and Bolt drivers are taxed in the UK for 2026/27. Work out tax on your Uber earnings, what to deduct, the VAT question, and how much to set aside each week.',
+tag:'Drivers', dateLabel:'November 2026', iso:'2026-11-28', read:'8 min read',
+h1:'Uber driver tax, <em>explained.</em>',
+kicker:'What Uber, Uber Eats and Bolt drivers actually owe for 2026/27 — and how much to put aside every week.',
+body:`
+<p class="g-lead">Uber does not deduct tax from your earnings. Everything that reaches your account is gross, and it is your job to declare it, claim your costs and pay HMRC. Get the system right once and it takes minutes a week.</p>
+
+<h2>You are self-employed, not employed</h2>
+<p>Whatever your worker-rights status on the platform, for tax purposes you are a sole trader running your own business. That means registering for Self Assessment, filing a return each year, and paying income tax and Class 4 National Insurance on your profit.</p>
+<p>You must register once your gross driving income passes <strong>£1,000 in a tax year</strong> — that is the trading allowance, and it is turnover, not profit. Below it, you need not declare anything.</p>
+
+<h2>What counts as your income</h2>
+<p>Declare the <strong>gross fare</strong> the passenger paid, not the amount Uber transferred to you. Uber's commission is then claimed as an expense. The two routes reach the same profit, but HMRC expects the gross figure on the return, and a mismatch against the platform's own reporting is a common trigger for enquiries.</p>
+<p>Include everything: fares, surge, tips, incentives, quests, boosts and referral bonuses. Your monthly Uber statements and the annual tax summary in the driver app give you the totals.</p>
+
+<h2>Worked example: £38,000 of Uber earnings</h2>
+<table class="g-table">
+<tbody>
+<tr><td>Gross fares, tips and incentives</td><td class="num">£38,000</td></tr>
+<tr><td>Uber service fee (25%)</td><td class="num">−£9,500</td></tr>
+<tr><td>Fuel</td><td class="num">−£4,200</td></tr>
+<tr><td>Hire and reward insurance</td><td class="num">−£1,900</td></tr>
+<tr><td>PHV and driver licensing</td><td class="num">−£600</td></tr>
+<tr><td>Servicing, tyres, MOT</td><td class="num">−£1,300</td></tr>
+<tr><td>Phone and data (80% business)</td><td class="num">−£380</td></tr>
+<tr><td><strong>Taxable profit</strong></td><td class="num"><strong>£20,120</strong></td></tr>
+<tr><td>Income tax at 20% on £7,550</td><td class="num">−£1,510</td></tr>
+<tr><td>Class 4 NI at 6% on £7,550</td><td class="num">−£453</td></tr>
+<tr><td><strong>Total due to HMRC</strong></td><td class="num"><strong>£1,963</strong></td></tr>
+</tbody></table>
+<p>That is about £38 a week to set aside. Check your own numbers with the <a href="/tools/taxi">Uber and taxi driver tax calculator</a> — it handles both expense methods and the Scottish rates.</p>
+
+<h2>The mileage alternative</h2>
+<p>Rather than tracking fuel, insurance and servicing separately, you can claim <strong>55p per business mile for the first 10,000 miles and 25p after</strong>. A driver covering 20,000 business miles claims £8,000 flat.</p>
+<p>In the example above, actual vehicle costs came to £7,400, so mileage would have been slightly better — and far less paperwork. The gap widens the more miles you cover in an economical car. Remember you can still claim Uber's commission, licensing and your phone on top of the mileage rate, because those are not vehicle running costs.</p>
+
+<h2>Does an Uber driver need to register for VAT?</h2>
+<p>Only if your turnover exceeds <strong>£90,000</strong> in any rolling 12-month period, which is rare for a single driver. Note that the threshold test uses gross fares, not what Uber pays you — a very high-earning driver with multiple vehicles can reach it sooner than expected. If you are within £10,000 of the threshold, take advice before you cross it, because registering changes the economics of every fare.</p>
+
+<h2>Uber Eats and multi-app drivers</h2>
+<p>Couriers delivering for Uber Eats, Deliveroo or Just Eat are taxed identically — profit after costs. If you drive for more than one platform, it is all one self-employment: add the income together and claim one set of expenses, apportioned sensibly. You file a single return, not one per app.</p>
+<p>Cyclists and moped couriers cannot use the car mileage rate. The equivalent is 20p a mile for bicycles and 24p for motorcycles.</p>
+
+<h2>Three habits that save real money</h2>
+<ol class="g-list">
+<li><strong>Download your Uber statements monthly.</strong> They disappear from the app over time, and reconstructing a year of earnings is painful.</li>
+<li><strong>Move 20% of every payout into a separate savings pot.</strong> By January the bill is already covered.</li>
+<li><strong>Track mileage automatically.</strong> A free tracking app pays for itself many times over — undeclared business miles are the biggest single source of over-paid tax among drivers.</li>
+</ol>
+`,
+faqs:[
+['How much tax will I pay as an Uber driver?','You pay income tax and Class 4 National Insurance on your profit after expenses. For 2026/27 the first £12,570 of profit is tax free, then 20% income tax plus 6% Class 4 NI applies up to £50,270. An Uber driver with £38,000 of gross fares and £17,880 of costs has a £20,120 profit and owes about £1,963.'],
+['Does Uber pay my tax for me?','No. Uber pays you gross and deducts nothing for HMRC. You are responsible for registering for Self Assessment, filing a return and paying your own income tax and National Insurance.'],
+['Do I declare the gross fare or what Uber pays me?','Declare the gross fare the passenger paid, then claim Uber&rsquo;s service fee as an expense. The profit is the same either way, but HMRC expects gross income on the return and mismatches against platform reporting can prompt an enquiry.'],
+['Do Uber drivers need to register for VAT?','Only if gross turnover exceeds £90,000 in any rolling 12-month period, which is uncommon for a single driver. The test uses gross fares rather than your net payout, so check carefully if you run more than one vehicle.'],
+['Can I claim mileage instead of fuel and insurance?','Yes. HMRC simplified mileage lets you claim 55p per business mile for the first 10,000 miles and 25p thereafter, in place of all vehicle running costs. You still claim Uber commission, licensing and phone costs separately. You must stick with one method for as long as you own the vehicle.']
+],
+cta:{h:'Driving for Uber or Bolt? We will handle the return.',p:'Send us your annual tax summary and we do the rest — fixed fee, filed on time, both expense methods checked so you claim the better one.',b:'Get a fixed quote'},
+related:['taxi-driver-tax-return','self-assessment-tax-return','mtd-income-tax']
+},
+
+'corporation-tax-marginal-relief':{
+t:'Corporation Tax 2026/27 | Marginal Relief & the 26.5% Trap',
+d:'UK corporation tax rates for 2026/27: the 19% small profits rate, 25% main rate and how marginal relief creates an effective 26.5% band between £50,000 and £250,000 — plus three legitimate ways to reduce it.',
+tag:'Corporation Tax', dateLabel:'November 2026', iso:'2026-11-28', read:'9 min read',
+h1:'Corporation tax and the <em>26.5% trap.</em>',
+kicker:'Why profits between £50,000 and £250,000 are taxed harder than the main rate — and what to do about it.',
+body:`
+<p class="g-lead">Most directors believe corporation tax is either 19% or 25%. In reality there is a third rate hiding in the middle, and it is higher than both. Every pound of profit between £50,000 and £250,000 is effectively taxed at <strong>26.5%</strong>.</p>
+
+<h2>The 2026/27 rates</h2>
+<table class="g-table">
+<thead><tr><th>Taxable profit</th><th>Headline rate</th><th>Effective rate on profit in that band</th></tr></thead>
+<tbody>
+<tr><td>Up to £50,000</td><td>19% small profits rate</td><td>19%</td></tr>
+<tr><td>£50,000 – £250,000</td><td>25% less marginal relief</td><td><strong>26.5%</strong></td></tr>
+<tr><td>Over £250,000</td><td>25% main rate</td><td>25%</td></tr>
+</tbody></table>
+<p>The limits are divided by the number of associated companies, so a group of three companies gets a £16,667 small profits limit each, not £50,000.</p>
+
+<h2>Why 26.5% and not 25%?</h2>
+<p>Marginal relief is designed to taper you smoothly from 19% up to 25% rather than hitting a cliff edge at £50,001. It works by charging the whole profit at 25% and then giving back a reducing credit:</p>
+<p class="g-formula">Marginal relief = (£250,000 − profit) × 3 ÷ 200</p>
+<p>Because the relief shrinks as profits rise, the <em>extra</em> tax on each additional pound in the band is more than 25%. The blended average on the whole profit stays between 19% and 25% — but the rate on the next pound you earn is 26.5%.</p>
+
+<h3>Worked example: £150,000 of profit</h3>
+<table class="g-table">
+<tbody>
+<tr><td>Profit at main rate 25%</td><td class="num">£37,500</td></tr>
+<tr><td>Less marginal relief (£250,000 − £150,000) × 3/200</td><td class="num">−£1,500</td></tr>
+<tr><td><strong>Corporation tax due</strong></td><td class="num"><strong>£36,000</strong></td></tr>
+<tr><td>Average rate</td><td class="num">24.0%</td></tr>
+<tr><td><strong>Rate on the next £1,000 of profit</strong></td><td class="num"><strong>26.5%</strong></td></tr>
+</tbody></table>
+<p>That last line is the one that matters for decision-making. If you are weighing up a bonus, a pension contribution or bringing spend forward, 26.5% is the number to use — not 25%. Check your own position with the <a href="/tools/corp">corporation tax calculator</a>, which applies marginal relief automatically.</p>
+
+<h2>Three legitimate ways out of the band</h2>
+<h3>1. Employer pension contributions</h3>
+<p>A company pension contribution is an allowable deduction in the year it is paid. A £20,000 contribution for a director whose profits sit in the marginal band saves £5,300 of corporation tax — an effective cost of £14,700 for £20,000 into the pension, with no income tax or NI on the way in. For most owner-managers this is the single most efficient lever available.</p>
+<h3>2. Capital allowances and timing</h3>
+<p>Full expensing and the annual investment allowance let you deduct qualifying plant, machinery, vans and equipment in full in the year of purchase. If an asset purchase is planned for early next year and you are sitting in the marginal band now, bringing it forward turns a 19% deduction into a 26.5% one. The reverse applies if next year will be the higher-rate year.</p>
+<h3>3. Review the salary and dividend split</h3>
+<p>Salary and employer NI are deductible against corporation tax; dividends are not. With dividend rates now at 10.75% and 35.75%, the optimal mix has shifted. For a company in the marginal band, a modestly higher salary can be worth more than the equivalent dividend once the 26.5% deduction is accounted for — but it depends on your personal position, so model it rather than assuming.</p>
+
+<h2>Associated companies: the trap behind the trap</h2>
+<p>If you control more than one company, the £50,000 and £250,000 limits are divided between them. Two companies each making £40,000 would individually expect 19% — but with a £25,000 small profits limit each, both are pushed into marginal relief territory. Dormant companies are generally excluded, but holding structures and companies owned by associates can count. This catches a surprising number of directors who incorporated a second venture without advice.</p>
+
+<h2>Deadlines</h2>
+<ul class="g-list">
+<li><strong>Payment:</strong> nine months and one day after your accounting period ends — before the return is even due</li>
+<li><strong>CT600 return:</strong> twelve months after the period ends</li>
+<li><strong>Large companies</strong> (profits over £1.5m) pay in quarterly instalments</li>
+</ul>
+<p>Interest runs from the payment date, so a late payment costs you even if the return is filed on time. Equally, HMRC pays credit interest if you pay early.</p>
+`,
+faqs:[
+['What is the corporation tax rate for 2026/27?','The small profits rate is 19% on profits up to £50,000 and the main rate is 25% on profits over £250,000. Profits between the two receive marginal relief, which produces an effective rate of 26.5% on profit within that band.'],
+['How does marginal relief work?','Marginal relief is calculated as (£250,000 minus your profit) multiplied by 3/200, and deducted from tax charged at the full 25%. Because the relief shrinks as profits grow, each additional pound of profit in the band is effectively taxed at 26.5%.'],
+['How can I reduce my corporation tax bill legally?','The main levers are employer pension contributions, which are fully deductible in the year paid; capital allowances and full expensing on qualifying equipment; timing income and expenditure across accounting periods; and reviewing the salary and dividend split, since salary is deductible and dividends are not.'],
+['What are associated companies and why do they matter?','If you control more than one company, the £50,000 and £250,000 corporation tax limits are divided between them. Two companies means a £25,000 small profits limit each, which can push both into marginal relief even though each is individually small.'],
+['When is corporation tax due?','Payment is due nine months and one day after the end of your accounting period, and the CT600 return is due twelve months after the period end. Payment therefore falls before the filing deadline, and interest runs on anything paid late.']
+],
+cta:{h:'Sitting in the marginal band?',p:'We review the salary split, pension timing and capital spend together, then tell you the number — not a range. Fixed fee, no obligation.',b:'Request a corporation tax review'},
+related:['dividend-tax-2026','sole-trader-vs-limited-company','badr-exit-timing']
+},
+
+'dividend-tax-2026':{
+t:'Dividend Tax 2026/27 | Rates & the Best Salary Split',
+d:'UK dividend tax rates for 2026/27: 10.75%, 35.75% and 39.35% after a £500 allowance. How the April rise changes the optimal director salary and dividend mix, with worked examples.',
+tag:'Directors', dateLabel:'November 2026', iso:'2026-11-28', read:'8 min read',
+h1:'Dividend tax and the <em>director&rsquo;s split.</em>',
+kicker:'The April 2026 rise moved the maths. Here is where the optimal salary and dividend mix sits now.',
+body:`
+<p class="g-lead">From 6 April 2026 the basic and higher dividend rates each rose by two percentage points, while the dividend allowance stayed frozen at £500. For a typical owner-managed company, that is several hundred pounds a year — and it is enough to change the extraction strategy that was optimal last year.</p>
+
+<h2>The 2026/27 dividend rates</h2>
+<table class="g-table">
+<thead><tr><th>Band</th><th>Dividend income</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>Dividend allowance</td><td>First £500</td><td>0%</td></tr>
+<tr><td>Basic rate</td><td>Up to £50,270 total income</td><td>10.75%</td></tr>
+<tr><td>Higher rate</td><td>£50,270 – £125,140</td><td>35.75%</td></tr>
+<tr><td>Additional rate</td><td>Over £125,140</td><td>39.35%</td></tr>
+</tbody></table>
+<p class="g-note">Dividend tax rates are the same across the UK. Scotland sets its own rates for earned income, but not for dividends — a useful planning point for Scottish directors.</p>
+
+<h2>What the rise actually costs</h2>
+<p>A director taking a £12,570 salary plus £40,000 in dividends:</p>
+<table class="g-table">
+<tbody>
+<tr><td>Dividends</td><td class="num">£40,000</td></tr>
+<tr><td>Less dividend allowance</td><td class="num">−£500</td></tr>
+<tr><td>Taxed at 10.75% up to £50,270 total income</td><td class="num">£37,200 → £3,999</td></tr>
+<tr><td>Taxed at 35.75% above</td><td class="num">£2,300 → £822</td></tr>
+<tr><td><strong>Dividend tax due</strong></td><td class="num"><strong>£4,821</strong></td></tr>
+</tbody></table>
+<p>At last year&rsquo;s rates the same dividends cost roughly £4,021 — so the rise is about <strong>£800</strong> for this director. Model your own position with the <a href="/tools/dividend">dividend tax calculator</a>.</p>
+
+<h2>The salary question</h2>
+<p>Most owner-managers take a low salary and top up with dividends. The logic still holds, but the gap has narrowed.</p>
+<p>A salary is deductible against corporation tax; a dividend is not. For a company in the marginal relief band, every £1 of salary saves 26.5p of corporation tax. Against that, salary attracts income tax and National Insurance, while dividends attract neither NI nor a corporation tax deduction.</p>
+<p>Two common salary levels:</p>
+<ul class="g-list">
+<li><strong>£12,570</strong> — uses the full personal allowance, maximises the corporation tax deduction, but triggers a small amount of employer NI depending on your allowance position.</li>
+<li><strong>Up to the NI secondary threshold</strong> — avoids employer NI entirely, at the cost of a smaller deduction.</li>
+</ul>
+<p>Which wins depends on whether the Employment Allowance is available to you, which it generally is not for a sole director with no other employees. The difference is usually a few hundred pounds — worth getting right, not worth agonising over.</p>
+
+<h2>Where the bigger wins are</h2>
+<h3>Pension contributions</h3>
+<p>With dividends at 35.75% in the higher band, an employer pension contribution looks increasingly attractive. It is deductible against corporation tax at up to 26.5%, attracts no income tax or NI, and the money compounds outside the company. For a higher-rate director, the effective difference against extracting the same sum as a dividend is substantial.</p>
+<h3>Retaining profit</h3>
+<p>If you do not need the cash, leaving profit in the company costs 19–26.5% corporation tax and nothing more until you extract it. That can be a holding pattern until a lower-income year, or until a sale where <a href="/knowledge/badr-exit-timing">Business Asset Disposal Relief</a> may apply at 18%.</p>
+<h3>Spousal shareholdings</h3>
+<p>Where a spouse genuinely owns shares and is a lower-rate taxpayer, dividends paid to them use their own allowance and basic rate band. This must be a real shareholding with real rights — HMRC challenges arrangements that exist only on paper, and the settlements legislation is the usual line of attack.</p>
+
+<h2>Timing</h2>
+<p>Dividends are taxed in the year they are declared and made available, not when the cash moves. If you are close to the £50,270 threshold in March, deferring a dividend into the new tax year can move it from 35.75% to 10.75%. The paperwork matters: minute the declaration properly and issue a dividend voucher, or HMRC may recharacterise the payment as salary — or as an overdrawn director&rsquo;s loan, which brings its own charge.</p>
+`,
+faqs:[
+['What are the UK dividend tax rates for 2026/27?','After the £500 dividend allowance, dividends are taxed at 10.75% within the basic rate band, 35.75% in the higher rate band and 39.35% above £125,140. These rates apply across the whole UK, including Scotland.'],
+['What is the dividend allowance in 2026/27?','£500. It has been frozen, so the full amount of the April rate rise is felt by anyone taking more than that in dividends.'],
+['What is the best salary and dividend split for a director?','Most owner-managers take a salary at or near the personal allowance and the rest as dividends. Salary is deductible against corporation tax at up to 26.5% while dividends are not, so the optimum depends on your profit level and whether the Employment Allowance is available. Pension contributions often beat both at higher income levels.'],
+['Do Scottish directors pay more dividend tax?','No. Scotland sets its own income tax rates for earned income but not for dividends, so Scottish directors pay the same 10.75%, 35.75% and 39.35% as the rest of the UK. Their salary, however, is taxed at Scottish rates.'],
+['Can I pay dividends to my spouse to save tax?','Only where they genuinely own shares carrying real rights. Dividends to a lower-rate spouse use their own allowance and basic rate band, which can be efficient. Arrangements that exist only on paper are open to challenge under the settlements legislation.']
+],
+cta:{h:'We model the extraction plan, not guess it.',p:'Salary, dividends, pension and timing reviewed together against your actual profit — with the number you will pay, before you commit.',b:'Review my extraction plan'},
+related:['corporation-tax-marginal-relief','sole-trader-vs-limited-company','badr-exit-timing']
+},
+
+'self-assessment-tax-return':{
+t:'Self Assessment 2026/27 | Deadlines, Penalties & Reliefs',
+d:'A plain-English guide to the 2026/27 Self Assessment tax return: who must file, the 31 January deadline, payments on account, penalties, and the expenses and reliefs people most often miss.',
+tag:'Compliance', dateLabel:'November 2026', iso:'2026-11-28', read:'8 min read',
+h1:'The Self Assessment <em>tax return.</em>',
+kicker:'Who has to file, when, what it costs to be late — and the reliefs most people leave on the table.',
+body:`
+<p class="g-lead">Self Assessment is how HMRC collects tax that is not taken at source. If you are self-employed, a landlord, a company director with untaxed income, or a higher earner with investments, the responsibility to get the figures right sits with you.</p>
+
+<h2>Who has to file for 2026/27</h2>
+<ul class="g-list">
+<li>Self-employed with gross trading income over <strong>£1,000</strong></li>
+<li>Landlords with property income over <strong>£1,000</strong></li>
+<li>Partners in a partnership</li>
+<li>Anyone with untaxed income — dividends above the allowance, savings interest, foreign income, crypto disposals</li>
+<li>Those liable to the <strong>High Income Child Benefit Charge</strong></li>
+<li>Anyone with capital gains above the £3,000 annual exempt amount</li>
+<li>People claiming higher-rate pension relief or substantial employment expenses</li>
+</ul>
+<p>Being a company director does not by itself require a return, contrary to common belief — but most directors have dividend income that does.</p>
+
+<h2>The dates that matter</h2>
+<table class="g-table">
+<thead><tr><th>Date</th><th>What is due</th></tr></thead>
+<tbody>
+<tr><td>5 October 2027</td><td>Register for Self Assessment if this is your first year</td></tr>
+<tr><td>31 October 2027</td><td>Paper return deadline</td></tr>
+<tr><td>31 January 2028</td><td>Online return, balancing payment and first payment on account</td></tr>
+<tr><td>31 July 2028</td><td>Second payment on account</td></tr>
+</tbody></table>
+
+<h2>Payments on account — the January shock</h2>
+<p>If your bill exceeds £1,000 and less than 80% of your tax was collected at source, HMRC asks for next year&rsquo;s tax in advance, in two instalments of 50% each.</p>
+<p>In your first profitable year this means paying roughly <strong>150% of your bill</strong> on 31 January: the whole of last year, plus half of next year. A £4,000 liability becomes a £6,000 payment. It is the single most common reason people are caught short.</p>
+<p>If your income has genuinely fallen you can apply to reduce payments on account — but if you reduce them too far, HMRC charges interest on the shortfall.</p>
+
+<h2>Penalties</h2>
+<table class="g-table">
+<thead><tr><th>How late</th><th>Penalty</th></tr></thead>
+<tbody>
+<tr><td>1 day</td><td>£100, even if you owe nothing</td></tr>
+<tr><td>3 months</td><td>£10 a day, up to £900</td></tr>
+<tr><td>6 months</td><td>5% of tax due, or £300 if greater</td></tr>
+<tr><td>12 months</td><td>A further 5%, or £300 if greater</td></tr>
+</tbody></table>
+<p>Late <em>payment</em> penalties are separate: 5% of the unpaid tax at 30 days, six months and twelve months, plus interest throughout.</p>
+
+<h2>What people most often miss</h2>
+<ul class="g-list">
+<li><strong>Higher-rate pension relief.</strong> Your provider reclaims 20% automatically. The extra 20% or 25% for higher and additional-rate taxpayers is only given through the return — and it is routinely forgotten.</li>
+<li><strong>Gift Aid donations.</strong> Same principle: higher-rate relief must be claimed.</li>
+<li><strong>Use of home as an office.</strong> A flat £6 a week needs no records at all.</li>
+<li><strong>Pre-trading expenses.</strong> Costs in the seven years before you started trading can be claimed in your first period.</li>
+<li><strong>Marriage Allowance.</strong> Worth £252 where one spouse earns under the personal allowance.</li>
+<li><strong>Trading losses.</strong> A loss can often be set against other income in the same or previous year, generating a refund rather than being carried forward.</li>
+<li><strong>Professional subscriptions</strong> to HMRC-approved bodies.</li>
+</ul>
+
+<h2>Making Tax Digital changes this</h2>
+<p>For sole traders and landlords with qualifying income over £50,000, Making Tax Digital for Income Tax now applies. Instead of one annual return you keep digital records and submit quarterly updates, followed by a final declaration. Penalties operate on a points system. If you are still working from a shoebox of receipts and a spreadsheet, the move to compatible software is no longer optional.</p>
+<p>Read more in our guide to <a href="/knowledge/mtd-income-tax">Making Tax Digital for Income Tax</a>.</p>
+
+<h2>Filing well, not just on time</h2>
+<p>A return filed in April rather than January gives you nine extra months to plan for the bill — the payment date does not move forward just because you filed early. It also means any refund arrives sooner, and it removes the risk of a January systems outage becoming your problem.</p>
+`,
+faqs:[
+['When is the Self Assessment deadline for 2026/27?','Online returns and payment are due by 31 January 2028. Paper returns are due by 31 October 2027, and if this is your first year you must register by 5 October 2027.'],
+['What happens if I file my tax return late?','There is an automatic £100 penalty even if no tax is owed. After three months it becomes £10 a day up to £900, with further penalties of 5% of the tax due at six and twelve months. Late payment penalties and interest are charged separately.'],
+['What are payments on account?','Where your bill exceeds £1,000, HMRC asks for next year&rsquo;s tax in advance in two instalments due 31 January and 31 July. In your first profitable year this means paying about 150% of your liability in January — the balancing payment plus the first instalment.'],
+['Do I need to file a tax return if I am a company director?','Not automatically. Being a director does not itself create a filing requirement, but most directors have dividend income above the £500 allowance or other untaxed income, which does.'],
+['What expenses do people forget to claim?','Higher-rate pension relief and Gift Aid relief are the biggest, since neither is given automatically. Others include the flat £6 a week for working from home, pre-trading expenses from up to seven years before starting, the Marriage Allowance, professional subscriptions, and loss relief against other income.']
+],
+cta:{h:'We file returns, not just submit them.',p:'Every return is reviewed for the reliefs people miss. Fixed fee agreed up front, filed well before the deadline, with your payment dates mapped out.',b:'Get a fixed quote'},
+related:['taxi-driver-tax-return','mtd-income-tax','sole-trader-vs-limited-company']
+},
+
+'sole-trader-vs-limited-company':{
+t:'Sole Trader vs Limited Company 2026/27 | Which Saves More Tax?',
+d:'Sole trader or limited company in 2026/27? After the April dividend rise the usual advice is out of date. We run the real numbers at seven profit levels and show where each one actually wins.',
+tag:'Structuring', dateLabel:'November 2026', iso:'2026-11-28', read:'7 min read',
+h1:'Sole trader or <em>limited company?</em>',
+kicker:'After the April dividend rise, the usual advice is out of date. Here are the real numbers at seven profit levels.',
+body:`
+<p class="g-lead">The standard advice is that once profits pass roughly £30,000 you should incorporate. For 2026/27 that advice is wrong for most people — and following it can cost you money.</p>
+<p>The April 2026 dividend rise took the basic rate to 10.75% and the higher rate to 35.75%. Stack that on top of corporation tax at 19% to 26.5%, and a company that pays out everything it earns now carries <strong>more</strong> total tax than a sole trader at almost every profit level.</p>
+
+<h2>How each is taxed</h2>
+<p><strong>Sole trader:</strong> income tax at 20/40/45% plus Class 4 National Insurance at 6% then 2%, on your profit — whether or not you take the money out.</p>
+<p><strong>Limited company:</strong> corporation tax at 19% up to £50,000, with marginal relief creating an effective 26.5% band above that. You then pay dividend tax at 10.75% or 35.75% on whatever you extract — but only on what you extract.</p>
+<p>That last clause is where the whole decision now lives.</p>
+
+<h2>If you take all the profit out</h2>
+<p>Assuming a £12,570 director salary and everything else paid as dividends:</p>
+<table class="g-table">
+<thead><tr><th>Profit</th><th>Sole trader</th><th>Company, fully extracted</th><th>Better off as</th></tr></thead>
+<tbody>
+<tr><td>£30,000</td><td class="num">£4,532</td><td class="num">£4,776</td><td>Sole trader by £244</td></tr>
+<tr><td>£40,000</td><td class="num">£7,132</td><td class="num">£7,546</td><td>Sole trader by £415</td></tr>
+<tr><td>£50,000</td><td class="num">£9,732</td><td class="num">£10,317</td><td>Sole trader by £585</td></tr>
+<tr><td>£60,000</td><td class="num">£13,889</td><td class="num">£13,267</td><td><strong>Company by £621</strong></td></tr>
+<tr><td>£80,000</td><td class="num">£22,289</td><td class="num">£23,699</td><td>Sole trader by £1,410</td></tr>
+<tr><td>£100,000</td><td class="num">£30,689</td><td class="num">£34,254</td><td>Sole trader by £3,566</td></tr>
+<tr><td>£150,000</td><td class="num">£57,960</td><td class="num">£62,809</td><td>Sole trader by £4,849</td></tr>
+</tbody></table>
+<p>There is one narrow window — around <strong>£60,000</strong> — where the company wins on extraction. That is the point where a sole trader is deep into 40% income tax while the company is still sheltering the first £50,000 of profit at 19% and much of the dividend at 10.75%. Above it, the advantage reverses sharply and keeps widening.</p>
+<p class="g-note">These figures come from the same engine behind our <a href="/tools/sa">self assessment</a>, <a href="/tools/corp">corporation tax</a> and <a href="/tools/dividend">dividend tax</a> calculators. Put your own profit through all three to check your position.</p>
+
+<h2>If you leave the profit in</h2>
+<p>Now run the same comparison where the company retains its profit rather than distributing it. A sole trader is taxed on profit regardless; a company is not taxed again until money comes out.</p>
+<table class="g-table">
+<thead><tr><th>Profit</th><th>Sole trader tax</th><th>Company, retained (CT only)</th><th>Company saves</th></tr></thead>
+<tbody>
+<tr><td>£30,000</td><td class="num">£4,532</td><td class="num">£3,312</td><td class="num">£1,220</td></tr>
+<tr><td>£50,000</td><td class="num">£9,732</td><td class="num">£7,112</td><td class="num">£2,620</td></tr>
+<tr><td>£80,000</td><td class="num">£22,289</td><td class="num">£14,119</td><td class="num">£8,170</td></tr>
+<tr><td>£100,000</td><td class="num">£30,689</td><td class="num">£19,419</td><td class="num">£11,270</td></tr>
+</tbody></table>
+<p>The picture inverts completely. A company that reinvests is dramatically more efficient, because it is taxed once at 19–26.5% instead of at a 26% or 42% combined personal rate.</p>
+
+<h2>So what is the actual rule?</h2>
+<p>Forget profit thresholds. The question that matters is <strong>how much of the profit you need to live on</strong>.</p>
+<ul class="g-list">
+<li><strong>You spend everything you earn.</strong> Stay a sole trader, unless you are close to £60,000 or need liability protection. It is simpler, cheaper to run, and at most profit levels it is cheaper in tax too.</li>
+<li><strong>You can leave a meaningful share in the business.</strong> Incorporate. The saving on retained profit dwarfs any extraction penalty, and it grows with the amount retained.</li>
+<li><strong>You are reinvesting to grow, or building towards a sale.</strong> Incorporate. On top of the retention benefit, a future sale may qualify for <a href="/knowledge/badr-exit-timing">Business Asset Disposal Relief</a> at 18%.</li>
+</ul>
+
+<h2>The things the tables cannot show</h2>
+<h3>Pension contributions</h3>
+<p>Employer pension contributions from a company are deductible against corporation tax at up to 26.5% and attract no National Insurance. For a director funding a pension seriously, this can outweigh the extraction penalty on its own.</p>
+<h3>Limited liability</h3>
+<p>A sole trader is personally liable for business debts; a shareholder generally is not. If you hold stock, employ people, sign leases or carry professional risk, that can justify incorporating whatever the tax says.</p>
+<h3>Credibility and contracts</h3>
+<p>Some clients, particularly larger businesses and the public sector, will only contract with limited companies. In some sectors that settles it.</p>
+<h3>Splitting income</h3>
+<p>Where a spouse genuinely owns shares and is a lower-rate taxpayer, dividends can use their allowance and basic rate band. This must be real ownership with real rights, not a paper arrangement.</p>
+
+<h2>The costs of incorporating</h2>
+<ul class="g-list">
+<li>Statutory accounts and a CT600 each year — more work than a sole trader return</li>
+<li>Confirmation statement and Companies House filings</li>
+<li>A payroll scheme for the director salary</li>
+<li>Your accounts are public at Companies House</li>
+<li>Company money is not your money. Taking it out informally creates a director&rsquo;s loan, with a tax charge if it is not repaid in time</li>
+</ul>
+<p>Realistically that is several hundred pounds a year in extra compliance. If the tax saving is £244, there is no saving.</p>
+`,
+faqs:[
+['Is a limited company more tax efficient than a sole trader in 2026/27?','Not if you extract all the profit. After the April 2026 dividend rise, a sole trader pays less total tax at most profit levels — £1,410 less at £80,000 and £3,566 less at £100,000. The exception is a narrow window around £60,000. If you can retain profit in the company, the company wins decisively.'],
+['At what profit should I incorporate?','Profit level is the wrong test for 2026/27. What matters is how much you need to withdraw. If you spend everything you earn, stay a sole trader unless you are near £60,000 or need liability protection. If you can leave profit in the business, incorporate — the company saves £8,170 a year on £80,000 of retained profit.'],
+['Why has the answer changed?','The dividend rates rose to 10.75% and 35.75% in April 2026 while corporation tax stayed at 19% to 26.5%. Stacking the two now exceeds a sole trader&rsquo;s income tax plus Class 4 National Insurance, which is only 26% in the basic band and 42% in the higher band.'],
+['What are the downsides of a limited company?','Statutory accounts, a CT600, confirmation statements and a payroll scheme, which cost several hundred pounds a year. Your accounts are published at Companies House. And company money is not personal money — taking it out informally creates a director&rsquo;s loan that can trigger a tax charge.'],
+['Can I change from sole trader to limited company later?','Yes, and many businesses do once they start retaining profit. The transfer of the trade needs handling properly, particularly for assets, goodwill and any VAT registration, so take advice before the switch rather than after.']
+],
+cta:{h:'We model both routes on your actual figures.',p:'Extraction and retention scenarios, pension contributions and the compliance cost, side by side — so the decision is made on numbers, not rules of thumb.',b:'Compare my options'},
+related:['corporation-tax-marginal-relief','dividend-tax-2026','self-assessment-tax-return']
+},
+'mtd-income-tax':{
+t:'Making Tax Digital for Income Tax | Who Is In, What to Do',
+d:'Making Tax Digital for Income Tax is live for sole traders and landlords over £50,000. What quarterly reporting involves, the penalty points system, software requirements and how to prepare.',
+tag:'Compliance', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
+h1:'Making Tax Digital for <em>Income Tax.</em>',
+kicker:'Quarterly reporting is live. What it means if you are a sole trader or landlord over the threshold.',
+body:`
+<p class="g-lead">Making Tax Digital for Income Tax replaces the single annual tax return with digital record-keeping and four quarterly updates, followed by a final declaration. It is the biggest change to personal tax administration in a generation, and it is now in force.</p>
+
+<h2>Who is in</h2>
+<p>You are in scope if your combined gross income from self-employment and property exceeds <strong>£50,000</strong>. Note that this is gross income, not profit — a landlord with £55,000 of rent and £40,000 of mortgage interest and costs is in scope despite a modest profit.</p>
+<p>The threshold steps down over the following years, so businesses between £30,000 and £50,000 should be preparing now rather than waiting.</p>
+<p class="g-note">Partnerships, and income from employment, dividends or pensions, are outside the current scope — but if you are in scope for your trade, the final declaration still covers your whole tax position.</p>
+
+<h2>What you actually have to do</h2>
+<ol class="g-list">
+<li><strong>Keep digital records.</strong> Each transaction recorded digitally, as it happens. A paper ledger no longer satisfies the rules, and a plain spreadsheet only works if bridged by compatible software.</li>
+<li><strong>Send four quarterly updates.</strong> Cumulative totals of income and expenses, due one month and seven days after each quarter end.</li>
+<li><strong>Submit a final declaration.</strong> This replaces the old return, adds any other income and reliefs, and confirms the year. Due 31 January as before.</li>
+</ol>
+<p>The quarterly updates are summaries, not mini tax returns. You are not calculating tax four times a year — you are sending HMRC running totals.</p>
+
+<h2>Penalty points</h2>
+<p>Late submissions now work on a points system rather than an immediate fine. You accrue a point per missed deadline, and at four points a <strong>£200 penalty</strong> applies, with a further £200 for each subsequent failure. Points expire after a clean period, so one slip is recoverable — a pattern is not.</p>
+<p>Late payment penalties are separate and unchanged in principle: percentage charges at 30 days, six months and twelve months, plus interest.</p>
+
+<h2>Choosing software</h2>
+<p>You need software on HMRC&rsquo;s compatible list. Most mainstream cloud packages qualify — Xero, QuickBooks and FreeAgent among them. If you are committed to spreadsheets, bridging software can connect them, but in practice the bank-feed automation in a cloud package saves more time than it costs.</p>
+<p>The single biggest practical win is connecting your business bank account so transactions arrive automatically. Clients who do this find quarterly reporting takes minutes; clients who do not find it takes a weekend.</p>
+
+<h2>How to prepare</h2>
+<ol class="g-list">
+<li><strong>Check whether you are in scope</strong> using gross income, not profit.</li>
+<li><strong>Open a separate business bank account</strong> if you have not already. Mixing personal and business transactions is the main reason digital records become a chore.</li>
+<li><strong>Get on compatible software early</strong> and run a quarter in parallel before it counts.</li>
+<li><strong>Agree who files.</strong> Your accountant can submit the quarterly updates for you, but the authorisation needs setting up in advance.</li>
+</ol>
+<p>If you are still on spreadsheets and approaching a deadline, the catch-up window is short — but a migration is usually a matter of days, not weeks.</p>
+`,
+faqs:[
+['Who has to comply with Making Tax Digital for Income Tax?','Sole traders and landlords whose combined gross income from self-employment and property exceeds £50,000. The test uses gross income rather than profit, so a landlord with high rent and high costs can be in scope despite a small profit.'],
+['How often do I have to report under MTD?','Four quarterly updates, each due one month and seven days after the quarter end, plus a final declaration by 31 January that replaces the old annual return.'],
+['What are the penalties under Making Tax Digital?','Late submissions use a points system: one point per missed deadline, and a £200 penalty once you reach four points, with £200 for each further failure. Points expire after a clean period. Late payment penalties and interest are charged separately.'],
+['Can I still use a spreadsheet under MTD?','Only if it is connected to HMRC through bridging software, and records are kept digitally as transactions occur. In practice a cloud package with a bank feed is faster and less error-prone.'],
+['Does MTD apply to partnerships or dividend income?','Not under the current scope, which covers self-employment and property income. Other income is still reported in the final declaration, which covers your whole tax position.']
+],
+cta:{h:'We migrate businesses to MTD in days, not weeks.',p:'Software set up, bank feeds connected, historic data brought across and quarterly filing handled for you. Fixed monthly fee.',b:'Talk to us about MTD'},
+related:['self-assessment-tax-return','taxi-driver-tax-return','sole-trader-vs-limited-company']
+},
+
+'first-time-buyer-stamp-duty':{
+t:'First-Time Buyer Stamp Duty 2026 | The £300,000 Band',
+d:'How much stamp duty first-time buyers pay in 2026: the £300,000 nil-rate band, 5% to £500,000, and the cliff edge above it. Joint purchase rules and worked examples.',
+tag:'Property', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
+h1:'First-time buyer <em>stamp duty.</em>',
+kicker:'What you pay, when the relief disappears entirely, and how joint purchases are treated.',
+body:`
+<p class="g-lead">First-time buyer relief can save up to £11,250 in stamp duty — but it vanishes completely above £500,000, and a single ineligible co-buyer removes it for everyone on the purchase.</p>
+
+<h2>The rates</h2>
+<table class="g-table">
+<thead><tr><th>Purchase price</th><th>First-time buyer</th><th>Standard rate</th></tr></thead>
+<tbody>
+<tr><td>Up to £125,000</td><td>0%</td><td>0%</td></tr>
+<tr><td>£125,001 – £250,000</td><td>0%</td><td>2%</td></tr>
+<tr><td>£250,001 – £300,000</td><td>0%</td><td>5%</td></tr>
+<tr><td>£300,001 – £500,000</td><td>5%</td><td>5%</td></tr>
+<tr><td>Over £500,000</td><td colspan="2">No relief — standard rates apply to the whole price</td></tr>
+</tbody></table>
+
+<h3>Worked examples</h3>
+<ul class="g-list">
+<li><strong>£280,000:</strong> first-time buyer pays <strong>£0</strong>. Standard buyer pays £4,000.</li>
+<li><strong>£400,000:</strong> first-time buyer pays 5% on £100,000 = <strong>£5,000</strong>. Standard buyer pays £10,000.</li>
+<li><strong>£500,000:</strong> first-time buyer pays 5% on £200,000 = <strong>£10,000</strong>. Standard buyer pays £15,000.</li>
+<li><strong>£505,000:</strong> relief is lost entirely. You pay <strong>£15,250</strong> — £5,250 more than at £500,000 for £5,000 more house.</li>
+</ul>
+
+<h2>The cliff edge at £500,000</h2>
+<p>This is the detail worth planning around. Relief is not tapered: cross £500,000 by a single pound and the whole relief disappears. Between roughly £500,000 and £510,000 you are worse off than buying at £500,000.</p>
+<p>If you are negotiating near that line, the £500,000 price point is worth real effort — and fixtures and fittings can legitimately be apportioned separately from the property price, provided the valuation is genuine and documented.</p>
+
+<h2>Who counts as a first-time buyer</h2>
+<p>You must never have owned a freehold or leasehold interest in a residential property, anywhere in the world. That includes:</p>
+<ul class="g-list">
+<li>Property inherited, even if sold immediately</li>
+<li>Property owned overseas</li>
+<li>A share in a property owned jointly with someone else</li>
+<li>Property held through a trust where you were the beneficiary</li>
+</ul>
+<p>Having rented all your life, or having been named only on a tenancy, does not affect eligibility.</p>
+
+<h2>Buying jointly</h2>
+<p>Every purchaser must be a first-time buyer. If one of you has owned before, relief is lost for the entire purchase — not just that person&rsquo;s share. This catches couples where one partner owned a property years ago, and it is the most common reason a relief claim is denied.</p>
+<p>Where only one of you qualifies, buying in that person&rsquo;s sole name preserves the relief, but has consequences for mortgage eligibility, ownership and inheritance that usually outweigh the saving. Take advice before structuring a purchase that way.</p>
+
+<h2>Deadlines</h2>
+<p>The return and payment are due within <strong>14 days</strong> of completion. Your conveyancer normally handles this, but the legal responsibility is yours. Late filing attracts penalties and interest.</p>
+<p>Estimate your own bill with the <a href="/tools/sdlt">stamp duty calculator</a>, which applies first-time buyer relief automatically.</p>
+`,
+faqs:[
+['How much stamp duty does a first-time buyer pay in 2026?','Nothing up to £300,000, then 5% on the portion between £300,001 and £500,000. Above £500,000 the relief is lost entirely and standard rates apply to the whole purchase price.'],
+['What happens if I buy above £500,000 as a first-time buyer?','You lose first-time buyer relief completely — there is no taper. A £505,000 purchase costs £15,250 in stamp duty, which is £5,250 more than a £500,000 purchase.'],
+['Do both buyers need to be first-time buyers?','Yes. If any purchaser has previously owned a residential property anywhere in the world, relief is lost for the whole purchase, not just that person&rsquo;s share.'],
+['Does inheriting a property stop me being a first-time buyer?','Yes. Having held any freehold or leasehold interest in a residential property disqualifies you, including an inherited share, even if you sold it straight away.'],
+['When is stamp duty due?','Within 14 days of completion. Your conveyancer usually files and pays on your behalf, but the legal responsibility remains yours, and late filing attracts penalties and interest.']
+],
+cta:{h:'Buying, or building a property portfolio?',p:'We advise on stamp duty, the additional dwellings surcharge, and whether a company structure makes sense for buy-to-let.',b:'Speak to an adviser'},
+related:['self-assessment-tax-return','badr-exit-timing','sole-trader-vs-limited-company']
+},
+
+'badr-exit-timing':{
+t:'BADR at 18% in 2026/27 | Exit Timing & Qualifying Rules',
+d:'BADR rose to 18% in April 2026. What that means for business sale proceeds, the £1m lifetime limit, qualifying conditions and why exit timing now matters more than ever.',
+tag:'Exit Planning', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
+h1:'BADR at 18% and <em>exit timing.</em>',
+kicker:'The second step of the announced rises has landed. What it costs, and what still works.',
+body:`
+<p class="g-lead">Business Asset Disposal Relief climbed from 14% to 18% on 6 April 2026 — the second step of the announced increases. On a £1m qualifying gain, that is £40,000 more tax than a disposal completed in 2025/26.</p>
+
+<h2>Where BADR stands now</h2>
+<table class="g-table">
+<tbody>
+<tr><td>BADR rate</td><td class="num">18%</td></tr>
+<tr><td>Lifetime limit</td><td class="num">£1,000,000</td></tr>
+<tr><td>Standard CGT above the limit</td><td class="num">18% / 24%</td></tr>
+<tr><td>Annual exempt amount</td><td class="num">£3,000</td></tr>
+</tbody></table>
+<p>At 18%, BADR now matches the lower standard CGT rate. Its value lies entirely in keeping gains that would otherwise be taxed at <strong>24%</strong> down to 18% — a 6-point saving, worth up to £60,000 across the full lifetime limit.</p>
+
+<h2>Qualifying conditions</h2>
+<p>For a share disposal you must, for at least <strong>two years</strong> before the sale:</p>
+<ul class="g-list">
+<li>Hold at least <strong>5%</strong> of ordinary share capital and voting rights</li>
+<li>Be entitled to at least 5% of distributable profits and assets on a winding up</li>
+<li>Be an officer or employee of the company</li>
+<li>The company must be a trading company or the holding company of a trading group</li>
+</ul>
+<p>The two-year clock is the condition most often missed. Share reorganisations, new issues that dilute you below 5%, and recent appointments can all reset or break it.</p>
+
+<h2>The trading company test</h2>
+<p>A company fails if its non-trading activities are <strong>substantial</strong> — in practice, more than about 20% of assets, income, expenses or management time. Large cash balances are the usual culprit. A company that has accumulated significant surplus cash over the years can find itself outside the relief at precisely the moment it matters.</p>
+<p>This is fixable, but not quickly. Extracting or deploying surplus cash takes planning and time, which is why a BADR review two years before a sale is worth far more than one two months before.</p>
+
+<h2>What still works</h2>
+<h3>Spreading across shareholders</h3>
+<p>The £1m limit is per person, not per company. A genuine spousal shareholding, held for the full two years and meeting all the conditions in their own right, doubles the available relief. This must be real ownership with real rights, established well in advance.</p>
+<h3>Pension contributions before sale</h3>
+<p>Employer contributions reduce the company&rsquo;s cash, which can help the trading test, while moving value into a tax-privileged wrapper. Both effects point the same way.</p>
+<h3>Timing the completion date</h3>
+<p>The disposal date for CGT is normally the date of the <em>contract</em>, not completion. Where a contract is conditional, it is the date the condition is satisfied. This gives some control over which tax year a gain falls into — and the payment date that follows.</p>
+
+<h2>Plan two years out, not two months</h2>
+<p>Almost every BADR problem is a timing problem: a shareholding that is one month short, a company holding too much cash, a director who resigned before completion. None of these can be fixed at the point of sale.</p>
+<p>Estimate the liability on a planned disposal with the <a href="/tools/cgt">capital gains tax calculator</a>, which includes a BADR option.</p>
+`,
+faqs:[
+['What is the BADR rate in 2026/27?','18%, following the rise on 6 April 2026 from 14%. The lifetime limit remains £1,000,000 of qualifying gains.'],
+['Is BADR still worth claiming at 18%?','Yes, where the gain would otherwise be taxed at 24%. The relief saves 6 percentage points, worth up to £60,000 across the full £1m lifetime limit. It saves nothing on gains that would already fall at the 18% rate.'],
+['What are the BADR qualifying conditions?','For at least two years before disposal you must hold 5% of ordinary shares and voting rights, be entitled to 5% of profits and assets on winding up, be an officer or employee, and the company must be trading or the holding company of a trading group.'],
+['Can holding too much cash disqualify my company?','Yes. If non-trading activities are substantial — broadly more than about 20% of assets, income or management time — the company fails the trading test. Large accumulated cash balances are the most common cause, and fixing it takes time.'],
+['Can my spouse also claim BADR?','Yes, if they hold shares in their own right meeting all conditions for the full two years. The £1m limit is per person, so genuine joint ownership can double the relief available.']
+],
+cta:{h:'Planning an exit in the next few years?',p:'A BADR review two years out costs little and routinely saves five figures. We check the shareholding, the trading test and the timing together.',b:'Book an exit planning review'},
+related:['corporation-tax-marginal-relief','dividend-tax-2026','sole-trader-vs-limited-company']
+},
+
+'scottish-income-tax':{
+t:'Scottish Income Tax 2026/27 | The New 48% Top Rate',
+d:'Scottish income tax rates for 2026/27 including the 48% top rate. How Scottish rates differ from the rest of the UK, what they cost at each income level, and the levers that still work.',
+tag:'Personal Tax', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
+h1:'Scotland&rsquo;s <em>48% top rate.</em>',
+kicker:'Six bands, a higher top rate, and the planning levers that still apply either side of the border.',
+body:`
+<p class="g-lead">The 2026/27 Scottish Budget pushed the top rate to 48% above £125,140, with six bands now in play. For higher earners the gap against the rest of the UK is material — and it is widest precisely where most planning decisions are made.</p>
+
+<h2>The 2026/27 Scottish bands</h2>
+<table class="g-table">
+<thead><tr><th>Band</th><th>Income</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>Personal allowance</td><td>Up to £12,570</td><td>0%</td></tr>
+<tr><td>Starter</td><td>Next £3,967</td><td>19%</td></tr>
+<tr><td>Basic</td><td>Next £12,989</td><td>20%</td></tr>
+<tr><td>Intermediate</td><td>Next £14,136</td><td>21%</td></tr>
+<tr><td>Higher</td><td>To £112,570</td><td>42%</td></tr>
+<tr><td>Advanced</td><td>To £125,140</td><td>45%</td></tr>
+<tr><td>Top</td><td>Over £125,140</td><td>48%</td></tr>
+</tbody></table>
+<p>Against the rest of the UK&rsquo;s 20/40/45% structure, a Scottish taxpayer is marginally better off at low incomes and pays more from around £30,000 upwards, with the gap widening sharply above the higher-rate threshold.</p>
+
+<h2>What it costs at each level</h2>
+<ul class="g-list">
+<li><strong>£30,000:</strong> about £35 <em>less</em> in Scotland — effectively neutral</li>
+<li><strong>£60,000:</strong> £1,750 a year more</li>
+<li><strong>£100,000:</strong> £3,300 a year more</li>
+<li><strong>£160,000:</strong> £6,608 a year more</li>
+</ul>
+<p>Compare both regimes directly using the Scottish toggle in the <a href="/tools/salary">salary calculator</a>.</p>
+
+<h2>What Scottish rates do and do not cover</h2>
+<p>This is the detail that drives most planning:</p>
+<ul class="g-list">
+<li><strong>Covered:</strong> employment income, self-employment profit, pensions and rental income</li>
+<li><strong>Not covered:</strong> dividends and savings interest, which are taxed at UK-wide rates everywhere</li>
+<li><strong>Not covered:</strong> National Insurance, which is UK-wide — note the NI upper threshold stays at £50,270 while the Scottish higher rate begins at £43,663, creating a band where the combined marginal rate is unusually high</li>
+</ul>
+<p>Because dividends escape Scottish rates entirely, the salary-versus-dividend decision for a Scottish company director leans further towards dividends than it would elsewhere in the UK.</p>
+
+<h2>Where you are resident</h2>
+<p>Scottish taxpayer status depends on where your <strong>main home</strong> is, not where you work or where your employer is based. If you live in Scotland and commute to England, you pay Scottish rates. If you have homes in both, it is determined by where you spend most of the year.</p>
+<p>HMRC applies this through your tax code, with an S prefix. If your circumstances change mid-year, status is decided by where you lived for the greater part of the tax year — it is not apportioned.</p>
+
+<h2>The levers that still work</h2>
+<h3>Pension contributions</h3>
+<p>Relief is given at your Scottish marginal rate, so a contribution is worth <em>more</em> to a Scottish higher or top-rate taxpayer than to an equivalent earner elsewhere in the UK. At 48%, a £10,000 contribution costs £5,200 net.</p>
+<h3>Salary sacrifice</h3>
+<p>Reduces both income tax at Scottish rates and National Insurance at UK rates, making it particularly effective in the band where the two interact badly.</p>
+<h3>Dividend extraction</h3>
+<p>For Scottish company directors, shifting the mix towards dividends sidesteps the higher Scottish earned-income rates entirely.</p>
+`,
+faqs:[
+['What is the top rate of income tax in Scotland for 2026/27?','48% on income above £125,140. Scotland has six bands in total: starter 19%, basic 20%, intermediate 21%, higher 42%, advanced 45% and top 48%.'],
+['How much more tax do Scottish taxpayers pay?','Effectively neutral at £30,000 — about £35 less, in fact. Above that the gap grows: £1,750 more a year at £60,000, £3,300 more at £100,000 and £6,608 more at £160,000, compared with the rest of the UK.'],
+['Do Scottish rates apply to dividends?','No. Dividends and savings interest are taxed at UK-wide rates everywhere, including Scotland. Only employment income, self-employment profit, pensions and rental income are subject to Scottish rates.'],
+['Am I a Scottish taxpayer if I work in England but live in Scotland?','Yes. Scottish taxpayer status depends on where your main home is, not where you work or where your employer is based.'],
+['Is pension relief better in Scotland?','Yes, for higher earners. Relief is given at your Scottish marginal rate, so a top-rate Scottish taxpayer gets 48% relief, making a £10,000 contribution cost £5,200 net.']
+],
+cta:{h:'Cross-border or Scottish-resident?',p:'We handle Scottish taxpayers and cross-border directors, and model the salary, dividend and pension mix against both regimes.',b:'Speak to an adviser'},
+related:['dividend-tax-2026','self-assessment-tax-return','sole-trader-vs-limited-company']
+}
+
+};
+
 /* Most-searched UK salaries -> one indexable page each (programmatic SEO) */
 const POP_SALARIES=[20000,22000,25000,26000,27000,28000,30000,32000,33000,35000,36000,38000,40000,42000,45000,48000,50000,55000,60000,65000,70000,75000,80000,85000,90000,100000,120000,150000];
 const TOOLMETA={
@@ -1480,14 +2221,35 @@ const TOOLMETA={
   corp:['Corporation Tax Calculator 2026/27 | Marginal Relief Included','Free UK corporation tax calculator for 2026/27. Covers the 19% small profits rate, 25% main rate and the 26.5% effective marginal relief band between 50,000 and 250,000 pounds.'],
   dividend:['Dividend Tax Calculator UK 2026/27 | Salary & Dividend Split','Free 2026/27 dividend tax calculator. Model the optimal salary and dividend mix for directors at the 10.75%, 35.75% and 39.35% rates after the 500 pound allowance.'],
   sa:['Self Assessment Tax Calculator 2026/27 | Sole Traders & Landlords','Free UK self assessment calculator for 2026/27. Estimate income tax, Class 2 and Class 4 National Insurance and payments on account for sole traders and landlords.'],
-  taxi:['Taxi Driver Tax Calculator UK 2026/27 | Uber & Private Hire','Free tax calculator for UK taxi and private hire drivers. Compare HMRC mileage rates (55p/25p) against actual vehicle costs and estimate income tax and Class 4 NI.'],
+  taxi:['Taxi Driver Tax Calculator 2026/27 | Uber & Private Hire','Free Uber, Bolt and taxi driver tax calculator for 2026/27. See your take-home instantly, compare 55p/25p mileage against actual costs, and check every expense you can claim.'],
   cgt:['Capital Gains Tax Calculator UK 2026/27 | Property & Shares','Free UK capital gains tax calculator for 2026/27. Estimate CGT on property and shares after the annual exempt amount, including Business Asset Disposal Relief at 18%.'],
   sdlt:['Stamp Duty Calculator 2026 | SDLT for First-Time Buyers & Movers','Free UK stamp duty (SDLT) calculator. Work out your bill as a home mover, first-time buyer (300,000 pound relief) or additional property buyer with the 5% surcharge.']
 };
-function applyMeta(path,tool){
+function setJsonLd(id,obj){
+  let el=document.getElementById(id);
+  if(!obj){if(el)el.remove();return;}
+  if(!el){el=document.createElement('script');el.type='application/ld+json';el.id=id;document.head.appendChild(el);}
+  el.textContent=JSON.stringify(obj);
+}
+/* Per-page breadcrumb. The old sitewide BreadcrumbList listed the whole nav,
+   so Google rendered "... > About > Contact" under every single result. */
+function setBreadcrumb(trail){
+  setJsonLd('ld-crumb',{"@context":"https://schema.org","@type":"BreadcrumbList",
+    itemListElement:trail.map(function(t,i){return{"@type":"ListItem",position:i+1,name:t[0],item:SITE+t[1]};})});
+}
+const CRUMBS={home:null,
+  services:[['Home','/'],['Services','/services']],
+  tools:[['Home','/'],['Tax Calculators','/tools']],
+  knowledge:[['Home','/'],['Knowledge','/knowledge']],
+  about:[['Home','/'],['About','/about']],
+  contact:[['Home','/'],['Contact','/contact']],
+  privacy:[['Home','/'],['Privacy','/privacy']],
+  salarylp:[['Home','/'],['Tax Calculators','/tools'],['Salary After Tax','/tools/salary']]};
+function applyMeta(path,tool,slug){
   let m=META[path]||META.home;
   let canon=SITE+(path==='home'?'/':'/'+path);
   if(path==='tools'&&tool&&TOOLMETA[tool]){m=TOOLMETA[tool];canon=SITE+'/tools/'+tool;}
+  if(path==='guide'&&slug&&GUIDES[slug]){m=[GUIDES[slug].t,GUIDES[slug].d];canon=SITE+'/knowledge/'+slug;}
   document.title=m[0];
   document.querySelector('meta[name="description"]').setAttribute('content',m[1]);
   let c=document.querySelector('link[rel="canonical"]');
@@ -1499,6 +2261,24 @@ function applyMeta(path,tool){
   document.querySelector('meta[property="og:title"]').setAttribute('content',m[0]);
   document.querySelector('meta[property="og:description"]').setAttribute('content',m[1]);
   document.querySelector('meta[property="og:url"]').setAttribute('content',canon);
+  let ogt=document.querySelector('meta[property="og:type"]');
+  if(ogt)ogt.setAttribute('content',path==='guide'?'article':'website');
+  if(path==='guide'&&slug&&GUIDES[slug]){
+    const g=GUIDES[slug];
+    setBreadcrumb([['Home','/'],['Knowledge','/knowledge'],[g.t.split(' | ')[0],'/knowledge/'+slug]]);
+    setJsonLd('ld-article',{"@context":"https://schema.org","@type":"Article",
+      headline:g.t.split(' | ')[0],description:g.d,inLanguage:"en-GB",
+      datePublished:g.iso,dateModified:g.iso,
+      mainEntityOfPage:{"@type":"WebPage","@id":canon},
+      author:{"@id":SITE+"/#org"},publisher:{"@id":SITE+"/#org"},
+      articleSection:g.tag,keywords:g.t});
+    setJsonLd('ld-gfaq',{"@context":"https://schema.org","@type":"FAQPage",
+      mainEntity:g.faqs.map(function(f){return{"@type":"Question",name:f[0],
+        acceptedAnswer:{"@type":"Answer",text:f[1]}};})});
+  }else{
+    setJsonLd('ld-article',null); setJsonLd('ld-gfaq',null);
+    setBreadcrumb(CRUMBS[path]||[['Home','/']]);
+  }
 }
 function go(path){history.pushState(null,'',path);route();}
 function route(){
@@ -1511,10 +2291,13 @@ function route(){
   if(_mt){if(TOOLS[_mt[1]])toolSlug=_mt[1];path='tools';}
   const _ms=path.match(/^salary\/(\d{4,7})$/);
   if(_ms){salaryAmt=parseInt(_ms[1],10);path='salarylp';}
-  const known=['home','services','tools','knowledge','about','contact','login','portal','privacy','salarylp'];
+  let guideSlug=null;
+  const _mg=path.match(/^knowledge\/([a-z0-9-]+)$/);
+  if(_mg){if(GUIDES[_mg[1]]){guideSlug=_mg[1];path='guide';}else{path='knowledge';}}
+  const known=['home','services','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide'];
   if(!known.includes(path))path='home';
   if(path==='tools'&&!toolSlug){const _q=new URLSearchParams(query||'').get('tab');if(_q&&TOOLS[_q])toolSlug=_q;}
-  applyMeta(path,toolSlug);
+  applyMeta(path,toolSlug,guideSlug);
   pages.forEach(p=>p.classList.toggle('active',p.dataset.page===path));
   navLinks.forEach(a=>a.classList.toggle('active',a.dataset.r===path));
   document.getElementById('mMenu').classList.remove('open');
@@ -1526,6 +2309,8 @@ function route(){
     if(toolSlug)selectTool(toolSlug);else if(!currentTool)selectTool('salary');
   }
   if(path==='salarylp')renderSalaryLp(salaryAmt);
+  if(path==='guide')renderGuide(guideSlug);
+  if(path==='knowledge')renderGuideIndex();
   if(path==='portal'){
     if(!sbSession){go('/login');return;}
     loadPortal();
@@ -1655,9 +2440,24 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
 document.getElementById('circForm').addEventListener('submit',function(e){
   e.preventDefault();
   const em=this.querySelector('input[type=email]').value;
-  supaInsert('circular_subscribers',{email:em}).catch(()=>{});
-  this.querySelector('button').textContent='✓ Requested';
-  this.querySelector('input').value='';
+  const btn=this.querySelector('button'),inp=this.querySelector('input'),form=this;
+  btn.textContent='Sending...';btn.disabled=true;
+  /* Netlify Forms is the durable fallback: it keeps working if Supabase is
+     paused or down, which previously lost signups silently. */
+  const netlify=fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({'form-name':'circular',email:em}).toString()});
+  Promise.allSettled([supaInsert('circular_subscribers',{email:em}),netlify]).then(function(r){
+    const ok=r.some(function(x){return x.status==='fulfilled'&&x.value&&x.value.ok;});
+    btn.disabled=false;
+    if(ok){btn.textContent='✓ Requested';inp.value='';}
+    else{btn.textContent='Try again';
+      if(!form.querySelector('.circ-err')){
+        const d=document.createElement('p');d.className='circ-err';
+        d.style.cssText='flex:1 0 100%;color:#FF8A8A;font-size:13px;margin-top:4px';
+        d.innerHTML='Sorry — that did not save. Please email <a href="mailto:contact@xconsultants.co.uk" style="color:#fff">contact@xconsultants.co.uk</a> and we will add you.';
+        form.appendChild(d);}
+    }
+  });
 });
 
 /* ================================================================
@@ -1983,6 +2783,84 @@ function selectTool(k){
   window.__calcFirst=true;
   recalc();
 }
+/* ============================================================
+   GUIDE RENDERING — /knowledge and /knowledge/<slug>
+============================================================ */
+const GUIDE_TOOL={
+ 'taxi-driver-tax-return':['taxi','Taxi Driver Tax Calculator'],
+ 'uber-driver-tax':['taxi','Uber Driver Tax Calculator'],
+ 'corporation-tax-marginal-relief':['corp','Corporation Tax Calculator'],
+ 'dividend-tax-2026':['dividend','Dividend Tax Calculator'],
+ 'self-assessment-tax-return':['sa','Self Assessment Calculator'],
+ 'sole-trader-vs-limited-company':['corp','Corporation Tax Calculator'],
+ 'mtd-income-tax':['sa','Self Assessment Calculator'],
+ 'first-time-buyer-stamp-duty':['sdlt','Stamp Duty Calculator'],
+ 'badr-exit-timing':['cgt','Capital Gains Calculator'],
+ 'scottish-income-tax':['salary','Salary Calculator']
+};
+const GUIDE_ORDER=['taxi-driver-tax-return','uber-driver-tax','self-assessment-tax-return','corporation-tax-marginal-relief','dividend-tax-2026','sole-trader-vs-limited-company','mtd-income-tax','badr-exit-timing','first-time-buyer-stamp-duty','scottish-income-tax'];
+
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function renderGuide(slug){
+  const host=document.getElementById('guideBody');
+  if(!host)return;
+  const g=GUIDES[slug];
+  if(!g){go('/knowledge');return;}
+  const short=g.t.split(' | ')[0];
+  const tool=GUIDE_TOOL[slug];
+  const faq=g.faqs.map(function(f){
+    return '<details><summary>'+esc(f[0])+'</summary><div class="g-ans">'+f[1]+'</div></details>';
+  }).join('');
+  const rel=g.related.filter(function(r){return GUIDES[r];}).map(function(r){
+    return '<a href="/knowledge/'+r+'">'+esc(GUIDES[r].t.split(' | ')[0])+'</a>';
+  }).join('');
+  host.innerHTML=
+   '<div class="page-hero wrap g-hero">'+
+     '<div class="g-crumb"><a href="/">Home</a><span>/</span><a href="/knowledge">Knowledge</a><span>/</span>'+esc(short)+'</div>'+
+     '<h1 class="display" style="font-size:clamp(30px,5.2vw,56px);max-width:16ch">'+g.h1+'</h1>'+
+     '<p class="lead" style="max-width:640px;margin-top:14px">'+esc(g.kicker)+'</p>'+
+     '<div class="g-meta"><b>'+esc(g.tag)+'</b><i>'+esc(g.dateLabel)+'</i><i>&middot;</i><i>'+esc(g.read)+'</i></div>'+
+   '</div>'+
+   '<div class="wrap"><div class="g-wrap">'+
+     '<article class="g-body">'+g.body+
+       '<div class="g-faq"><h2 style="margin-bottom:18px">Common questions</h2>'+faq+'</div>'+
+       '<div class="g-cta"><h3>'+esc(g.cta.h)+'</h3><p>'+esc(g.cta.p)+'</p>'+
+         '<a class="btn" style="background:#fff;color:#0A1322" href="/contact">'+esc(g.cta.b)+'</a></div>'+
+     '</article>'+
+     '<aside class="g-side">'+
+       (tool?'<a class="g-toolbtn" href="/tools/'+tool[0]+'" style="margin-bottom:16px"><svg class="ico" style="width:19px;height:19px;flex:none"><use href="#i-percent"/></svg><span>'+esc(tool[1])+'</span></a>':'')+
+       (rel?'<div class="g-card"><h4>Related guides</h4>'+rel+'</div>':'')+
+       '<div class="g-card"><h4>All guides</h4>'+
+         GUIDE_ORDER.filter(function(k){return k!==slug;}).slice(0,6).map(function(k){
+           return '<a href="/knowledge/'+k+'">'+esc(GUIDES[k].t.split(' | ')[0])+'</a>';}).join('')+
+       '</div>'+
+     '</aside>'+
+   '</div></div>';
+}
+
+function renderGuideIndex(){
+  const host=document.getElementById('articleList');
+  if(!host||host.dataset.built)return;
+  host.innerHTML=GUIDE_ORDER.map(function(k){
+    const g=GUIDES[k];
+    return '<a class="g-item" href="/knowledge/'+k+'"><b>'+esc(g.tag)+'</b>'+
+      '<h3>'+esc(g.t.split(' | ')[0])+'</h3>'+
+      '<p>'+esc(g.d.length>150?g.d.slice(0,148)+'...':g.d)+'</p>'+
+      '<span class="g-read">'+esc(g.dateLabel)+' &middot; '+esc(g.read)+'</span></a>';
+  }).join('')+
+  '<a class="g-item" href="/salary/50000"><b>Personal Tax</b><h3>Take-home pay by salary</h3>'+
+  '<p>What any UK salary actually pays after income tax and National Insurance in 2026/27, with a page for every common figure.</p>'+
+  '<span class="g-read">Updated monthly &middot; 2 min read</span></a>';
+  /* The article grid is the whole point of this page, so it must never depend
+     on IntersectionObserver + a staggered transition to become visible.
+     Those stall in a background tab and previously left /tools blank on landing. */
+  host.classList.add('vis');
+  host.removeAttribute('data-stagger');
+  [].forEach.call(host.children,function(c){c.style.opacity='1';c.style.transform='none';c.style.transitionDelay='0s';});
+  host.dataset.built='1';
+}
+
 function renderSalaryLp(amt){
   const host=document.getElementById('salaryLpBody');
   if(!host)return;
