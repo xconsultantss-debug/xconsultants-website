@@ -1,0 +1,48 @@
+name: Supabase keep-alive
+
+# The Supabase free tier pauses a project after ~7 days of inactivity.
+# When it pauses, the hostname stops resolving (NXDOMAIN) and the signup
+# gate, client portal and newsletter all break silently. This pings the
+# database every 3 days so the project never sits idle long enough to pause.
+#
+# No key is stored here: the publishable key is read from the live site at
+# runtime, so it stays correct if the key is ever rotated.
+
+on:
+  schedule:
+    - cron: "23 7 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          set -euo pipefail
+          BASE="https://cxgmjncyvhldvbylzfxl.supabase.co"
+
+          KEY=$(curl -fsS --max-time 30 https://xconsultants.co.uk/ \
+                | grep -oE "sb_publishable_[A-Za-z0-9_-]+" | head -1)
+          if [ -z "$KEY" ]; then
+            echo "::error::Could not read the publishable key from the live site."
+            exit 1
+          fi
+          echo "Publishable key found (${#KEY} chars)."
+
+          # Real query through PostgREST so Postgres actually sees traffic.
+          CODE=$(curl -s -o /tmp/out -w "%{http_code}" --max-time 60 \
+                 "$BASE/rest/v1/circular_subscribers?select=*&limit=1" \
+                 -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "REST query -> HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            echo "::error::Supabase did not respond 200 (got $CODE)."
+            cat /tmp/out || true
+            exit 1
+          fi
+
+          AUTH=$(curl -s -o /dev/null -w "%{http_code}" --max-time 45 \
+                 "$BASE/auth/v1/health" -H "apikey: $KEY")
+          echo "Auth health -> HTTP $AUTH"
+
+          echo "Supabase is awake."
