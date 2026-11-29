@@ -60,6 +60,13 @@
 .g-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .g-meta b{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(65,173,236,.25);border-radius:var(--pill);padding:5px 12px}
 .g-meta i{font-style:normal;font-size:12px;color:var(--muted-2)}
+.g-byline{margin-top:14px;font-size:13px;color:var(--muted-2);line-height:1.6;max-width:600px}
+.g-byline strong{color:var(--muted)}
+.g-src{margin-top:40px;background:var(--glass);border:1px solid var(--line);border-radius:var(--rad-sm);padding:18px 20px}
+.g-src h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:12px}
+.g-src a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.g-src a:last-child{border-bottom:none}
+.g-src a:hover{color:var(--blue)}
 .g-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:46px;align-items:start}
 .g-body{max-width:760px;min-width:0}
 .g-body h2{font-family:var(--serif);font-size:clamp(23px,3vw,31px);font-weight:500;letter-spacing:-.01em;margin:42px 0 14px;color:var(--txt)}
@@ -2270,7 +2277,8 @@ function applyMeta(path,tool,slug){
       headline:g.t.split(' | ')[0],description:g.d,inLanguage:"en-GB",
       datePublished:g.iso,dateModified:g.iso,
       mainEntityOfPage:{"@type":"WebPage","@id":canon},
-      author:{"@id":SITE+"/#org"},publisher:{"@id":SITE+"/#org"},
+      author:{"@type":"Person",name:"Nouman",jobTitle:"ACCA member and founder",worksFor:{"@id":SITE+"/#org"},url:SITE+"/about"},
+      publisher:{"@id":SITE+"/#org"},
       articleSection:g.tag,keywords:g.t});
     setJsonLd('ld-gfaq',{"@context":"https://schema.org","@type":"FAQPage",
       mainEntity:g.faqs.map(function(f){return{"@type":"Question",name:f[0],
@@ -2786,6 +2794,31 @@ function selectTool(k){
 /* ============================================================
    GUIDE RENDERING — /knowledge and /knowledge/<slug>
 ============================================================ */
+/* GOV.UK citations per guide. Outbound links to primary sources are a trust
+   signal that matters for YMYL (tax) content; every URL verified 200. */
+const GUIDE_SRC={
+ 'taxi-driver-tax-return':[['Expenses if you are self-employed','https://www.gov.uk/expenses-if-youre-self-employed'],['Simplified expenses','https://www.gov.uk/simpler-income-tax-simplified-expenses'],['Self Assessment deadlines','https://www.gov.uk/self-assessment-tax-returns/deadlines']],
+ 'uber-driver-tax':[['Working for yourself','https://www.gov.uk/working-for-yourself'],['Simplified expenses','https://www.gov.uk/simpler-income-tax-simplified-expenses'],['When to register for VAT','https://www.gov.uk/vat-registration/when-to-register']],
+ 'self-assessment-tax-return':[['Self Assessment deadlines','https://www.gov.uk/self-assessment-tax-returns/deadlines'],['Self Assessment penalties','https://www.gov.uk/self-assessment-tax-returns/penalties'],['Payments on account','https://www.gov.uk/understand-self-assessment-bill/payments-on-account']],
+ 'corporation-tax-marginal-relief':[['Corporation Tax rates','https://www.gov.uk/corporation-tax-rates'],['Corporation Tax marginal relief','https://www.gov.uk/guidance/corporation-tax-marginal-relief']],
+ 'dividend-tax-2026':[['Tax on dividends','https://www.gov.uk/tax-on-dividends'],['Corporation Tax rates','https://www.gov.uk/corporation-tax-rates']],
+ 'sole-trader-vs-limited-company':[['Set up a business','https://www.gov.uk/set-up-business'],['Corporation Tax rates','https://www.gov.uk/corporation-tax-rates'],['Tax on dividends','https://www.gov.uk/tax-on-dividends']],
+ 'mtd-income-tax':[['Making Tax Digital for Income Tax','https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax']],
+ 'badr-exit-timing':[['Business Asset Disposal Relief','https://www.gov.uk/business-asset-disposal-relief']],
+ 'first-time-buyer-stamp-duty':[['Stamp Duty Land Tax rates','https://www.gov.uk/stamp-duty-land-tax/residential-property-rates']],
+ 'scottish-income-tax':[['Scottish Income Tax','https://www.gov.uk/scottish-income-tax']]
+};
+/* Calculator -> the guide that explains it. The tools earn the traffic, so
+   they should hand visitors on to the deeper content rather than dead-end. */
+const TOOL_GUIDE={
+ taxi:['taxi-driver-tax-return','Read the full taxi &amp; Uber driver tax guide'],
+ corp:['corporation-tax-marginal-relief','Read the corporation tax &amp; marginal relief guide'],
+ dividend:['dividend-tax-2026','Read the dividend tax &amp; salary split guide'],
+ sa:['self-assessment-tax-return','Read the full Self Assessment guide'],
+ cgt:['badr-exit-timing','Read the BADR &amp; exit timing guide'],
+ sdlt:['first-time-buyer-stamp-duty','Read the first-time buyer stamp duty guide'],
+ salary:['scottish-income-tax','Compare Scottish and rest-of-UK income tax']
+};
 const GUIDE_TOOL={
  'taxi-driver-tax-return':['taxi','Taxi Driver Tax Calculator'],
  'uber-driver-tax':['taxi','Uber Driver Tax Calculator'],
@@ -2821,9 +2854,13 @@ function renderGuide(slug){
      '<h1 class="display" style="font-size:clamp(30px,5.2vw,56px);max-width:16ch">'+g.h1+'</h1>'+
      '<p class="lead" style="max-width:640px;margin-top:14px">'+esc(g.kicker)+'</p>'+
      '<div class="g-meta"><b>'+esc(g.tag)+'</b><i>'+esc(g.dateLabel)+'</i><i>&middot;</i><i>'+esc(g.read)+'</i></div>'+
+     '<p class="g-byline">Written by <strong>Nouman</strong>, ACCA member and founder of X Consultants, Reading &middot; Reviewed for the 2026/27 tax year</p>'+
    '</div>'+
    '<div class="wrap"><div class="g-wrap">'+
      '<article class="g-body">'+g.body+
+       ((GUIDE_SRC[slug]||[]).length?'<div class="g-src"><h4>Official sources</h4>'+
+         GUIDE_SRC[slug].map(function(x){return '<a href="'+x[1]+'" rel="noopener nofollow" target="_blank">'+esc(x[0])+' &nearr;</a>';}).join('')+
+       '</div>':'')+
        '<div class="g-faq"><h2 style="margin-bottom:18px">Common questions</h2>'+faq+'</div>'+
        '<div class="g-cta"><h3>'+esc(g.cta.h)+'</h3><p>'+esc(g.cta.p)+'</p>'+
          '<a class="btn" style="background:#fff;color:#0A1322" href="/contact">'+esc(g.cta.b)+'</a></div>'+
@@ -2955,6 +2992,7 @@ function recalc(u){
    '<div class="bar-viz">'+r.bars.map(b=>'<i style="width:'+(Math.max(0,b.v)/barTotal*100)+'%;background:'+b.c+'"></i>').join('')+'</div>'+
    '<div class="legend">'+r.bars.filter(b=>b.v>0).map(b=>'<span><i style="background:'+b.c+'"></i>'+b.l+' · '+fmt0(b.v)+'</span>').join('')+'</div>'+
    '<div class="breakdown">'+r.rows.map(x=>'<div class="row'+(x.total?' total':'')+'"><span>'+x.n+'</span><b>'+(x.v<0?'− ':'')+fmt(Math.abs(x.v))+'</b></div>').join('')+'</div>'+
+   (TOOL_GUIDE[currentTool]?'<a class="g-toolbtn" style="margin-top:16px" href="/knowledge/'+TOOL_GUIDE[currentTool][0]+'"><svg class="ico" style="width:18px;height:18px;flex:none"><use href="#i-book"/></svg><span>'+TOOL_GUIDE[currentTool][1]+' →</span></a>':'')+
    '<p class="disclaimer">'+r.note+' This is an estimate based on standard 2026/27 UK rates and does not constitute tax advice. <a href="/contact" style="color:var(--blue)">Speak to us →</a></p>'+
    (window.__xcFreeHint?window.__xcFreeHint():'');
   window.__calcFirst=false;
