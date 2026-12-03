@@ -35,3 +35,4 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 Sitemap: https://xconsultants.co.uk/sitemap.xml
+Sitemap: https://xconsultants.co.uk/sitemap-guides.xml
