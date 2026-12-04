@@ -60,6 +60,14 @@
 .g-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
 .g-meta b{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(65,173,236,.25);border-radius:var(--pill);padding:5px 12px}
 .g-meta i{font-style:normal;font-size:12px;color:var(--muted-2)}
+.ans-grid{display:grid;gap:30px;margin-top:34px;max-width:820px}
+.ans-block h2{font-family:var(--serif);font-size:clamp(20px,2.6vw,26px);font-weight:500;margin-bottom:4px;color:var(--txt)}
+.ans-note{font-size:13.5px;color:var(--muted-2);line-height:1.6;margin-top:-4px}
+.g-answer{background:linear-gradient(135deg,rgba(65,173,236,.12),rgba(11,114,231,.07));border:1px solid rgba(65,173,236,.3);border-left:4px solid var(--blue);border-radius:var(--rad-sm);padding:22px 26px;margin:26px 0 8px;max-width:820px}
+.g-answer h2{font-size:10px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 10px!important;font-family:var(--sans)!important}
+.g-answer p{color:var(--txt);font-size:16.5px;line-height:1.72;margin:0}
+@media(max-width:560px){.g-answer{padding:18px 19px}.g-answer p{font-size:15.5px}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .g-byline{margin-top:14px;font-size:13px;color:var(--muted-2);line-height:1.6;max-width:600px}
 .g-byline strong{color:var(--muted)}
 .g-src{margin-top:40px;background:var(--glass);border:1px solid var(--line);border-radius:var(--rad-sm);padding:18px 20px}
@@ -1318,19 +1326,21 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       <div class="calc-panel rv-r">
         <h3>Book a consultation</h3>
         <p class="calc-sub">Confidential · No obligation</p>
-        <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify>
+        <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" netlify>
+          <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <input type="hidden" name="form-name" value="contact">
           <div class="f-row">
-            <div class="f-group"><label>Full name</label><input name="name" required placeholder="Jane Smith"></div>
-            <div class="f-group"><label>Email</label><input name="email" type="email" required placeholder="jane@company.co.uk"></div>
+            <div class="f-group"><label>Full name</label><input name="name" required maxlength="80" placeholder="Jane Smith"></div>
+            <div class="f-group"><label>Email</label><input name="email" type="email" required maxlength="120" placeholder="jane@company.co.uk"></div>
           </div>
           <div class="f-row">
-            <div class="f-group"><label>Phone (optional)</label><input name="phone" placeholder="07···"></div>
+            <div class="f-group"><label>Phone (optional)</label><input name="phone" maxlength="25" placeholder="07···"></div>
             <div class="f-group"><label>I am a…</label><select name="type"><option>Limited company director</option><option>Sole trader</option><option>Taxi / private hire driver</option><option>Landlord</option><option>Starting a new business</option><option>Other</option></select></div>
           </div>
-          <div class="f-group"><label>How can we help?</label><textarea name="message" required placeholder="Briefly describe your situation…"></textarea></div>
+          <div class="f-group"><label>How can we help?</label><textarea name="message" required maxlength="3000" placeholder="Briefly describe your situation…"></textarea></div>
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Request Consultation</button>
           <div class="form-ok" id="formOk">✓ Thank you — your request has been received. We will reply within one working day.</div>
+          <div class="form-ok" id="formErr" style="display:none;background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.4);color:#FF8A8A">We could not save that — please email <a href="mailto:contact@xconsultants.co.uk" style="color:#fff">contact@xconsultants.co.uk</a> and we will pick it up.</div>
         </form>
       </div>
     </div>
@@ -1415,6 +1425,8 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
 <section class="page" data-page="guide"><div id="guideBody"></div></section>
 
+<section class="page" data-page="answers"><div id="answersBody"></div></section>
+
 <section class="page" data-page="salarylp">
   <div class="wrap" id="salaryLpBody"></div>
 </section>
@@ -1494,7 +1506,8 @@ select option:checked,select option:hover{background:#123056;color:#fff}
           <a href="mailto:contact@xconsultants.co.uk" aria-label="Email"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
         </div>
       </div>
-      <div><h5>Practice</h5><a href="/services">Services</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a><a href="/contact">Contact</a><a href="/login" id="fNavPortal">Client Portal</a></div>
+      <div><h5>Practice</h5><a href="/services">Services</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a>
+          <a href="/answers">Tax Rates 2026/27</a><a href="/contact">Contact</a><a href="/login" id="fNavPortal">Client Portal</a></div>
       <div><h5>Tools</h5><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/taxi">Taxi Specialist</a></div>
       <div><h5>Get in touch</h5><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
     </div>
@@ -1505,7 +1518,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0"></script>
 <script>
 /* ================= ROUTER ================= */
 document.querySelectorAll('.article').forEach(a=>a.addEventListener('click',()=>a.classList.toggle('open')));
@@ -1526,6 +1539,7 @@ const META={
   login:['Client Portal Login | X Consultants','Secure client portal for X Consultants clients: documents, enquiries and engagement details.'],
   portal:['Your Dashboard | X Consultants Client Portal','Secure client dashboard.'],
   privacy:['Privacy & Cookie Notice | X Consultants','How X Consultants collects, uses and protects your personal information, and how we use cookies and Google Analytics. Your rights under UK GDPR.'],
+  answers:['UK Tax Rates & Thresholds 2026/27 | Quick Reference','Every UK tax rate and threshold for the 2026/27 tax year on one page: income tax, National Insurance, dividend tax, corporation tax with marginal relief, VAT, capital gains, stamp duty, mileage and student loans.'],
   guide:['UK Tax Guides | X Consultants','In-depth guides to UK tax for 2026/27: taxi and Uber driver tax, corporation tax marginal relief, dividend tax, self assessment and Making Tax Digital.'],
   salarylp:['UK Salary After Tax Calculator 2026/27 | X Consultants','Work out take-home pay on any UK salary for the 2026/27 tax year, after income tax and National Insurance.']
 };
@@ -1536,6 +1550,7 @@ const META={
 const GUIDES={
 
 'taxi-driver-tax-return':{
+a:`A UK taxi or private hire driver pays income tax and Class 4 National Insurance on profit, not on fares. For 2026/27 the first £12,570 of profit is tax free, then 20% income tax plus 6% National Insurance applies up to £50,270. A driver with £42,000 of fares and £15,400 of allowable costs has a £26,600 profit and pays £3,648 in total.`,
 t:'Taxi Driver Tax Return 2026/27 | Tax, Expenses & Deadlines',
 d:'A complete guide to the taxi driver tax return for 2026/27. How much tax private hire and Uber drivers pay, every expense you can claim, mileage vs actual costs, deadlines and penalties.',
 tag:'Drivers', dateLabel:'November 2026', iso:'2026-11-28', read:'10 min read',
@@ -1639,6 +1654,7 @@ related:['uber-driver-tax','self-assessment-tax-return','sole-trader-vs-limited-
 },
 
 'uber-driver-tax':{
+a:`Uber, Bolt and Uber Eats drivers in the UK are self-employed and must register for Self Assessment once driving income passes £1,000 in a tax year. Uber deducts no tax. You declare the gross fare and claim Uber's service fee as an expense. On £38,000 of fares with £17,880 of costs, income tax and Class 4 NI come to £1,963.`,
 t:'Uber Driver Tax UK 2026/27 | What You Owe, With Examples',
 d:'How Uber, Uber Eats and Bolt drivers are taxed in the UK for 2026/27. Work out tax on your Uber earnings, what to deduct, the VAT question, and how much to set aside each week.',
 tag:'Drivers', dateLabel:'November 2026', iso:'2026-11-28', read:'8 min read',
@@ -1702,6 +1718,7 @@ related:['taxi-driver-tax-return','self-assessment-tax-return','mtd-income-tax']
 },
 
 'corporation-tax-marginal-relief':{
+a:`UK corporation tax is 19% on profits up to £50,000 and 25% on profits above £250,000. Between those figures marginal relief applies, which makes the effective rate on each additional pound 26.5% — higher than the main rate itself. Marginal relief is calculated as (£250,000 minus profit) multiplied by 3 and divided by 200.`,
 t:'Corporation Tax 2026/27 | Marginal Relief & the 26.5% Trap',
 d:'UK corporation tax rates for 2026/27: the 19% small profits rate, 25% main rate and how marginal relief creates an effective 26.5% band between £50,000 and £250,000 — plus three legitimate ways to reduce it.',
 tag:'Corporation Tax', dateLabel:'November 2026', iso:'2026-11-28', read:'9 min read',
@@ -1767,6 +1784,7 @@ related:['dividend-tax-2026','sole-trader-vs-limited-company','badr-exit-timing'
 },
 
 'dividend-tax-2026':{
+a:`From 6 April 2026 UK dividends are taxed at 10.75% in the basic rate band, 35.75% in the higher rate band and 39.35% above £125,140, after a £500 dividend allowance. These rates apply across the whole UK including Scotland. A director on a £12,570 salary taking £40,000 of dividends pays £4,821 in dividend tax.`,
 t:'Dividend Tax 2026/27 | Rates & the Best Salary Split',
 d:'UK dividend tax rates for 2026/27: 10.75%, 35.75% and 39.35% after a £500 allowance. How the April rise changes the optimal director salary and dividend mix, with worked examples.',
 tag:'Directors', dateLabel:'November 2026', iso:'2026-11-28', read:'8 min read',
@@ -1831,6 +1849,7 @@ related:['corporation-tax-marginal-relief','sole-trader-vs-limited-company','bad
 },
 
 'self-assessment-tax-return':{
+a:`The 2026/27 Self Assessment return must be filed online and paid by 31 January 2028. Filing one day late costs £100 even if you owe nothing, then £10 a day up to £900 after three months. If your bill exceeds £1,000 you also make payments on account, so a first profitable year's January payment is roughly 150% of the liability.`,
 t:'Self Assessment 2026/27 | Deadlines, Penalties & Reliefs',
 d:'A plain-English guide to the 2026/27 Self Assessment tax return: who must file, the 31 January deadline, payments on account, penalties, and the expenses and reliefs people most often miss.',
 tag:'Compliance', dateLabel:'November 2026', iso:'2026-11-28', read:'8 min read',
@@ -1907,6 +1926,7 @@ related:['taxi-driver-tax-return','mtd-income-tax','sole-trader-vs-limited-compa
 },
 
 'sole-trader-vs-limited-company':{
+a:`For 2026/27, if you withdraw all your profit, a sole trader usually pays less total tax than a limited company — £1,410 less at £80,000 of profit and £3,566 less at £100,000 — because the April dividend rise stacks on top of corporation tax. If you retain profit in the company instead, the company wins decisively: £8,170 less tax at £80,000.`,
 t:'Sole Trader vs Limited Company 2026/27 | Which Saves More Tax?',
 d:'Sole trader or limited company in 2026/27? After the April dividend rise the usual advice is out of date. We run the real numbers at seven profit levels and show where each one actually wins.',
 tag:'Structuring', dateLabel:'November 2026', iso:'2026-11-28', read:'7 min read',
@@ -1988,6 +2008,7 @@ cta:{h:'We model both routes on your actual figures.',p:'Extraction and retentio
 related:['corporation-tax-marginal-relief','dividend-tax-2026','self-assessment-tax-return']
 },
 'mtd-income-tax':{
+a:`Making Tax Digital for Income Tax applies to sole traders and landlords whose combined gross self-employment and property income exceeds £50,000. You must keep digital records and send four quarterly updates plus a final declaration instead of one annual return. Late submissions earn penalty points, with a £200 penalty once you reach four points.`,
 t:'Making Tax Digital for Income Tax | Who Is In, What to Do',
 d:'Making Tax Digital for Income Tax is live for sole traders and landlords over £50,000. What quarterly reporting involves, the penalty points system, software requirements and how to prepare.',
 tag:'Compliance', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
@@ -2038,6 +2059,7 @@ related:['self-assessment-tax-return','taxi-driver-tax-return','sole-trader-vs-l
 },
 
 'first-time-buyer-stamp-duty':{
+a:`First-time buyers in England and Northern Ireland pay no stamp duty up to £300,000 and 5% on the portion between £300,001 and £500,000. Above £500,000 the relief disappears entirely, so a £505,000 purchase costs £15,250 against £10,000 at £500,000. Every purchaser must be a first-time buyer or the relief is lost for all of them.`,
 t:'First-Time Buyer Stamp Duty 2026 | The £300,000 Band',
 d:'How much stamp duty first-time buyers pay in 2026: the £300,000 nil-rate band, 5% to £500,000, and the cliff edge above it. Joint purchase rules and worked examples.',
 tag:'Property', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
@@ -2099,6 +2121,7 @@ related:['self-assessment-tax-return','badr-exit-timing','sole-trader-vs-limited
 },
 
 'badr-exit-timing':{
+a:`Business Asset Disposal Relief is 18% for 2026/27, up from 14%, with a £1,000,000 lifetime limit. It only saves tax where the gain would otherwise be charged at 24%, giving a 6 percentage point saving worth up to £60,000. You must have held at least 5% of the shares and been an officer or employee for the two years before the sale.`,
 t:'BADR at 18% in 2026/27 | Exit Timing & Qualifying Rules',
 d:'BADR rose to 18% in April 2026. What that means for business sale proceeds, the £1m lifetime limit, qualifying conditions and why exit timing now matters more than ever.',
 tag:'Exit Planning', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
@@ -2155,6 +2178,7 @@ related:['corporation-tax-marginal-relief','dividend-tax-2026','sole-trader-vs-l
 },
 
 'scottish-income-tax':{
+a:`Scotland has six income tax bands for 2026/27, rising to a 48% top rate above £125,140. A Scottish taxpayer pays roughly £1,750 more a year than the rest of the UK on £60,000 of income, £3,300 more at £100,000 and £6,608 more at £160,000. Dividends and savings interest are taxed at UK-wide rates everywhere, including Scotland.`,
 t:'Scottish Income Tax 2026/27 | The New 48% Top Rate',
 d:'Scottish income tax rates for 2026/27 including the 48% top rate. How Scottish rates differ from the rest of the UK, what they cost at each income level, and the levers that still work.',
 tag:'Personal Tax', dateLabel:'November 2026', iso:'2026-11-28', read:'6 min read',
@@ -2251,7 +2275,8 @@ const CRUMBS={home:null,
   about:[['Home','/'],['About','/about']],
   contact:[['Home','/'],['Contact','/contact']],
   privacy:[['Home','/'],['Privacy','/privacy']],
-  salarylp:[['Home','/'],['Tax Calculators','/tools'],['Salary After Tax','/tools/salary']]};
+  salarylp:[['Home','/'],['Tax Calculators','/tools'],['Salary After Tax','/tools/salary']],
+  answers:[['Home','/'],['Tax Rates 2026/27','/answers']]};
 function applyMeta(path,tool,slug){
   let m=META[path]||META.home;
   let canon=SITE+(path==='home'?'/':'/'+path);
@@ -2279,12 +2304,18 @@ function applyMeta(path,tool,slug){
       mainEntityOfPage:{"@type":"WebPage","@id":canon},
       author:{"@type":"Person",name:"Nouman",jobTitle:"ACCA member and founder",worksFor:{"@id":SITE+"/#org"},url:SITE+"/about"},
       publisher:{"@id":SITE+"/#org"},
-      articleSection:g.tag,keywords:g.t});
+      articleSection:g.tag,keywords:g.t,
+      abstract:g.a||g.d,
+      wordCount:g.body.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length,
+      citation:(GUIDE_SRC[slug]||[]).map(function(x){return{"@type":"CreativeWork",name:x[0],url:x[1]};}),
+      speakable:{"@type":"SpeakableSpecification",cssSelector:["#answer",".g-faq summary",".g-faq .g-ans"]},
+      isPartOf:{"@type":"CollectionPage","@id":SITE+"/knowledge"}});
     setJsonLd('ld-gfaq',{"@context":"https://schema.org","@type":"FAQPage",
       mainEntity:g.faqs.map(function(f){return{"@type":"Question",name:f[0],
         acceptedAnswer:{"@type":"Answer",text:f[1]}};})});
   }else{
     setJsonLd('ld-article',null); setJsonLd('ld-gfaq',null);
+    if(path!=='answers')setJsonLd('ld-rates',null);
     setBreadcrumb(CRUMBS[path]||[['Home','/']]);
   }
 }
@@ -2302,7 +2333,7 @@ function route(){
   let guideSlug=null;
   const _mg=path.match(/^knowledge\/([a-z0-9-]+)$/);
   if(_mg){if(GUIDES[_mg[1]]){guideSlug=_mg[1];path='guide';}else{path='knowledge';}}
-  const known=['home','services','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide'];
+  const known=['home','services','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide','answers'];
   if(!known.includes(path))path='home';
   if(path==='tools'&&!toolSlug){const _q=new URLSearchParams(query||'').get('tab');if(_q&&TOOLS[_q])toolSlug=_q;}
   applyMeta(path,toolSlug,guideSlug);
@@ -2319,6 +2350,7 @@ function route(){
   if(path==='salarylp')renderSalaryLp(salaryAmt);
   if(path==='guide')renderGuide(guideSlug);
   if(path==='knowledge')renderGuideIndex();
+  if(path==='answers')renderAnswers();
   if(path==='portal'){
     if(!sbSession){go('/login');return;}
     loadPortal();
@@ -2439,11 +2471,27 @@ function supaInsert(table,row){
 }
 document.getElementById('contactForm').addEventListener('submit',function(e){
   e.preventDefault();
-  const f=new FormData(this);
-  supaInsert('contact_messages',{name:f.get('name'),email:f.get('email'),phone:f.get('phone')||null,client_type:f.get('type'),message:f.get('message')}).catch(()=>{});
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()}).catch(()=>{});
-  document.getElementById('formOk').style.display='block';
-  this.querySelectorAll('input:not([type=hidden]),textarea').forEach(i=>i.value='');
+  const f=new FormData(this),form=this,btn=this.querySelector('button[type=submit]');
+  if(f.get('bot-field')){form.reset();return;}            /* honeypot: silent drop */
+  const ok=document.getElementById('formOk'),err=document.getElementById('formErr');
+  ok.style.display='none';err.style.display='none';
+  if(btn){btn.disabled=true;btn.dataset.lbl=btn.textContent;btn.textContent='Sending...';}
+  /* Never claim success unless a write actually succeeded. Supabase has been
+     unavailable before, and a failed Netlify POST still resolves its promise. */
+  Promise.allSettled([
+    supaInsert('contact_messages',{name:f.get('name'),email:f.get('email'),phone:f.get('phone')||null,client_type:f.get('type'),message:f.get('message')}),
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()})
+  ]).then(function(r){
+    const saved=r.some(function(x){return x.status==='fulfilled'&&x.value&&x.value.ok;});
+    if(btn){btn.disabled=false;btn.textContent=btn.dataset.lbl||'Send enquiry';}
+    if(saved){
+      ok.style.display='block';
+      form.querySelectorAll('input:not([type=hidden]),textarea').forEach(i=>i.value='');
+      if(window.gtag)gtag('event','generate_lead',{form:'contact'});
+    }else{
+      err.style.display='block';
+    }
+  });
 });
 document.getElementById('circForm').addEventListener('submit',function(e){
   e.preventDefault();
@@ -2856,7 +2904,9 @@ function renderGuide(slug){
      '<div class="g-meta"><b>'+esc(g.tag)+'</b><i>'+esc(g.dateLabel)+'</i><i>&middot;</i><i>'+esc(g.read)+'</i></div>'+
      '<p class="g-byline">Written by <strong>Nouman</strong>, ACCA member and founder of X Consultants, Reading &middot; Reviewed for the 2026/27 tax year</p>'+
    '</div>'+
-   '<div class="wrap"><div class="g-wrap">'+
+   '<div class="wrap">'+
+     (g.a?'<div class="g-answer" id="answer"><h2>Short answer</h2><p>'+esc(g.a)+'</p></div>':'')+
+   '<div class="g-wrap">'+
      '<article class="g-body">'+g.body+
        ((GUIDE_SRC[slug]||[]).length?'<div class="g-src"><h4>Official sources</h4>'+
          GUIDE_SRC[slug].map(function(x){return '<a href="'+x[1]+'" rel="noopener nofollow" target="_blank">'+esc(x[0])+' &nearr;</a>';}).join('')+
@@ -2876,6 +2926,106 @@ function renderGuide(slug){
    '</div></div>';
 }
 
+/* ============================================================
+   /answers - 2026/27 rate card. Every figure is read from Y, the
+   same constants the calculators use, so the page cannot drift.
+============================================================ */
+function renderAnswers(){
+  const host=document.getElementById('answersBody');
+  if(!host||host.dataset.built)return;
+  const pc=r=>(r*100).toFixed(r*100%1?2:0)+'%';
+  const cap=v=>v===Infinity?'no limit':fmt0(v);
+  /* Y's bands are TAXABLE income (after the personal allowance). Do not add the
+     allowance back on: it tapers to zero above the taper threshold, so a flat
+     addition overstates the higher and additional boundaries. */
+  function bandRows(bands){
+    let prev=0,out='';
+    bands.forEach(function(b){
+      const range=b.to===Infinity?('Above '+fmt0(prev)):(fmt0(prev)+' to '+fmt0(b.to));
+      out+='<tr><td>'+b.n.replace(/\s\d+(\.\d+)?%$/,'')+'</td><td>'+range+'</td><td class="num">'+pc(b.r)+'</td></tr>';
+      prev=b.to;
+    });
+    return out;
+  }
+  const T=(cap,head,rows,note)=>'<div class="ans-block"><h2>'+cap+'</h2><table class="g-table"><thead><tr>'+
+    head.map(h=>'<th'+(h[1]?' class="num"':'')+'>'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table>'+
+    (note?'<p class="ans-note">'+note+'</p>':'')+'</div>';
+
+  const sl=Object.keys(Y.SL).filter(k=>Y.SL[k]).map(function(k){
+    const names={p1:'Plan 1',p2:'Plan 2',p4:'Plan 4 (Scotland)',p5:'Plan 5',pg:'Postgraduate'};
+    return '<tr><td>'+names[k]+'</td><td>'+fmt0(Y.SL[k].t)+'</td><td class="num">'+pc(Y.SL[k].r)+'</td></tr>';
+  }).join('');
+
+  host.innerHTML=
+  '<div class="page-hero wrap tools-hero">'+
+    '<div class="g-crumb"><a href="/">Home</a><span>/</span>Tax Rates 2026/27</div>'+
+    '<h1 class="display" style="font-size:clamp(30px,5vw,52px)">UK tax rates <em>2026/27.</em></h1>'+
+    '<p class="lead" style="max-width:640px">Every rate and threshold this site calculates with, on one page. Figures apply to the tax year 6 April 2026 to 5 April 2027.</p>'+
+  '</div>'+
+  '<div class="wrap">'+
+    '<div class="g-answer" id="answer"><h2>Short answer</h2><p>For the 2026/27 UK tax year the personal allowance is '+fmt0(Y.PA)+
+      ', income tax is '+pc(Y.RUK[0].r)+' / '+pc(Y.RUK[1].r)+' / '+pc(Y.RUK[2].r)+
+      ', employee National Insurance is '+pc(Y.NI_MAIN)+' then '+pc(Y.NI_UPPER)+' above '+fmt0(Y.NI_UEL)+
+      ', dividends are taxed at '+pc(Y.DIV[0].r)+' / '+pc(Y.DIV[1].r)+' / '+pc(Y.DIV[2].r)+' after a '+fmt0(Y.DIV_ALLOW)+' allowance, and corporation tax is '+
+      pc(Y.CT_SMALL)+' to '+fmt0(Y.CT_LOWER)+' and '+pc(Y.CT_MAIN)+' above '+fmt0(Y.CT_UPPER)+', with an effective 26.5% in between.</p></div>'+
+    '<div class="ans-grid">'+
+      T('Income tax &mdash; England, Wales &amp; Northern Ireland',[['Band'],['Taxable income (after allowance)'],['Rate',1]],
+        '<tr><td>Personal allowance</td><td>First '+fmt0(Y.PA)+' of total income</td><td class="num">0%</td></tr>'+bandRows(Y.RUK),
+        'Bands apply to income after the personal allowance. On a full '+fmt0(Y.PA)+' allowance the 40% rate starts at '+fmt0(Y.PA+Y.BASIC)+' of total income. The allowance falls by £1 for every £2 above '+fmt0(Y.PA_TAPER)+' and reaches zero at '+fmt0(Y.HIGHER_TOP)+', where the 45% rate begins.')+
+      T('Income tax &mdash; Scotland',[['Band'],['Taxable income (after allowance)'],['Rate',1]],
+        '<tr><td>Personal allowance</td><td>First '+fmt0(Y.PA)+' of total income</td><td class="num">0%</td></tr>'+bandRows(Y.SCO),
+        'Scottish rates apply to earned income, pensions and rental profit. Dividends and savings interest use UK-wide rates.')+
+      T('National Insurance',[['Who'],['Band'],['Rate',1]],
+        '<tr><td>Employee (Class 1)</td><td>'+fmt0(Y.NI_PT)+' to '+fmt0(Y.NI_UEL)+'</td><td class="num">'+pc(Y.NI_MAIN)+'</td></tr>'+
+        '<tr><td>Employee (Class 1)</td><td>Above '+fmt0(Y.NI_UEL)+'</td><td class="num">'+pc(Y.NI_UPPER)+'</td></tr>'+
+        '<tr><td>Self-employed (Class 4)</td><td>'+fmt0(Y.C4_LPL)+' to '+fmt0(Y.C4_UPL)+'</td><td class="num">'+pc(Y.C4_MAIN)+'</td></tr>'+
+        '<tr><td>Self-employed (Class 4)</td><td>Above '+fmt0(Y.C4_UPL)+'</td><td class="num">'+pc(Y.C4_UPPER)+'</td></tr>','')+
+      T('Dividend tax',[['Band'],['Dividend income'],['Rate',1]],
+        '<tr><td>Dividend allowance</td><td>First '+fmt0(Y.DIV_ALLOW)+'</td><td class="num">0%</td></tr>'+
+        '<tr><td>Basic rate</td><td>To '+fmt0(Y.PA+Y.BASIC)+' total income</td><td class="num">'+pc(Y.DIV[0].r)+'</td></tr>'+
+        '<tr><td>Higher rate</td><td>To '+fmt0(Y.HIGHER_TOP)+'</td><td class="num">'+pc(Y.DIV[1].r)+'</td></tr>'+
+        '<tr><td>Additional rate</td><td>Above '+fmt0(Y.HIGHER_TOP)+'</td><td class="num">'+pc(Y.DIV[2].r)+'</td></tr>',
+        'Dividend rates are the same across the whole UK, including Scotland.')+
+      T('Corporation tax',[['Profit'],['Rate'],['Effective',1]],
+        '<tr><td>To '+fmt0(Y.CT_LOWER)+'</td><td>Small profits rate</td><td class="num">'+pc(Y.CT_SMALL)+'</td></tr>'+
+        '<tr><td>'+fmt0(Y.CT_LOWER)+' to '+fmt0(Y.CT_UPPER)+'</td><td>Marginal relief</td><td class="num">26.5%</td></tr>'+
+        '<tr><td>Above '+fmt0(Y.CT_UPPER)+'</td><td>Main rate</td><td class="num">'+pc(Y.CT_MAIN)+'</td></tr>',
+        'Marginal relief = ('+fmt0(Y.CT_UPPER)+' − profit) × 3 ÷ 200. The limits are divided between associated companies.')+
+      T('Capital gains tax',[['Item'],['Detail'],['Rate',1]],
+        '<tr><td>Annual exempt amount</td><td>First '+fmt0(Y.CGT_AEA)+'</td><td class="num">0%</td></tr>'+
+        '<tr><td>Within basic rate band</td><td>Most assets</td><td class="num">'+pc(Y.CGT_LO)+'</td></tr>'+
+        '<tr><td>Above basic rate band</td><td>Most assets</td><td class="num">'+pc(Y.CGT_HI)+'</td></tr>'+
+        '<tr><td>Business Asset Disposal Relief</td><td>£1,000,000 lifetime limit</td><td class="num">'+pc(Y.BADR)+'</td></tr>','')+
+      T('VAT, mileage &amp; allowances',[['Item'],['Threshold'],['Rate',1]],
+        '<tr><td>VAT standard rate</td><td>Registration at £90,000 turnover</td><td class="num">'+pc(Y.VAT_STD)+'</td></tr>'+
+        '<tr><td>Mileage, first '+Y.MILEAGE_SPLIT.toLocaleString('en-GB')+' miles</td><td>Simplified expenses</td><td class="num">'+Math.round(Y.MILEAGE_HI*100)+'p/mile</td></tr>'+
+        '<tr><td>Mileage thereafter</td><td>Simplified expenses</td><td class="num">'+Math.round(Y.MILEAGE_LO*100)+'p/mile</td></tr>'+
+        '<tr><td>Marriage allowance</td><td>Transferable</td><td class="num">'+fmt0(Y.MARRIAGE)+'</td></tr>'+
+        '<tr><td>Blind person’s allowance</td><td>Added to personal allowance</td><td class="num">'+fmt0(Y.BLIND)+'</td></tr>','')+
+      T('Student loan repayments',[['Plan'],['Threshold'],['Rate',1]],sl,'Repayments are taken on income above the threshold for each plan.')+
+    '</div>'+
+    '<div class="g-src" style="max-width:820px"><h4>Official sources</h4>'+
+      '<a href="https://www.gov.uk/income-tax-rates" rel="noopener nofollow" target="_blank">Income Tax rates and allowances &nearr;</a>'+
+      '<a href="https://www.gov.uk/national-insurance-rates-letters" rel="noopener nofollow" target="_blank">National Insurance rates &nearr;</a>'+
+      '<a href="https://www.gov.uk/tax-on-dividends" rel="noopener nofollow" target="_blank">Tax on dividends &nearr;</a>'+
+      '<a href="https://www.gov.uk/corporation-tax-rates" rel="noopener nofollow" target="_blank">Corporation Tax rates &nearr;</a>'+
+      '<a href="https://www.gov.uk/capital-gains-tax/rates" rel="noopener nofollow" target="_blank">Capital Gains Tax rates &nearr;</a>'+
+    '</div>'+
+    '<p class="ans-note" style="max-width:820px;margin-top:20px">Published by X Consultants, Reading. Reviewed for 2026/27 by Nouman, ACCA member. These are standard rates and estimates, not advice on your own circumstances.</p>'+
+    '<div class="g-cta" style="max-width:820px"><h3>Need these applied to your own numbers?</h3>'+
+      '<p>Eight free calculators use exactly these figures, or we will do it for you at a fixed fee.</p>'+
+      '<a class="btn" style="background:#fff;color:#0A1322" href="/tools">Open the calculators</a></div>'+
+  '</div>';
+  host.dataset.built='1';
+  setJsonLd('ld-rates',{"@context":"https://schema.org","@type":"Dataset",
+    name:"UK tax rates and thresholds 2026/27",
+    description:"Income tax, National Insurance, dividend tax, corporation tax, VAT, capital gains tax, mileage and student loan rates and thresholds for the UK 2026/27 tax year.",
+    url:SITE+"/answers",license:"https://creativecommons.org/licenses/by/4.0/",
+    temporalCoverage:"2026-04-06/2027-04-05",spatialCoverage:{"@type":"Place",name:"United Kingdom"},
+    creator:{"@id":SITE+"/#org"},isAccessibleForFree:true,
+    keywords:["UK tax rates 2026/27","income tax","National Insurance","dividend tax","corporation tax","VAT","capital gains tax"]});
+}
+
 function renderGuideIndex(){
   const host=document.getElementById('articleList');
   if(!host||host.dataset.built)return;
@@ -2888,7 +3038,10 @@ function renderGuideIndex(){
   }).join('')+
   '<a class="g-item" href="/salary/50000"><b>Personal Tax</b><h3>Take-home pay by salary</h3>'+
   '<p>What any UK salary actually pays after income tax and National Insurance in 2026/27, with a page for every common figure.</p>'+
-  '<span class="g-read">Updated monthly &middot; 2 min read</span></a>';
+  '<span class="g-read">Updated monthly &middot; 2 min read</span></a>'+
+  '<a class="g-item" href="/answers"><b>Quick reference</b><h3>UK tax rates &amp; thresholds 2026/27</h3>'+
+  '<p>Every rate and threshold on one page: income tax, National Insurance, dividends, corporation tax, VAT, capital gains, stamp duty, mileage and student loans.</p>'+
+  '<span class="g-read">Generated from our calculators &middot; 3 min read</span></a>';
   /* The article grid is the whole point of this page, so it must never depend
      on IntersectionObserver + a staggered transition to become visible.
      Those stall in a background tab and previously left /tools blank on landing. */
@@ -3162,10 +3315,10 @@ async function loadDocs(){
     }catch(err){alert('Could not read '+file.name+': '+err.message);}};
     r.readAsArrayBuffer(file);
   }
-  function tag(side,name,n){el('rcDrop'+side).classList.add('rc-hide');const t=el('rcTag'+side);t.innerHTML='<div class="rc-tag"><span>✓ <b>'+name+'</b> — '+n+' rows</span><button class="x" type="button">✕</button></div>';t.querySelector('.x').onclick=()=>clr(side);}
+  function tag(side,name,n){el('rcDrop'+side).classList.add('rc-hide');const t=el('rcTag'+side);t.innerHTML='<div class="rc-tag"><span>✓ <b>'+esc(name)+'</b> — '+n+' rows</span><button class="x" type="button">✕</button></div>';t.querySelector('.x').onclick=()=>clr(side);}
   function clr(side){S[side]=null;el('rcTag'+side).innerHTML='';el('rcDrop'+side).classList.remove('rc-hide');el('rcFile'+side).value='';mapping();}
   function guess(headers,kws){const low=headers.map(h=>h.toLowerCase());const words=headers.map(h=>h.toLowerCase().replace(/[^a-z0-9]/g,' ').split(/\s+/).filter(Boolean));for(const kw of kws){const i=low.findIndex(h=>h===kw);if(i>=0)return headers[i];}for(const kw of kws){const i=words.findIndex(w=>w.includes(kw));if(i>=0)return headers[i];}for(const kw of kws){if(kw.length<4)continue;const i=low.findIndex(h=>h.includes(kw));if(i>=0)return headers[i];}return '';}
-  function mapping(){const box=el('rcMap');if(!S.A||!S.B){box.classList.add('rc-hide');el('rcResults').classList.add('rc-hide');return;}box.classList.remove('rc-hide');['A','B'].forEach(side=>{const h=S[side].headers,b=el('rcMap'+side);b.innerHTML='';FIELDS.forEach(f=>{const g=guess(h,f.kw);S.map[side][f.id]=g;const opts='<option value="">— none —</option>'+h.map(x=>'<option'+(x===g?' selected':'')+'>'+x+'</option>').join('');const row=document.createElement('div');row.className='rc-mrow';row.innerHTML='<div>'+f.label+'<small>'+f.hint+'</small></div><select data-side="'+side+'" data-f="'+f.id+'">'+opts+'</select>';b.appendChild(row);});});box.querySelectorAll('select[data-side]').forEach(s=>s.onchange=()=>{S.map[s.dataset.side][s.dataset.f]=s.value;});}
+  function mapping(){const box=el('rcMap');if(!S.A||!S.B){box.classList.add('rc-hide');el('rcResults').classList.add('rc-hide');return;}box.classList.remove('rc-hide');['A','B'].forEach(side=>{const h=S[side].headers,b=el('rcMap'+side);b.innerHTML='';FIELDS.forEach(f=>{const g=guess(h,f.kw);S.map[side][f.id]=g;const opts='<option value="">— none —</option>'+h.map(x=>'<option'+(x===g?' selected':'')+'>'+esc(x)+'</option>').join('');const row=document.createElement('div');row.className='rc-mrow';row.innerHTML='<div>'+f.label+'<small>'+f.hint+'</small></div><select data-side="'+side+'" data-f="'+f.id+'">'+opts+'</select>';b.appendChild(row);});});box.querySelectorAll('select[data-side]').forEach(s=>s.onchange=()=>{S.map[s.dataset.side][s.dataset.f]=s.value;});}
   const toNum=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;let s=String(v).replace(/[£$,\s]/g,'').replace(/[()]/g,m=>m==='('?'-':'');return s===''?null:parseFloat(s);};
   const toDate=v=>{if(v==null||v==='')return null;if(v instanceof Date)return v;if(typeof v==='number'){const d=XLSX.SSF?XLSX.SSF.parse_date_code(v):null;if(d)return new Date(d.y,d.m-1,d.d);}const p=new Date(v);return isNaN(p)?null:p;};
   const dISO=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
@@ -3186,7 +3339,9 @@ async function loadDocs(){
   }
   const fmt=n=>(n<0?'−£':'£')+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
   const amtCell=n=>'<td class="num '+(n<0?'neg':'pos')+'">'+fmt(n)+'</td>';
-  const rowCells=x=>'<td>'+(x.date?dISO(x.date):'—')+'</td><td>'+(x.desc||'—')+(x.ref?' <span style="color:var(--muted)">['+x.ref+']</span>':'')+'</td>'+amtCell(x.amt);
+  /* Cells come from a spreadsheet the user was sent by someone else, so they
+     are untrusted: escape before they touch innerHTML. */
+  const rowCells=x=>'<td>'+(x.date?dISO(x.date):'—')+'</td><td>'+esc(x.desc||'—')+(x.ref?' <span style="color:var(--muted)">['+esc(x.ref)+']</span>':'')+'</td>'+amtCell(x.amt);
   function render(){
     const R=S.result;el('rcResults').classList.remove('rc-hide');
     const unAs=R.unA.reduce((s,x)=>s+x.amt,0),unBs=R.unB.reduce((s,x)=>s+x.amt,0),diff=R.totA-R.totB,bal=Math.abs(diff)<0.005;
