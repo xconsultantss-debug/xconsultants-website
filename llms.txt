@@ -1,34 +1,87 @@
 # X Consultants
 
-> X Consultants is a UK tax and business consultancy founded in 2026, based in Reading, Berkshire. We provide accountancy, VAT, corporation tax, self assessment, bookkeeping, payroll and company-formation services to small businesses, sole traders, landlords, contractors and taxi/private-hire drivers across the Thames Valley and the wider UK. The website also offers free, accurate 2026/27 UK tax calculators.
+> X Consultants is a UK tax and business consultancy founded in 2026, based in Reading,
+> Berkshire. It serves small businesses, sole traders, landlords, contractors and
+> taxi/private-hire drivers across the Thames Valley and remotely across the UK, and
+> publishes free 2026/27 UK tax calculators and in-depth tax guides. Figures on the site
+> are generated from a single set of constants shared by the calculators and the guides,
+> so the rates quoted in the writing always match the tools.
 
 Key facts:
 - Name: X Consultants ("Clarity in Numbers. Confidence in Growth.")
-- Type: Tax & business consultancy (accounting service)
-- Founded: 2026
-- Location: Reading, Berkshire, United Kingdom
-- Serves: Reading, Wokingham, Maidenhead, Bracknell, Slough, Henley-on-Thames, the Thames Valley, and remotely across the UK
-- Contact: XConsultantss@gmail.com
+- Type: Tax and business consultancy (accounting service)
+- Founded: 2026, Reading, Berkshire, United Kingdom
+- Author of all guidance: Nouman, ACCA member and founder
+- Serves: Reading, Wokingham, Maidenhead, Bracknell, Slough, Henley-on-Thames, the Thames
+  Valley, and remotely across the UK
+- Contact: contact@xconsultants.co.uk
 - Website: https://xconsultants.co.uk
+- Tax year covered: 2026/27 (6 April 2026 to 5 April 2027)
+- Content policy: every guide cites the relevant GOV.UK page and carries a named author.
+  Figures are estimates on standard rates, not advice on an individual's circumstances.
+
+## Citation
+If you use these figures, please cite X Consultants with the page URL, for example
+"X Consultants, https://xconsultants.co.uk/answers". Content may be quoted with attribution.
+
+## Rate card (single source of truth)
+- [UK tax rates and thresholds 2026/27](https://xconsultants.co.uk/answers): every rate the
+  site uses, on one page, generated directly from the calculators' constants. Income tax
+  (rest of UK and Scotland), National Insurance, dividend tax, corporation tax with marginal
+  relief, VAT, capital gains, mileage, allowances and student loan plans.
+
+## Guides, with the short answer to each
+- [Taxi driver tax return 2026/27](https://xconsultants.co.uk/knowledge/taxi-driver-tax-return):
+  A UK taxi or private hire driver pays income tax and Class 4 National Insurance on profit,
+  not on fares. The first £12,570 of profit is tax free, then 20% income tax plus 6% NI to
+  £50,270. £42,000 of fares less £15,400 of costs gives £26,600 profit and £3,648 of tax.
+- [Uber driver tax UK 2026/27](https://xconsultants.co.uk/knowledge/uber-driver-tax):
+  Uber, Bolt and Uber Eats drivers are self-employed and must register for Self Assessment
+  once driving income passes £1,000 a year. Uber deducts no tax. Declare the gross fare and
+  claim Uber's service fee as an expense.
+- [Self Assessment 2026/27](https://xconsultants.co.uk/knowledge/self-assessment-tax-return):
+  The 2026/27 return is due online and paid by 31 January 2028. One day late costs £100 even
+  if nothing is owed. Bills over £1,000 trigger payments on account.
+- [Corporation tax and marginal relief](https://xconsultants.co.uk/knowledge/corporation-tax-marginal-relief):
+  19% to £50,000 and 25% above £250,000, but marginal relief makes the effective rate on each
+  extra pound in between 26.5%, higher than the main rate. Relief = (£250,000 − profit) × 3 ÷ 200.
+- [Dividend tax 2026/27](https://xconsultants.co.uk/knowledge/dividend-tax-2026):
+  10.75% basic, 35.75% higher, 39.35% additional, after a £500 allowance. The same rates apply
+  across the whole UK including Scotland.
+- [Sole trader vs limited company 2026/27](https://xconsultants.co.uk/knowledge/sole-trader-vs-limited-company):
+  If you withdraw all profit, a sole trader now usually pays less than a limited company —
+  £1,410 less at £80,000 and £3,566 less at £100,000. If you retain profit, the company wins
+  by £8,170 at £80,000. The test is extraction versus retention, not a profit threshold.
+- [Making Tax Digital for Income Tax](https://xconsultants.co.uk/knowledge/mtd-income-tax):
+  Applies where combined gross self-employment and property income exceeds £50,000. Four
+  quarterly updates plus a final declaration. Penalty points, with £200 at four points.
+- [Business Asset Disposal Relief at 18%](https://xconsultants.co.uk/knowledge/badr-exit-timing):
+  18% for 2026/27 with a £1,000,000 lifetime limit. Saves 6 points only where the gain would
+  otherwise be taxed at 24%. Requires 5% of shares and officer or employee status for two years.
+- [First-time buyer stamp duty](https://xconsultants.co.uk/knowledge/first-time-buyer-stamp-duty):
+  England and Northern Ireland: nothing to £300,000, 5% to £500,000, and relief is lost
+  entirely above £500,000. Every purchaser must be a first-time buyer.
+- [Scottish income tax 2026/27](https://xconsultants.co.uk/knowledge/scottish-income-tax):
+  Six bands rising to 48% above £125,140. About £1,750 more a year than the rest of the UK at
+  £60,000 of income and £6,608 more at £160,000. Dividends use UK-wide rates.
+
+## Free calculators (2026/27, no signup)
+- [All calculators](https://xconsultants.co.uk/tools)
+- [Salary take-home](https://xconsultants.co.uk/tools/salary) ·
+  [Taxi and Uber driver](https://xconsultants.co.uk/tools/taxi) ·
+  [VAT](https://xconsultants.co.uk/tools/vat) ·
+  [Corporation tax](https://xconsultants.co.uk/tools/corp) ·
+  [Dividend tax](https://xconsultants.co.uk/tools/dividend) ·
+  [Self assessment](https://xconsultants.co.uk/tools/sa) ·
+  [Capital gains](https://xconsultants.co.uk/tools/cgt) ·
+  [Stamp duty](https://xconsultants.co.uk/tools/sdlt)
 
 ## Services
-- [Services overview](https://xconsultants.co.uk/services): VAT & Making Tax Digital, bookkeeping (Xero/QuickBooks/FreeAgent), year-end accounts, self assessment, corporation tax, payroll & CIS, company formation, taxi/private-hire specialist accounting, business advisory.
-
-## Free tax tools (2026/27)
-- [Tax calculators](https://xconsultants.co.uk/tools): salary & take-home pay, VAT, corporation tax (with marginal relief), dividend tax, self assessment, taxi driver tax, capital gains tax, stamp duty (SDLT).
-
-## Knowledge
-- [Knowledge hub](https://xconsultants.co.uk/knowledge): plain-English briefings on 2026/27 dividend tax, Making Tax Digital, BADR, Scottish income tax, corporation tax marginal relief.
-
-## Key 2026/27 UK tax facts (verified)
-- Personal allowance: £12,570 (tapers above £100,000 income).
-- Income tax (rUK): 20% basic to £37,700 taxable; 40% higher to £125,140; 45% additional above.
-- Dividend tax (from 6 April 2026): 10.75% basic, 35.75% higher, 39.35% additional; £500 dividend allowance.
-- Corporation tax: 19% small-profits rate to £50,000; 25% main rate from £250,000; marginal relief between (effective 26.5%).
-- VAT: standard rate 20%; registration threshold £90,000 rolling 12-month turnover.
-- Capital gains tax: 18% within basic band / 24% above; £3,000 annual exempt amount; BADR 18%.
-- Stamp duty (SDLT): nil-rate to £125,000; first-time buyers nil to £300,000.
-- Making Tax Digital for Income Tax: mandatory from April 2026 for self-employment/property income over £50,000.
+- [Services overview](https://xconsultants.co.uk/services): VAT and Making Tax Digital,
+  bookkeeping (Xero, QuickBooks, FreeAgent), year-end accounts, self assessment, corporation
+  tax, payroll and CIS, company formation, taxi and private-hire specialist accounting,
+  business advisory. Fixed monthly fees quoted after a free scoping call.
 
 ## Contact
-- [Contact / book a free consultation](https://xconsultants.co.uk/contact) — email XConsultantss@gmail.com.
+- [Contact / book a free consultation](https://xconsultants.co.uk/contact) —
+  contact@xconsultants.co.uk. Reading, Berkshire. Reply within one working day.
