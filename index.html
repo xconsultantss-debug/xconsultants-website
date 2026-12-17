@@ -1652,7 +1652,7 @@ faqs:[
 ['When is the taxi driver tax return deadline?','For the 2026/27 tax year, the online Self Assessment deadline is 31 January 2028, with paper returns due by 31 October 2027. If this is your first year you must register by 5 October 2027. Late filing triggers an automatic £100 penalty.'],
 ['What expenses can a private hire driver claim?','Fuel, platform commission, hire and reward insurance, licensing fees, servicing, repairs, tyres, MOT, lease or rental payments, breakdown cover, the business share of your mobile phone, dashcams and card readers, passenger refreshments, parking and tolls on jobs, accountancy fees and a flat £6 a week for working from home. Fines and penalties are never allowable.']
 ],
-cta:{h:'We file taxi and private hire returns every week.',p:'Fixed fee, no jargon, and we check both expense methods to make sure you claim the larger one. Most drivers recover more than the fee in the first year.',b:'Get a fixed quote'},
+cta:{h:'We file taxi and private hire returns every week.',p:'Fixed fee, no jargon, and we check both expense methods to make sure you claim the larger one. Most drivers recover more than the fee in the first year. The 2025/26 return is due by 31 January 2027 — send your figures now and we file it well before then.',b:'Get a fixed quote'},
 related:['uber-driver-tax','self-assessment-tax-return','sole-trader-vs-limited-company']
 },
 
@@ -1716,7 +1716,7 @@ faqs:[
 ['Do Uber drivers need to register for VAT?','Only if gross turnover exceeds £90,000 in any rolling 12-month period, which is uncommon for a single driver. The test uses gross fares rather than your net payout, so check carefully if you run more than one vehicle.'],
 ['Can I claim mileage instead of fuel and insurance?','Yes. HMRC simplified mileage lets you claim 55p per business mile for the first 10,000 miles and 25p thereafter, in place of all vehicle running costs. You still claim Uber commission, licensing and phone costs separately. You must stick with one method for as long as you own the vehicle.']
 ],
-cta:{h:'Driving for Uber or Bolt? We will handle the return.',p:'Send us your annual tax summary and we do the rest — fixed fee, filed on time, both expense methods checked so you claim the better one.',b:'Get a fixed quote'},
+cta:{h:'Driving for Uber or Bolt? We will handle the return.',p:'Send us your annual tax summary and we do the rest — fixed fee, filed on time, both expense methods checked so you claim the better one. The 2025/26 deadline is 31 January 2027.',b:'Get a fixed quote'},
 related:['taxi-driver-tax-return','self-assessment-tax-return','mtd-income-tax']
 },
 
@@ -2350,6 +2350,9 @@ function route(){
   if(path==='tools'){
     if(toolSlug)selectTool(toolSlug);else if(!currentTool)selectTool('salary');
   }
+  if(path==='contact'){const _ty=new URLSearchParams(query||'').get('type');const _sel=document.querySelector('#contactForm select[name=type]');
+    const _map={taxi:'Taxi / private hire driver',sole:'Sole trader',director:'Limited company director',landlord:'Landlord',startup:'Starting a new business'};
+    if(_ty&&_sel&&_map[_ty])_sel.value=_map[_ty];}
   if(path==='salarylp')renderSalaryLp(salaryAmt);
   if(path==='guide')renderGuide(guideSlug);
   if(path==='knowledge')renderGuideIndex();
@@ -2362,6 +2365,17 @@ function route(){
   requestAnimationFrame(observeAll);
 }
 window.addEventListener('popstate',route);
+/* Enquiry-intent tracking: Book Consultation / contact links, email and phone taps. */
+document.addEventListener('click',function(e){
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||!window.gtag)return;
+  const h=a.getAttribute('href')||'';
+  const where=location.pathname;
+  if(h.startsWith('mailto:'))gtag('event','contact_email_click',{page:where});
+  else if(h.startsWith('tel:'))gtag('event','contact_phone_click',{page:where});
+  else if(/wa\.me|whatsapp/i.test(h))gtag('event','contact_whatsapp_click',{page:where});
+  else if(h.split('?')[0]==='/contact')gtag('event','book_consultation_click',{page:where,cta:a.dataset.cta||a.textContent.trim().slice(0,40)});
+},true);
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href]');
   if(!a)return;
@@ -2861,6 +2875,13 @@ const GUIDE_SRC={
 };
 /* Calculator -> the guide that explains it. The tools earn the traffic, so
    they should hand visitors on to the deeper content rather than dead-end. */
+/* Calculator -> the paid service it leads to. Shown under the live result. */
+const TOOL_SERVICE={
+ taxi:['Taxi, Uber &amp; Bolt driver tax returns — fixed fee','Send us your figures and we file your 2025/26 return before the 31 January 2027 deadline, with both expense methods checked so you claim the larger one.','Get my fixed-fee quote','/contact?type=taxi'],
+ sa:['Want us to file your Self Assessment?','Fixed fee agreed up front, every relief checked, filed before the 31 January 2027 deadline.','Get a fixed quote','/contact?type=sole'],
+ dividend:['Directors: get your salary and dividend split right','We model salary, dividends and pension on your actual profit before you take a penny.','Review my extraction plan','/contact?type=director'],
+ corp:['Sitting in the marginal relief band?','We review salary, pension timing and capital spend together and tell you the number.','Request a review','/contact?type=director']
+};
 const TOOL_GUIDE={
  taxi:['taxi-driver-tax-return','Read the full taxi &amp; Uber driver tax guide'],
  corp:['corporation-tax-marginal-relief','Read the corporation tax &amp; marginal relief guide'],
@@ -2916,7 +2937,7 @@ function renderGuide(slug){
        '</div>':'')+
        '<div class="g-faq"><h2 style="margin-bottom:18px">Common questions</h2>'+faq+'</div>'+
        '<div class="g-cta"><h3>'+esc(g.cta.h)+'</h3><p>'+esc(g.cta.p)+'</p>'+
-         '<a class="btn" style="background:#fff;color:#0A1322" href="/contact">'+esc(g.cta.b)+'</a></div>'+
+         '<a class="btn" style="background:#fff;color:#0A1322" href="/contact'+((slug==='taxi-driver-tax-return'||slug==='uber-driver-tax')?'?type=taxi':'')+'" data-cta="guide-'+slug+'">'+esc(g.cta.b)+'</a></div>'+
      '</article>'+
      '<aside class="g-side">'+
        (tool?'<a class="g-toolbtn" href="/tools/'+tool[0]+'" style="margin-bottom:16px"><svg class="ico" style="width:19px;height:19px;flex:none"><use href="#i-percent"/></svg><span>'+esc(tool[1])+'</span></a>':'')+
@@ -3064,7 +3085,7 @@ function renderSalaryLp(amt){
   const it=incomeTax(taxable,false),ni=employeeNI(amt),take=amt-it.tax-ni;
   const g=fmt0(amt),mo=fmt(take/12),wk=fmt(take/52),yr=fmt(take),tax=fmt(it.tax),nic=fmt(ni);
   const effective=amt?((it.tax+ni)/amt*100).toFixed(1):'0';
-  document.title=g+' After Tax | Take-Home Pay 2026/27 | X Consultants';
+  document.title=g+' After Tax: '+fmt0(take)+' a Year ('+fmt0(take/12)+'/month) | 2026/27 UK';
   const desc='On a '+g+' salary your take-home pay is '+yr+' a year ('+mo+' a month) for 2026/27, after '+tax+' income tax and '+nic+' National Insurance.';
   document.querySelector('meta[name="description"]').setAttribute('content',desc);
   const canon=SITE+'/salary/'+amt;
@@ -3074,6 +3095,13 @@ function renderSalaryLp(amt){
   if(ogt)ogt.setAttribute('content',document.title);
   if(ogd)ogd.setAttribute('content',desc);
   if(ogu)ogu.setAttribute('content',canon);
+  const faqs=[
+    ['How much is '+g+' a month after tax?','On a '+g+' salary you take home about '+mo+' a month in 2026/27, or '+wk+' a week, after income tax and National Insurance (1257L tax code, no pension or student loan).'],
+    ['How much tax do I pay on '+g+'?','You pay '+tax+' income tax and '+nic+' employee National Insurance a year — '+fmt(it.tax+ni)+' in total, an effective rate of '+effective+'%.'],
+    ['What is '+g+' after tax in Scotland?','Scottish income tax bands are different, so take-home pay on '+g+' differs in Scotland. Use the salary calculator with Scottish rates switched on to see your figure.'],
+    ['Would I pay less tax on '+g+' through a limited company?','If you are self-employed or contracting, a limited company paying a small salary plus dividends can cost less tax than the same income as a sole trader, depending on your profit. Our sole trader vs limited company guide compares both.']
+  ];
+  setJsonLd('ld-gfaq',{"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(function(f){return{"@type":"Question",name:f[0],acceptedAnswer:{"@type":"Answer",text:f[1]}};})});
   const others=POP_SALARIES.filter(x=>x!==amt).sort((a,b)=>Math.abs(a-amt)-Math.abs(b-amt)).slice(0,12).sort((a,b)=>a-b);
   const bandRows=it.detail.map(d=>'<div class="row"><span>'+d.n+' on '+fmt0(d.amt)+'</span><b>'+fmt(d.tax)+'</b></div>').join('');
   host.innerHTML=
@@ -3104,8 +3132,12 @@ function renderSalaryLp(amt){
       '<p>You pay <strong>'+tax+'</strong> in income tax and <strong>'+nic+'</strong> in employee National Insurance. Your personal allowance is '+fmt(pa)+', which is the part of your income taxed at 0%.</p>'+
       '<p>These figures assume the standard 1257L tax code, no pension contributions, no student loan and England, Wales or Northern Ireland rates. Pension contributions and salary sacrifice reduce the tax you pay &mdash; and Scottish rates differ.</p>'+
       '<div style="margin-top:20px"><a href="/tools/salary" class="btn btn-primary">Adjust pension, student loan &amp; Scottish rates &rarr;</a></div>'+
-      '<p style="margin-top:20px;font-size:13px">Need this checked properly? <a href="/contact" style="color:var(--blue)">Speak to a Reading-based tax consultant &rarr;</a></p>'+
+      '<p style="margin-top:20px;font-size:14px">Going freelance or contracting? <a href="/knowledge/sole-trader-vs-limited-company" style="color:var(--blue)" data-cta="salary-soletrader">See whether a sole trader or limited company keeps more of '+g+' &rarr;</a></p>'+
+      '<p style="margin-top:10px;font-size:13px">Need this checked properly? <a href="/contact" style="color:var(--blue)" data-cta="salary-contact">Speak to a Reading-based tax consultant &rarr;</a></p>'+
     '</div>'+
+  '</div>'+
+  '<div class="g-faq" style="margin-top:34px"><h3 style="margin-bottom:12px">'+g+' after tax: common questions</h3>'+
+    faqs.map(function(f){return '<details style="border-top:1px solid var(--line-2);padding:12px 0"><summary style="cursor:pointer;font-weight:600">'+f[0]+'</summary><p class="g-ans" style="margin-top:8px">'+f[1]+'</p></details>';}).join('')+
   '</div>'+
   '<div style="margin-top:34px">'+
     '<h3 style="margin-bottom:2px">Other salaries after tax</h3>'+
@@ -3149,6 +3181,7 @@ function recalc(u){
    '<div class="legend">'+r.bars.filter(b=>b.v>0).map(b=>'<span><i style="background:'+b.c+'"></i>'+b.l+' · '+fmt0(b.v)+'</span>').join('')+'</div>'+
    '<div class="breakdown">'+r.rows.map(x=>'<div class="row'+(x.total?' total':'')+'"><span>'+x.n+'</span><b>'+(x.v<0?'− ':'')+fmt(Math.abs(x.v))+'</b></div>').join('')+'</div>'+
    (TOOL_GUIDE[currentTool]?'<a class="g-toolbtn" style="margin-top:16px" href="/knowledge/'+TOOL_GUIDE[currentTool][0]+'"><svg class="ico" style="width:18px;height:18px;flex:none"><use href="#i-book"/></svg><span>'+TOOL_GUIDE[currentTool][1]+' →</span></a>':'')+
+   (TOOL_SERVICE[currentTool]?'<div class="g-cta" style="margin:18px 0 0;padding:22px 20px"><h3 style="font-size:20px">'+TOOL_SERVICE[currentTool][0]+'</h3><p style="font-size:14px!important;margin-bottom:14px!important">'+TOOL_SERVICE[currentTool][1]+'</p><a class="btn" style="background:#fff;color:#0A1322;padding:11px 22px;border-radius:999px;display:inline-flex" href="'+TOOL_SERVICE[currentTool][3]+'" data-cta="tool-'+currentTool+'">'+TOOL_SERVICE[currentTool][2]+' &rarr;</a></div>':'')+
    '<p class="disclaimer">'+r.note+' This is an estimate based on standard 2026/27 UK rates and does not constitute tax advice. <a href="/contact" style="color:var(--blue)">Speak to us →</a></p>'+
    (window.__xcFreeHint?window.__xcFreeHint():'');
   window.__calcFirst=false;

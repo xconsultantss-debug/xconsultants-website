@@ -1,0 +1,5 @@
+# Build step: pre-renders every sitemap URL with its own <title>, description,
+# canonical and JSON-LD (see prerender.mjs). No dependencies.
+[build]
+  command = "node prerender.mjs"
+  publish = "."
