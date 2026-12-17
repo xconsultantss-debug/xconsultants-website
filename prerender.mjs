@@ -136,9 +136,12 @@ for (const u of urls) {
   if (u === '/' || u === '') continue;           // index.html already is the homepage
   const head = render(u);
   if (!head.title || !head.links.canonical) { console.warn('prerender: skipped', u); continue; }
-  const dir = path.join(ROOT, u.replace(/^\/+|\/+$/g, ''));
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), patch(head));
+  // write /salary/42000 as salary/42000.html (not salary/42000/index.html):
+  // Netlify serves the .html file at the slash-less URL, so there is no
+  // redirect to a trailing-slash URL that would disagree with the canonical.
+  const file = path.join(ROOT, u.replace(/^\/+|\/+$/g, '') + '.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, patch(head));
   report.push(u + '  ->  ' + head.title);
   n++;
 }
