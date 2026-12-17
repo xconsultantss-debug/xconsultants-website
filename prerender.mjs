@@ -59,9 +59,26 @@ function makeHead() {
   return { head, el };
 }
 
+// Containers the app fills with JavaScript. Their HTML is copied into the
+// static page so crawlers that don't run JavaScript (most AI crawlers: GPTBot,
+// ClaudeBot, PerplexityBot...) still read the real answer.
+const BODY_IDS = ['guideBody', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut'];
+function capture(store, id) {
+  return new Proxy({}, {
+    get(t, k) {
+      if (k === 'innerHTML') return store[id] || '';
+      if (k === 'dataset') return {};
+      if (k === 'querySelector' || k === 'querySelectorAll' || k === 'getElementById') return () => S;
+      return S;
+    },
+    set(t, k, v) { if (k === 'innerHTML') store[id] = String(v); return true; },
+  });
+}
 function render(urlPath) {
   const { head, el } = makeHead();
   const ldEls = {};
+  const bodies = {};
+  head.bodies = bodies;
   const document = new Proxy({}, {
     get(t, k) {
       if (k === 'title') return head.title;
@@ -71,7 +88,8 @@ function render(urlPath) {
         if (sel === 'link[rel="canonical"]') return el(head.links, 'canonical');
         return S;
       };
-      if (k === 'getElementById') return id => (id && id.startsWith('ld-')) ? (ldEls[id] || null) : S;
+      if (k === 'getElementById') return id => (id && id.startsWith('ld-')) ? (ldEls[id] || null)
+        : BODY_IDS.includes(id) ? capture(bodies, id) : S;
       if (k === 'createElement') return tag => tag === 'script'
         ? { set id(v) { this._id = v; ldEls[v] = this; }, get id() { return this._id; },
             set textContent(v) { head.ld[this._id] = v; }, remove() { delete head.ld[this._id]; delete ldEls[this._id]; } }
@@ -127,14 +145,23 @@ function patch(head) {
   const ld = Object.entries(head.ld).map(([id, txt]) =>
     '<script type="application/ld+json" id="' + id + '">' + String(txt).replace(/</g, '\\u003c') + '</script>').join('\n');
   if (ld) out = out.replace('</head>', ld + '\n</head>');
+  for (const [id, inner] of Object.entries(head.bodies || {})) {
+    if (!inner) continue;
+    const re = new RegExp('(<div[^>]*\\sid="' + id + '"[^>]*>)(</div>)');
+    out = out.replace(re, (m, a, b) => a + inner + b);
+  }
+  if (head.page) out = out.replace('<section class="page" data-page="' + head.page + '"', '<section class="page active" data-page="' + head.page + '"');
   return out;
 }
 
 let n = 0;
 const report = [];
+const salaryLines = [];
 for (const u of urls) {
   if (u === '/' || u === '') continue;           // index.html already is the homepage
   const head = render(u);
+  const seg = u.replace(/^\/+|\/+$/g, '');
+  head.page = /^salary\//.test(seg) ? 'salarylp' : /^knowledge\/.+/.test(seg) ? 'guide' : seg.split('/')[0];
   if (!head.title || !head.links.canonical) { console.warn('prerender: skipped', u); continue; }
   // write /salary/42000 as salary/42000.html (not salary/42000/index.html):
   // Netlify serves the .html file at the slash-less URL, so there is no
@@ -143,7 +170,33 @@ for (const u of urls) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, patch(head));
   report.push(u + '  ->  ' + head.title);
+  if (/^\/salary\//.test(u)) salaryLines.push([u, head.meta.description]);
   n++;
 }
 if (process.argv.includes('--verbose')) console.log(report.join('\n'));
 console.log('prerender: wrote ' + n + ' pages');
+
+// ---- llms.txt: one line per salary page, from the same figures the page shows ----
+const llmsPath = path.join(ROOT, 'llms.txt');
+if (fs.existsSync(llmsPath)) {
+  const lines = salaryLines.map(([u, d]) => '- [' + d.split(' salary')[0].replace('On a ', '') + ' after tax](https://xconsultants.co.uk' + u + '): ' + d);
+  const llms = fs.readFileSync(llmsPath, 'utf8').replace(
+    /<!-- generated:salaries -->[\s\S]*?<!-- \/generated:salaries -->/,
+    '<!-- generated:salaries -->\n' + lines.join('\n') + '\n<!-- /generated:salaries -->');
+  fs.writeFileSync(llmsPath, llms);
+}
+
+// ---- IndexNow: tell Bing (which feeds ChatGPT search and Copilot), Yandex etc.
+// about every URL on each production deploy. Key file lives in the site root.
+const INDEXNOW_KEY = 'f01d584bf9c39b0c8d2ee64adeb26f71';
+if (process.env.CONTEXT === 'production') {
+  try {
+    const res = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: 'xconsultants.co.uk', key: INDEXNOW_KEY,
+        keyLocation: 'https://xconsultants.co.uk/' + INDEXNOW_KEY + '.txt',
+        urlList: [...urls].map(u => 'https://xconsultants.co.uk' + u) }),
+      signal: AbortSignal.timeout(15000) });
+    console.log('indexnow: HTTP ' + res.status);
+  } catch (e) { console.log('indexnow: skipped (' + e.message + ')'); }  // never fail the build
+}

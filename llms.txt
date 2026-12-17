@@ -81,7 +81,16 @@ If you use these figures, please cite X Consultants with the page URL, for examp
   bookkeeping (Xero, QuickBooks, FreeAgent), year-end accounts, self assessment, corporation
   tax, payroll and CIS, company formation, taxi and private-hire specialist accounting,
   business advisory. Fixed monthly fees quoted after a free scoping call.
+- [Taxi, Uber and Bolt driver tax returns](https://xconsultants.co.uk/tools/taxi): fixed-fee
+  Self Assessment returns for taxi, private hire and app-based drivers, with both the mileage
+  and actual-cost expense methods checked. The 2025/26 return is due by 31 January 2027.
+- [Self Assessment returns](https://xconsultants.co.uk/tools/sa): fixed fee agreed up front,
+  for sole traders, landlords and directors.
 
 ## Contact
 - [Contact / book a free consultation](https://xconsultants.co.uk/contact) —
   contact@xconsultants.co.uk. Reading, Berkshire. Reply within one working day.
+
+## Take-home pay by salary (2026/27)
+<!-- generated:salaries -->
+<!-- /generated:salaries -->
