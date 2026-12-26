@@ -186,6 +186,35 @@ if (fs.existsSync(llmsPath)) {
   fs.writeFileSync(llmsPath, llms);
 }
 
+// ---- llms-full.txt: the readable text of every pre-rendered page in one file,
+// for AI assistants that prefer a single document to crawling page by page.
+try {
+  const text = h => h
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>/g, ' ')
+    .replace(/<\/(p|h[1-6]|li|tr|div|section|details|summary)>/g, '\n').replace(/<br\s*\/?>/g, '\n')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&pound;/g, '£')
+    .replace(/&rarr;/g, '→').replace(/&middot;/g, '·').replace(/&ndash;/g, '–').replace(/&mdash;/g, '—')
+    .replace(/&nearr;/g, '↗').replace(/&minus;/g, '−').replace(/&times;/g, '×').replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n)).replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  const parts = [];
+  const head = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, 'utf8') : '';
+  if (head) parts.push(head.trim());
+  for (const u of urls) {
+    if (u === '/' || u === '') continue;
+    const f = path.join(ROOT, u.replace(/^\/+|\/+$/g, '') + '.html');
+    if (!fs.existsSync(f)) continue;
+    const h = fs.readFileSync(f, 'utf8');
+    const m = h.match(/<section class="page active" data-page="[^"]*"[^>]*>([\s\S]*?)<\/section>/);
+    if (!m) continue;
+    const body = text(m[1]);
+    if (body.length < 200) continue;
+    const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || u;
+    parts.push('\n\n---\n\n# ' + t.replace(/&amp;/g, '&') + '\nURL: https://xconsultants.co.uk' + u + '\n\n' + body);
+  }
+  fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), parts.join(''));
+  console.log('llms-full.txt: ' + (parts.length - 1) + ' pages');
+} catch (e) { console.log('llms-full.txt: skipped (' + e.message + ')'); }
+
 // ---- IndexNow: tell Bing (which feeds ChatGPT search and Copilot), Yandex etc.
 // about every URL on each production deploy. Key file lives in the site root.
 const INDEXNOW_KEY = 'f01d584bf9c39b0c8d2ee64adeb26f71';

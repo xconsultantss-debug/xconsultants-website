@@ -33,6 +33,26 @@ User-agent: cohere-ai
 Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: DuckAssistBot
+Allow: /
+User-agent: MistralAI-User
+Allow: /
+User-agent: YouBot
+Allow: /
+User-agent: GoogleOther
+Allow: /
 
 Sitemap: https://xconsultants.co.uk/sitemap.xml
 Sitemap: https://xconsultants.co.uk/sitemap-guides.xml
+
+# Plain-text summaries for AI assistants
+# https://xconsultants.co.uk/llms.txt
+# https://xconsultants.co.uk/llms-full.txt
