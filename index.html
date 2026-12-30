@@ -1527,7 +1527,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       </div>
       <div><h5>Practice</h5><a href="/services">Services</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a>
           <a href="/answers">Tax Rates 2026/27</a><a href="/contact">Contact</a><a href="/login" id="fNavPortal">Client Portal</a></div>
-      <div><h5>Tools</h5><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/taxi">Taxi Specialist</a></div>
+      <div><h5>Tools</h5><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/sa">Self Assessment</a><a href="/tools/cgt">Capital Gains Tax</a><a href="/tools/sdlt">Stamp Duty (SDLT)</a><a href="/tools/taxi">Taxi Specialist</a></div>
       <div><h5>Get in touch</h5><a href="tel:+447737347412">07737 347412</a><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
     </div>
     <div class="foot-base">
@@ -2713,15 +2713,20 @@ corp:{ico:'i-building',viz:'<svg viewBox="0 0 220 118"><path d="M40 100 A70 70 0
 dividend:{ico:'i-pie',viz:'<svg viewBox="0 0 220 118"><g transform="rotate(-90 110 59)"><circle cx="110" cy="59" r="40" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="110" cy="59" r="40" fill="none" stroke="url(#gB)" stroke-width="12" stroke-dasharray="138 251" stroke-linecap="round"/><circle cx="110" cy="59" r="40" fill="none" stroke="#5BC8D9" stroke-width="12" stroke-dasharray="50 251" stroke-dashoffset="-150" stroke-linecap="round" opacity=".7"/></g><text x="110" y="64" text-anchor="middle" fill="#F4F7FB" font-size="17" font-weight="600" font-family="Georgia,serif">£</text></svg>',label:'Dividend Tax',title:'Dividend Tax Calculator',sub:'2026/27 — new 10.75% / 35.75% rates applied',
  fields:[{id:'salary',label:'Annual salary (£)',type:'num',def:12570},{id:'divs',label:'Annual dividends (£)',type:'num',def:40000}],
  calc(v){
+  const p2=x=>Math.round(x*100)/100;
   const r=dividendTax(v.salary||0,v.divs||0);
-  const totalTax=r.salaryTax+r.divTax;
-  const net=(v.salary||0)+(v.divs||0)-totalTax-employeeNI(v.salary||0);
+  r.divDetail=r.divDetail.map(d=>Object.assign({},d,{tax:p2(d.tax)}));
+  r.divTax=p2(r.divDetail.reduce((a,d)=>a+d.tax,0));
+  r.salaryTax=p2(r.salaryTax);
+  const ni=p2(employeeNI(v.salary||0));
+  const totalTax=p2(r.salaryTax+r.divTax);
+  const net=p2((v.salary||0)+(v.divs||0)-totalTax-ni);
   const paLeft=Math.max(0,r.pa-(v.salary||0));
   const allowUsed=Math.min(Y.DIV_ALLOW,Math.max(0,(v.divs||0)-paLeft));
   return{
    hero:{label:'Dividend tax due',value:fmt(r.divTax)},
    minis:[{l:'Tax on salary',v:fmt(r.salaryTax)},{l:'Total net income*',v:fmt(net)}],
-   bars:[{l:'Income Tax',v:totalTax,c:C.tax},{l:'NI',v:employeeNI(v.salary||0),c:C.ni},{l:'Net income',v:net,c:C.take}],
+   bars:[{l:'Income Tax',v:totalTax,c:C.tax},{l:'NI',v:ni,c:C.ni},{l:'Net income',v:net,c:C.take}],
    rows:[{n:'Salary + dividends',v:(v.salary||0)+(v.divs||0)},{n:'Personal allowance',v:r.pa},{n:'Dividend allowance (0%)',v:allowUsed},...r.divDetail.map(d=>({n:d.n+' on '+fmt0(d.amt),v:-d.tax})),{n:'Total dividend tax',v:r.divTax,total:true}],
    note:'*Net income includes employee NI on salary. Dividend rates rose 2pts from April 2026 (10.75% basic / 35.75% higher). Profit-extraction blends should be re-modelled — we can help.'
   };
@@ -3472,14 +3477,15 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
       .then(function(r){ if(!r.ok) sbDown=true; })
       .catch(function(){ sbDown=true; });
   }catch(e){ sbDown=true; }
+  /* Calculators are free and unlimited: no counter, no sign-up gate. */
   window.__xcGateCheck=function(t,r){
-    if(unlocked()||sbDown)return false;
+    return false;
     var key=t.title+'|'+r.hero.value;
     if(used()>=FREE&&key!==lastKey){openGate('calc');return true;}
     return false;
   };
   window.__xcGateCount=function(t,r){
-    if(unlocked())return;
+    return;
     var key=t.title+'|'+r.hero.value;
     clearTimeout(tmr);
     tmr=setTimeout(function(){
@@ -3488,7 +3494,7 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
     },700);
   };
   window.__xcFreeHint=function(){
-    if(unlocked()||sbDown)return '';
+    return '';
     var n=remaining();
     if(n>0)return '<p class="calc-freehint" id="calcFreeHint">'+n+' free calculation'+(n===1?'':'s')+' left · <a href="#" onclick="window.__xcOpenGate(\'calc\');return false">Sign up free</a> for unlimited</p>';
     return '<p class="calc-freehint" id="calcFreeHint"><a href="#" onclick="window.__xcOpenGate(\'calc\');return false">Sign up free</a> to keep calculating</p>';
