@@ -62,7 +62,7 @@ function makeHead() {
 // Containers the app fills with JavaScript. Their HTML is copied into the
 // static page so crawlers that don't run JavaScript (most AI crawlers: GPTBot,
 // ClaudeBot, PerplexityBot...) still read the real answer.
-const BODY_IDS = ['guideBody', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut'];
+const BODY_IDS = ['guideBody', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut', 'toolsHero'];
 function capture(store, id) {
   return new Proxy({}, {
     get(t, k) {

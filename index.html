@@ -71,7 +71,7 @@
 .g-byline{margin-top:14px;font-size:13px;color:var(--muted-2);line-height:1.6;max-width:600px}
 .g-byline strong{color:var(--muted)}
 .g-src{margin-top:40px;background:var(--glass);border:1px solid var(--line);border-radius:var(--rad-sm);padding:18px 20px}
-.g-src h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:12px}
+.g-src h4,.g-src h3{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:12px}
 .g-src a{display:block;color:var(--muted);text-decoration:none;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
 .g-src a:last-child{border-bottom:none}
 .g-src a:hover{color:var(--blue)}
@@ -106,7 +106,7 @@ ul.g-list li,ol.g-list li{color:var(--muted);line-height:1.75;margin-bottom:9px;
 .g-cta p{color:rgba(255,255,255,.88)!important;margin:0 auto 20px!important;max-width:470px;font-size:15px!important}
 .g-side{position:sticky;top:calc(var(--nav-h) + 20px)}
 .g-card{background:var(--glass);border:1px solid var(--line);border-radius:var(--rad-sm);padding:19px;margin-bottom:16px}
-.g-card h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:13px}
+.g-card h4,.g-card h3{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:13px}
 .g-card a{display:block;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.5;padding:8px 0;border-bottom:1px solid var(--line)}
 .g-card a:last-child{border-bottom:none}
 .g-card a:hover{color:var(--blue)}
@@ -126,7 +126,7 @@ ul.g-list li,ol.g-list li{color:var(--muted);line-height:1.75;margin-bottom:9px;
   --ink:#0A1322; --ink-2:#0D1830; --ink-3:#111F3C;
   --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.08);
   --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.18);
-  --txt:#F4F7FB; --muted:#93A3BC; --muted-2:#6B7C97;
+  --txt:#F4F7FB; --muted:#A3B2C9; --muted-2:#8595AF;
   --blue:#41ADEC; --blue-2:#0B72E7; --blue-soft:rgba(65,173,236,.14);
   --grad:linear-gradient(135deg,#41ADEC 0%,#0B72E7 60%,#0A5BCB 100%);
   --serif:"Fraunces",Georgia,serif;
@@ -180,6 +180,43 @@ nav.primary a.active{color:var(--txt);background:var(--glass-2)}
 .hero:has(.hero-trust) .hero-scroll{display:none}
 .hero-trust{margin-top:18px;font-size:13px;opacity:.75;position:relative;z-index:2}
 .hero-trust a{color:inherit}
+:root[data-theme="light"] .cookie-bar{background:rgba(255,255,255,.98);border-color:rgba(14,27,49,.12);box-shadow:0 24px 60px -20px rgba(14,27,49,.35)}
+.foot-note{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.tools-hero{padding:calc(var(--nav-h) + clamp(14px,2.4vw,26px)) 0 clamp(10px,1.6vw,18px)!important}
+/* pages start with their own .page-hero (which already clears the nav) - don't stack section padding on top */
+section.page:not([data-page="home"]){padding-top:0}
+.tools-hero .tool-h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin-top:6px}
+.tools-hero .lead{margin-top:10px;max-width:620px;font-size:clamp(15px,1.4vw,17px)}
+.cf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.cf-head h2{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);font-weight:500;margin:0}
+.cf-reset{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--txt);background:transparent;cursor:pointer}
+.cf-reset:hover{border-color:var(--blue);color:var(--blue)}
+.num-in{display:flex;align-items:stretch;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--glass-2)}
+.num-in:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.num-in input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font-size:17px;font-weight:600;padding:12px 6px!important;border-radius:0!important}
+.num-in .cur{display:flex;align-items:center;padding-left:6px;font-weight:600;color:var(--muted)}
+.num-in .cur.pc{padding:0 8px 0 0}
+.num-in .st{flex:none;width:46px;font-size:22px;font-weight:600;color:var(--txt);background:transparent;border:0;cursor:pointer}
+.num-in .st:hover{background:var(--blue-soft);color:var(--blue)}
+.num-in .st-dn{border-right:1px solid var(--line)}.num-in .st-up{border-left:1px solid var(--line)}
+.as-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.as-chips span{font-size:12.5px;padding:6px 11px;border-radius:999px;background:var(--glass-2);border:1px solid var(--line-2);color:var(--txt)}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.res-actions button,.res-actions a{font-size:13.5px;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--txt);cursor:pointer;text-decoration:none}
+.res-actions button:hover,.res-actions a:hover{border-color:var(--blue);color:var(--blue)}
+.res-actions a{background:var(--grad);color:#fff;border-color:transparent}
+.res-actions a:hover{color:#fff;filter:brightness(1.07)}
+.auth-forgot{margin:-4px 0 14px;font-size:13.5px;text-align:right}.auth-forgot a{color:var(--blue)}
+.pw-wrap{position:relative;display:block}.pw-wrap input{padding-right:70px!important;width:100%}
+.pw-tgl{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;border:0;background:var(--glass-2);color:var(--txt);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r,.rv-scale,[data-stagger]>*{transition:none!important;transform:none!important}}
+@media print{
+  nav,header,footer,.cookie-bar,.tool-rail,#salaryLinks,#reconcile,.res-actions,.g-cta,.g-toolbtn,.sa-banner,.call-mob,#calcForm .st,.cf-reset{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .page:not(.active){display:none!important}
+  .calc-shell{display:block!important}
+  *{box-shadow:none!important;text-shadow:none!important}
+}
 .price-note{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;font-size:14px;border:1px solid rgba(65,173,236,.45);background:rgba(65,173,236,.08)}
 .price-note b{color:var(--blue)}
 @media (max-width:860px){.call-mob{display:inline-flex}}
@@ -207,7 +244,7 @@ main{position:relative;z-index:1}
 .page.active{display:block}
 @keyframes pageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;font-weight:700;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(65,173,236,.25);padding:9px 18px;border-radius:var(--pill)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);border:1px solid rgba(65,173,236,.25);padding:9px 18px;border-radius:var(--pill)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue);animation:pulse 2.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 h1.display{font-family:var(--serif);font-weight:500;font-size:clamp(52px,9.5vw,128px);line-height:1.02;letter-spacing:-.015em}
@@ -220,18 +257,18 @@ section{padding:clamp(70px,9vw,130px) 0;position:relative}
 .center{align-items:center;text-align:center;margin-left:auto;margin-right:auto}
 
 /* ============ REVEAL ANIMATIONS ============ */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:1;transform:translateY(12px);transition:transform .45s var(--ease)}
 .rv.vis{opacity:1;transform:none}
-.rv-l{opacity:0;transform:translateX(-44px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rv-r{opacity:0;transform:translateX(44px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv-l{opacity:1;transform:translateX(-12px);transition:transform .45s var(--ease)}
+.rv-r{opacity:1;transform:translateX(12px);transition:transform .45s var(--ease)}
 .rv-l.vis,.rv-r.vis{opacity:1;transform:none}
-.rv-scale{opacity:0;transform:scale(.92);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv-scale{opacity:1;transform:scale(.985);transition:transform .45s var(--ease)}
 .rv-scale.vis{opacity:1;transform:none}
-[data-stagger]>*{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-stagger]>*{opacity:1;transform:translateY(10px);transition:transform .4s var(--ease)}
 [data-stagger].vis>*{opacity:1;transform:none}
 
 /* ============ HERO ============ */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:30px;padding:calc(var(--nav-h) + 50px) 28px 70px;position:relative;overflow:hidden}
+.hero{min-height:min(86svh,860px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:24px;padding:calc(var(--nav-h) + 36px) 28px 52px;position:relative;overflow:hidden}
 #hero3d{position:absolute;inset:0;z-index:-1;opacity:.85}
 .hero .lead{max-width:640px}
 .hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
@@ -261,7 +298,7 @@ section{padding:clamp(70px,9vw,130px) 0;position:relative}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 280px at var(--mx,50%) var(--my,0%),rgba(65,173,236,.13),transparent 65%);opacity:0;transition:opacity .45s}
 .card:hover::before{opacity:1}
 .card:hover{border-color:var(--line-2);background:var(--glass-2)}
-.card .kicker{font-size:10px;letter-spacing:.3em;font-weight:700;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:block}
+.card .kicker{font-size:11.5px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:block}
 .card h3{font-family:var(--serif);font-size:clamp(21px,2.2vw,27px);font-weight:500;margin-bottom:12px}
 .card p{color:var(--muted);font-size:14.5px;line-height:1.7}
 .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:11.5px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;color:var(--txt)}
@@ -290,7 +327,7 @@ section{padding:clamp(70px,9vw,130px) 0;position:relative}
 .feature-li{display:flex;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .feature-li:last-child{border-bottom:none}
 .feature-li .n{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:20px;min-width:34px;padding-top:1px}
-.feature-li h4{font-size:15.5px;font-weight:600;margin-bottom:5px}
+.feature-li h4,.feature-li h3{font-family:inherit;line-height:normal;letter-spacing:normal;font-size:15.5px;font-weight:600;margin-bottom:5px}
 .feature-li p{color:var(--muted);font-size:13.5px;line-height:1.65}
 
 /* ============ TOOLS / CALCULATOR ============ */
@@ -333,7 +370,7 @@ section{padding:clamp(70px,9vw,130px) 0;position:relative}
   #toolRail .tool-tab .ico{margin:0;width:18px;height:18px;flex:none}
   #toolRail .tool-tab b{margin-top:0;font-size:10px;letter-spacing:.1em}
 }
-.calc-panel h3{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:500;margin-bottom:6px}
+.calc-panel h3,.calc-panel>h2,.calc-panel>form>h2{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:500;margin-bottom:6px}
 .calc-sub{color:var(--muted-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:26px}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .f-group{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
@@ -407,14 +444,14 @@ footer{border-top:1px solid var(--line);background:rgba(255,255,255,.018);margin
 .foot-base{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted-2)}
 
 /* ============ MISC PAGES ============ */
-.page-hero{padding:calc(var(--nav-h) + clamp(60px,9vw,110px)) 0 clamp(40px,5vw,70px);text-align:center}
+.page-hero{padding:calc(var(--nav-h) + clamp(32px,5vw,64px)) 0 clamp(24px,3.5vw,44px);text-align:center}
 .page-hero .lead{max-width:620px;margin:22px auto 0}
 .value-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .timeline{position:relative;max-width:760px;margin:0 auto;padding-left:34px}
 .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--blue),transparent)}
 .tl-item{position:relative;padding-bottom:38px}
 .tl-item::before{content:"";position:absolute;left:-31px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:2.5px solid var(--blue);box-shadow:0 0 14px rgba(65,173,236,.5)}
-.tl-item h4{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:7px}
+.tl-item h4,.tl-item h3{line-height:normal;letter-spacing:normal;font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:7px}
 .tl-item p{color:var(--muted);font-size:14px;line-height:1.7;max-width:560px}
 .tl-item .yr{font-size:10px;letter-spacing:.3em;color:var(--blue);font-weight:700;text-transform:uppercase;display:block;margin-bottom:8px}
 .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:start}
@@ -691,7 +728,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
   --ink:#EEF3FA; --ink-2:#FFFFFF; --ink-3:#F0F5FC;
   --glass:rgba(13,32,64,.035); --glass-2:rgba(13,32,64,.07);
   --line:rgba(13,32,64,.11); --line-2:rgba(13,32,64,.18);
-  --txt:#0E1B31; --muted:#48597A; --muted-2:#6C7D98;
+  --txt:#0E1B31; --muted:#3E4F6F; --muted-2:#56678A;
   --blue:#0B6FE0; --blue-2:#0A57B8; --blue-soft:rgba(11,111,224,.10);
 }
 :root[data-theme="light"] body{background:#EEF3FA;color:var(--txt)}
@@ -763,7 +800,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 /* ===================== LEGAL PAGE ===================== */
 .legal{color:var(--muted);font-size:15px;line-height:1.8}
 .legal-meta{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:700;margin-bottom:22px}
-.legal h3{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.4vw,26px);color:var(--txt);margin:36px 0 10px}
+.legal h3,.legal h2{font-family:var(--serif);font-weight:500;font-size:clamp(20px,2.4vw,26px);color:var(--txt);margin:36px 0 10px}
 .legal p{margin-bottom:14px}
 .legal ul{margin:0 0 16px 22px}
 .legal li{margin-bottom:8px}
@@ -792,7 +829,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
 /* ===================== COOKIE CONSENT BANNER ===================== */
 .cookie-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);z-index:1200;width:min(680px,calc(100vw - 32px));
-  background:rgba(13,26,49,.82);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  background:rgba(13,26,49,.97);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
   border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px 20px;
   box-shadow:0 24px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);
   display:flex;gap:18px;align-items:center;flex-wrap:wrap;opacity:0;transition:transform .55s var(--ease),opacity .55s var(--ease)}
@@ -919,7 +956,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 <section class="page" data-page="home" style="padding:0">
   <div class="hero">
     <canvas id="hero3d"></canvas>
-    <a href="/contact?type=sole" class="sa-banner" id="saBanner" data-cta="hero-sa-deadline">Self Assessment &pound;149 fixed fee &middot; due 31 Jan 2027 &rarr;</a>
+    <a href="/contact?type=sole" class="sa-banner" id="saBanner" data-cta="hero-sa-deadline">2025/26 tax return &middot; &pound;149 fixed fee &middot; due 31 Jan &rarr;</a>
     <span class="eyebrow rv vis">Clarity in Numbers &middot; Reading, Berkshire</span>
     <h1 class="display">Accountants in <em>Reading.</em><br>Fixed fees, <em>no jargon.</em></h1>
     <p class="lead">Tax returns, VAT, bookkeeping and limited company accounts for sole traders, landlords, taxi drivers and small businesses across Reading, Wokingham, Bracknell and the Thames Valley.</p>
@@ -1002,9 +1039,9 @@ select option:checked,select option:hover{background:#123056;color:#fff}
         <h2 class="title" style="margin:18px 0">Company Formation &amp; <em>Structure.</em></h2>
         <p class="lead">Architecting your corporate structure for optimal tax efficiency from day one. We handle the complexity — you build the vision.</p>
         <div class="feature-list">
-          <div class="feature-li"><span class="n">01</span><div><h4>New Venture Planning</h4><p>Limited company vs sole trader analysis, incorporation and registration handled end-to-end.</p></div></div>
-          <div class="feature-li"><span class="n">02</span><div><h4>Group Reorganisations</h4><p>Holding structures, share schemes and demergers designed around your growth plans.</p></div></div>
-          <div class="feature-li"><span class="n">03</span><div><h4>Profit Extraction Models</h4><p>Tax-efficient salary, dividend and pension blends — recalibrated for the 2026/27 dividend rate rises.</p></div></div>
+          <div class="feature-li"><span class="n">01</span><div><h3>New Venture Planning</h3><p>Limited company vs sole trader analysis, incorporation and registration handled end-to-end.</p></div></div>
+          <div class="feature-li"><span class="n">02</span><div><h3>Group Reorganisations</h3><p>Holding structures, share schemes and demergers designed around your growth plans.</p></div></div>
+          <div class="feature-li"><span class="n">03</span><div><h3>Profit Extraction Models</h3><p>Tax-efficient salary, dividend and pension blends — recalibrated for the 2026/27 dividend rate rises.</p></div></div>
         </div>
         <a href="/contact" class="btn btn-primary" style="margin-top:28px">Launch Your Venture</a>
       </div>
@@ -1138,6 +1175,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     <p class="lead">From statutory compliance to strategic structuring — one specialist practice across your entire financial operation.</p>
   </div>
   <div class="wrap">
+    <h2 class="sr-only">Our services</h2>
     <div class="grid g3 rv" data-stagger>
       <div class="card tilt"><span class="kicker">Compliance Mastery</span><div class="icon-chip"><svg class="ico"><use href="#i-receipt"/></svg></div><h3>VAT Services</h3><p>Registration and deregistration, scheme selection (standard, flat-rate, cash accounting), quarterly MTD-compliant filings, and strategic VAT planning for cross-border and digital businesses.</p><svg class="wm"><use href="#i-receipt"/></svg></div>
       <div class="card tilt"><span class="kicker">Precision First</span><div class="icon-chip"><svg class="ico"><use href="#i-book"/></svg></div><h3>Bookkeeping</h3><p>Cloud-native ledger management on Xero, QuickBooks or FreeAgent. Real-time dashboards, receipt automation, bank reconciliation and monthly management accounts.</p><svg class="wm"><use href="#i-book"/></svg></div>
@@ -1163,11 +1201,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
 <!-- ================= TOOLS ================= -->
 <section class="page" data-page="tools">
-  <div class="page-hero wrap tools-hero">
-    <span class="eyebrow">Precision Instruments · 2026/27</span>
-    <h1 class="display" style="font-size:clamp(30px,5vw,52px)">The Tax <em>Toolkit.</em></h1>
-    <p class="lead">Free, instant UK tax calculators for 2026/27 — no signup to start. Your live estimate is right below; change any figure and it updates as you type.</p>
-  </div>
+  <div class="page-hero wrap tools-hero" id="toolsHero"></div>
   <div class="wrap">
     <div class="tool-rail rv" id="toolRail"></div>
     <div class="calc-shell">
@@ -1276,6 +1310,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     <p class="lead">In-depth, plainly written guides to UK tax for 2026/27 &mdash; driver tax, corporation tax, dividends, self assessment and more. Free, and updated as the rules change.</p>
   </div>
   <div class="wrap">
+    <h2 class="sr-only">All guides</h2>
     <div class="rv g-index" data-stagger id="articleList"></div>
     </div>
 
@@ -1300,6 +1335,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     <p class="lead">Reading-based and built for the modern UK enterprise. We believe compliance is the floor — strategy is the ceiling.</p>
   </div>
   <div class="wrap">
+    <h2 class="sr-only">What we stand for</h2>
     <div class="value-row rv" data-stagger>
       <div class="card tilt"><div class="icon-chip"><svg class="ico"><use href="#i-target"/></svg></div><h3>Precision</h3><p>Every figure reconciled, every deadline met. We run a zero-surprise practice with documented controls on every engagement.</p><svg class="wm"><use href="#i-target"/></svg></div>
       <div class="card tilt"><div class="icon-chip"><svg class="ico"><use href="#i-zap"/></svg></div><h3>Proactivity</h3><p>We contact you before HMRC does. Rate changes, threshold freezes and budget announcements arrive with a plan attached.</p><svg class="wm"><use href="#i-zap"/></svg></div>
@@ -1309,10 +1345,10 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     <section style="padding-bottom:0">
       <div class="sec-head center rv"><span class="eyebrow">Our Journey</span><h2 class="title">Built on <em>trust.</em></h2></div>
       <div class="timeline rv">
-        <div class="tl-item"><span class="yr">January 2026</span><h4>Founded in Reading</h4><p>Founded by Nouman, an ACCA member. X Consultants opened with a simple conviction: SMEs deserve the strategic tax thinking usually reserved for large corporates.</p></div>
-        <div class="tl-item"><span class="yr">February 2026</span><h4>Cloud-native from day one</h4><p>No legacy systems, no paper. Every client onboarded straight onto Xero, QuickBooks or FreeAgent — ready for Making Tax Digital before the April go-live.</p></div>
-        <div class="tl-item"><span class="yr">April 2026</span><h4>The 2026/27 rate-change clinics</h4><p>Dividend rates rose, BADR stepped up, Scotland added a 48% top rate. We re-modelled every client's position within the month — and published our free calculators so anyone can check theirs.</p></div>
-        <div class="tl-item"><span class="yr">Today</span><h4>Who we work with</h4><p>Directors, sole traders, landlords and private-hire drivers across Reading, Berkshire and the Thames Valley. Every one gets expert eyes on their numbers and direct access to the person doing the work.</p></div>
+        <div class="tl-item"><span class="yr">January 2026</span><h3>Founded in Reading</h3><p>Founded by Nouman, an ACCA member. X Consultants opened with a simple conviction: SMEs deserve the strategic tax thinking usually reserved for large corporates.</p></div>
+        <div class="tl-item"><span class="yr">February 2026</span><h3>Cloud-native from day one</h3><p>No legacy systems, no paper. Every client onboarded straight onto Xero, QuickBooks or FreeAgent — ready for Making Tax Digital before the April go-live.</p></div>
+        <div class="tl-item"><span class="yr">April 2026</span><h3>The 2026/27 rate-change clinics</h3><p>Dividend rates rose, BADR stepped up, Scotland added a 48% top rate. We re-modelled every client's position within the month — and published our free calculators so anyone can check theirs.</p></div>
+        <div class="tl-item"><span class="yr">Today</span><h3>Who we work with</h3><p>Directors, sole traders, landlords and private-hire drivers across Reading, Berkshire and the Thames Valley. Every one gets expert eyes on their numbers and direct access to the person doing the work.</p></div>
       </div>
     </section>
 
@@ -1343,7 +1379,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
         <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-badge"/></svg></div><div><b>Credentials</b><p>HMRC Registered Agent · MTD Compliant</p></div></div>
       </div>
       <div class="calc-panel rv-r">
-        <h3>Book a consultation</h3>
+        <h2>Book a consultation</h2>
         <p class="calc-sub">Confidential · No obligation</p>
         <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" netlify>
           <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -1355,6 +1391,10 @@ select option:checked,select option:hover{background:#123056;color:#fff}
           <div class="f-row">
             <div class="f-group"><label>Phone (optional)</label><input name="phone" maxlength="25" placeholder="07···"></div>
             <div class="f-group"><label>I am a…</label><select name="type"><option>Limited company director</option><option>Sole trader</option><option>Taxi / private hire driver</option><option>Landlord</option><option>Starting a new business</option><option>Other</option></select></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>When do you need this?</label><select name="deadline"><option>As soon as possible</option><option>Before 31 January (Self Assessment)</option><option>Within the next month</option><option>No rush, just exploring</option></select></div>
+            <div class="f-group"><label>Best way to reach you</label><select name="contact_pref"><option>Email</option><option>Phone call</option><option>WhatsApp</option></select></div>
           </div>
           <div class="f-group"><label>How can we help?</label><textarea name="message" required maxlength="3000" placeholder="Briefly describe your situation…"></textarea></div>
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Request Consultation</button>
@@ -1383,6 +1423,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
         <div class="f-group" id="nameGroup" style="display:none"><label>Full name</label><input id="authName" placeholder="Jane Smith" autocomplete="name"></div>
         <div class="f-group"><label>Email</label><input id="authEmail" type="email" required placeholder="jane@company.co.uk" autocomplete="email"></div>
         <div class="f-group"><label>Password</label><input id="authPass" type="password" required minlength="8" placeholder="Minimum 8 characters" autocomplete="current-password"></div>
+        <p class="auth-forgot" id="forgotWrap"><a href="#" id="forgotLink">Forgot your password?</a></p>
         <button class="btn btn-primary" type="submit" id="authBtn" style="width:100%;justify-content:center">Sign in</button>
         <div class="auth-msg" id="authMsg"></div>
       </form>
@@ -1464,10 +1505,10 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
       <p>This notice explains what personal information X Consultants (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;) collects when you use <strong>xconsultants.co.uk</strong>, how we use it, and the rights you have under UK data protection law (UK GDPR and the Data Protection Act 2018).</p>
 
-      <h3>1. Who we are</h3>
+      <h2>1. Who we are</h2>
       <p>X Consultants is a tax and business consultancy based in Reading, Berkshire, United Kingdom. For the purposes of data protection law, X Consultants is the <strong>data controller</strong> for the information described here. You can reach us at <a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a>.</p>
 
-      <h3>2. What we collect</h3>
+      <h2>2. What we collect</h2>
       <p>We only collect what we need:</p>
       <ul>
         <li><strong>When you contact us</strong> — through the &ldquo;Request Consultation&rdquo; form or by email: your name, email address, phone number (if you choose to give it), the type of taxpayer you are, and the details of your enquiry.</li>
@@ -1475,20 +1516,20 @@ select option:checked,select option:hover{background:#123056;color:#fff}
         <li><strong>Website usage (analytics)</strong> — only if you accept analytics cookies, we use Google Analytics to collect pages viewed, time on the site, your approximate location (country and region, derived from your IP address, which is anonymised), your device and browser type, and how you found us. This information is pseudonymous and is not used to identify you personally.</li>
       </ul>
 
-      <h3>3. Cookies &amp; similar technologies</h3>
+      <h2>3. Cookies &amp; similar technologies</h2>
       <p>A cookie is a small file stored by your browser. We use two kinds:</p>
       <ul>
         <li><strong>Essential storage</strong> — we remember your light/dark theme preference and your cookie choice. These stay on your device, are never sent to us, and don&rsquo;t require consent.</li>
         <li><strong>Analytics cookies (optional)</strong> — set by Google Analytics only if you click <em>Accept</em> on our cookie banner. They are switched off by default. You can decline, and you can change your mind at any time by clearing your browser&rsquo;s site data.</li>
       </ul>
 
-      <h3>4. Why we use your information (our legal bases)</h3>
+      <h2>4. Why we use your information (our legal bases)</h2>
       <ul>
         <li><strong>To respond to your enquiry and provide our services</strong> — because it is necessary to take steps at your request before entering into a contract, and for our legitimate interest in running our practice.</li>
         <li><strong>To understand and improve our website (analytics)</strong> — on the basis of your <strong>consent</strong>, which you give through the cookie banner and can withdraw at any time.</li>
       </ul>
 
-      <h3>5. Who we share it with</h3>
+      <h2>5. Who we share it with</h2>
       <p>We do not sell your personal information. We use a small number of trusted service providers who process data on our behalf under contract:</p>
       <ul>
         <li><strong>Google</strong> — Google Analytics, to measure website usage (only with your consent).</li>
@@ -1497,14 +1538,14 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       </ul>
       <p>Some of these providers may process data outside the UK; where they do, it is protected by appropriate safeguards recognised under UK data protection law.</p>
 
-      <h3>6. How long we keep it</h3>
+      <h2>6. How long we keep it</h2>
       <p>We keep enquiry details only as long as we need them to respond to you and to keep proper business records, after which they are deleted. Analytics data is retained by Google for a limited period in line with our Google Analytics settings. You can ask us to delete your information at any time.</p>
 
-      <h3>7. Your rights</h3>
+      <h2>7. Your rights</h2>
       <p>Under UK GDPR you have the right to access the information we hold about you, to have it corrected or erased, to restrict or object to how we use it, to data portability, and to withdraw your consent to analytics at any time. To exercise any of these, email <a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a>.</p>
       <p>If you are unhappy with how we handle your information, you can complain to the UK&rsquo;s data protection regulator, the Information Commissioner&rsquo;s Office, at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
 
-      <h3>8. Changes to this notice</h3>
+      <h2>8. Changes to this notice</h2>
       <p>We may update this notice from time to time. Any changes will appear on this page with a revised &ldquo;last updated&rdquo; date.</p>
 
       <div class="legal-note">Questions about your privacy? Email us at <a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a> and we&rsquo;ll reply within one working day.</div>
@@ -1528,10 +1569,10 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       <div><h5>Practice</h5><a href="/services">Services</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a>
           <a href="/answers">Tax Rates 2026/27</a><a href="/contact">Contact</a><a href="/login" id="fNavPortal">Client Portal</a></div>
       <div><h5>Tools</h5><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/sa">Self Assessment</a><a href="/tools/cgt">Capital Gains Tax</a><a href="/tools/sdlt">Stamp Duty (SDLT)</a><a href="/tools/taxi">Taxi Specialist</a></div>
-      <div><h5>Get in touch</h5><a href="tel:+447737347412">07737 347412</a><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
+      <div><h5>Get in touch</h5><span class="foot-note">Mon–Fri 9:00–17:00 · Reading, Berkshire</span><a href="tel:+447737347412">07737 347412</a><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
     </div>
     <div class="foot-base">
-      <span>© <span id="yr"></span> X Consultants. All rights reserved. · <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Privacy &amp; Cookies</a></span>
+      <span>© <span id="yr"></span> X Consultants. All rights reserved. · <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Privacy &amp; Cookies</a> · <a href="#" onclick="window.__xcCookieSettings&&window.__xcCookieSettings();return false" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Cookie settings</a></span>
       <span>Calculators provide 2026/27 estimates only and do not constitute tax advice.</span>
     </div>
   </div>
@@ -2425,7 +2466,7 @@ function observeAll(){
   io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){
       e.target.classList.add('vis');
-      if(e.target.hasAttribute('data-stagger'))[...e.target.children].forEach((c,i)=>c.style.transitionDelay=(i*0.09)+'s');
+      if(e.target.hasAttribute('data-stagger'))[...e.target.children].forEach((c,i)=>c.style.transitionDelay=Math.min(i*0.04,.24)+'s');
       e.target.querySelectorAll('[data-count]').forEach(runCounter);
       io.unobserve(e.target);
     }
@@ -2499,6 +2540,16 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.tilt').fo
   document.addEventListener('visibilitychange',()=>{document.hidden?cancelAnimationFrame(raf):frame();});
 })();
 
+/* show / hide password */
+document.querySelectorAll('input[type=password]').forEach(function(i){
+  var w=document.createElement('span');w.className='pw-wrap';i.parentNode.insertBefore(w,i);w.appendChild(i);
+  var b=document.createElement('button');b.type='button';b.className='pw-tgl';b.textContent='Show';b.setAttribute('aria-label','Show password');
+  b.addEventListener('click',function(){var s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show';b.setAttribute('aria-label',s?'Hide password':'Show password');});
+  w.appendChild(b);
+});
+/* calculator → contact: pre-fill the message with the result they were looking at */
+(function(){try{var s=sessionStorage.getItem('xc-calc');if(!s||!/[?&]calc=/.test(location.search))return;var m=document.querySelector('#contactForm textarea[name=message]');if(m&&!m.value)m.value='Please check this calculation for me:\n\n'+s;}catch(e){}})();
+
 /* ================= FORMS → SUPABASE ================= */
 const SUPA_URL='https://cxgmjncyvhldvbylzfxl.supabase.co';
 const SUPA_KEY='sb_publishable_n73WgbrjmjUWP6Cp_BsgOw_SKee7PlR';
@@ -2515,7 +2566,7 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
   /* Never claim success unless a write actually succeeded. Supabase has been
      unavailable before, and a failed Netlify POST still resolves its promise. */
   Promise.allSettled([
-    supaInsert('contact_messages',{name:f.get('name'),email:f.get('email'),phone:f.get('phone')||null,client_type:f.get('type'),message:f.get('message')}),
+    supaInsert('contact_messages',{name:f.get('name'),email:f.get('email'),phone:f.get('phone')||null,client_type:f.get('type'),message:f.get('message')+'\n\n[Timing: '+(f.get('deadline')||'-')+' | Contact by: '+(f.get('contact_pref')||'-')+']'}),
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()})
   ]).then(function(r){
     const saved=r.some(function(x){return x.status==='fulfilled'&&x.value&&x.value.ok;});
@@ -2650,7 +2701,7 @@ const TOOLS={
 salary:{ico:'i-coins',viz:'<svg viewBox="0 0 220 118" preserveAspectRatio="none"><path d="M0 92 C30 86 46 64 72 62 C98 60 112 76 138 56 C164 36 184 44 220 26 L220 118 L0 118 Z" fill="#41ADEC" opacity=".16"/><path d="M0 92 C30 86 46 64 72 62 C98 60 112 76 138 56 C164 36 184 44 220 26" stroke="#41ADEC" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/><circle cx="138" cy="56" r="4" fill="#6CC4F4"/><circle cx="138" cy="56" r="9" fill="#41ADEC" opacity=".22"/><g stroke="rgba(255,255,255,.06)"><path d="M0 30h220M0 60h220M0 90h220"/></g></svg>',label:'Salary & Income',title:'Salary Tax Calculator',sub:'2026/27 UK Tax Year Estimates',
  fields:[
   {id:'gross',label:'Annual gross salary (£)',type:'num',def:45000},
-  {id:'pension',label:'Pension contribution (%)',type:'num',def:5},
+  {id:'pension',label:'Pension contribution (%)',type:'num',def:0},
   {id:'sl',label:'Student loan',type:'select',def:'none',opts:[['none','No student loan'],['p1','Plan 1 (Pre-2012)'],['p2','Plan 2 (Post-2012)'],['p4','Plan 4 (Scotland)'],['p5','Plan 5 (New 2023)'],['pg','Postgraduate']]},
   {id:'code',label:'Tax code (optional)',type:'text',def:'1257L'},
   {id:'scot',label:'Scottish tax rates',type:'toggle',def:false},
@@ -2874,8 +2925,14 @@ function selectTool(k){
   const t=TOOLS[k];
   rail.querySelectorAll('.tool-tab').forEach(b=>b.classList.toggle('active',b.dataset.k===k));
   t.fields.forEach(f=>vals[f.id]=f.def);
-  let html='<h3>'+t.title+'</h3><p class="calc-sub">'+t.sub+'</p><div id="fwrap"></div>';
+  const th=document.getElementById('toolsHero');
+  if(th)th.innerHTML='<span class="eyebrow">Free calculator &middot; 2026/27</span><h1 class="display tool-h1">'+t.title+'</h1><p class="lead">'+t.sub+'. Change any figure and the result updates instantly.</p>';
+  /* share links: /tools/salary?gross=50000&pension=5 pre-fills the form */
+  try{const q=new URLSearchParams(location.pathname.replace(/\/+$/,'')==='/tools/'+k?location.search:'');t.fields.forEach(f=>{if(q.has(f.id)){const v=q.get(f.id);vals[f.id]=f.type==='num'?(parseFloat(v)||0):f.type==='toggle'?(v==='1'||v==='true'):v;}});}catch(e){}
+  let html='<div class="cf-head"><h2>Your figures</h2><button type="button" class="cf-reset" id="cfReset">Reset</button></div><div id="fwrap"></div>';
   formEl.innerHTML=html;
+  const rs=formEl.querySelector('#cfReset');
+  if(rs&&rs.addEventListener)rs.addEventListener('click',()=>{t.fields.forEach(f=>vals[f.id]=f.def);buildFields();recalc(true);try{history.replaceState(null,'','/tools/'+k);}catch(e){}});
   buildFields();
   window.__calcFirst=true;
   recalc();
@@ -2902,7 +2959,7 @@ const GUIDE_SRC={
 /* Calculator -> the paid service it leads to. Shown under the live result. */
 const TOOL_SERVICE={
  taxi:['Taxi, Uber &amp; Bolt driver tax returns — fixed fee','Send us your figures and we file your 2025/26 return before the 31 January 2027 deadline, with both expense methods checked so you claim the larger one.','Get my fixed-fee quote','/contact?type=taxi'],
- sa:['Want us to file your Self Assessment?','Fixed fee agreed up front, every relief checked, filed before the 31 January 2027 deadline.','Get a fixed quote','/contact?type=sole'],
+ sa:['Want us to file your Self Assessment?','&pound;149 fixed fee. We file your 2025/26 return before the 31 January 2027 deadline, with every relief checked. (This calculator estimates 2026/27, due 31 January 2028.)','Get a fixed quote','/contact?type=sole'],
  dividend:['Directors: get your salary and dividend split right','We model salary, dividends and pension on your actual profit before you take a penny.','Review my extraction plan','/contact?type=director'],
  corp:['Sitting in the marginal relief band?','We review salary, pension timing and capital spend together and tell you the number.','Request a review','/contact?type=director']
 };
@@ -2956,7 +3013,7 @@ function renderGuide(slug){
      (g.a?'<div class="g-answer" id="answer"><h2>Short answer</h2><p>'+esc(g.a)+'</p></div>':'')+
    '<div class="g-wrap">'+
      '<article class="g-body">'+g.body+
-       ((GUIDE_SRC[slug]||[]).length?'<div class="g-src"><h4>Official sources</h4>'+
+       ((GUIDE_SRC[slug]||[]).length?'<div class="g-src"><h3>Official sources</h3>'+
          GUIDE_SRC[slug].map(function(x){return '<a href="'+x[1]+'" rel="noopener nofollow" target="_blank">'+esc(x[0])+' &nearr;</a>';}).join('')+
        '</div>':'')+
        '<div class="g-faq"><h2 style="margin-bottom:18px">Common questions</h2>'+faq+'</div>'+
@@ -2965,8 +3022,8 @@ function renderGuide(slug){
      '</article>'+
      '<aside class="g-side">'+
        (tool?'<a class="g-toolbtn" href="/tools/'+tool[0]+'" style="margin-bottom:16px"><svg class="ico" style="width:19px;height:19px;flex:none"><use href="#i-percent"/></svg><span>'+esc(tool[1])+'</span></a>':'')+
-       (rel?'<div class="g-card"><h4>Related guides</h4>'+rel+'</div>':'')+
-       '<div class="g-card"><h4>All guides</h4>'+
+       (rel?'<div class="g-card"><h3>Related guides</h3>'+rel+'</div>':'')+
+       '<div class="g-card"><h3>All guides</h3>'+
          GUIDE_ORDER.filter(function(k){return k!==slug;}).slice(0,6).map(function(k){
            return '<a href="/knowledge/'+k+'">'+esc(GUIDES[k].t.split(' | ')[0])+'</a>';}).join('')+
        '</div>'+
@@ -3052,7 +3109,7 @@ function renderAnswers(){
         '<tr><td>Blind person’s allowance</td><td>Added to personal allowance</td><td class="num">'+fmt0(Y.BLIND)+'</td></tr>','')+
       T('Student loan repayments',[['Plan'],['Threshold'],['Rate',1]],sl,'Repayments are taken on income above the threshold for each plan.')+
     '</div>'+
-    '<div class="g-src" style="max-width:820px"><h4>Official sources</h4>'+
+    '<div class="g-src" style="max-width:820px"><h3>Official sources</h3>'+
       '<a href="https://www.gov.uk/income-tax-rates" rel="noopener nofollow" target="_blank">Income Tax rates and allowances &nearr;</a>'+
       '<a href="https://www.gov.uk/national-insurance-rates-letters" rel="noopener nofollow" target="_blank">National Insurance rates &nearr;</a>'+
       '<a href="https://www.gov.uk/tax-on-dividends" rel="noopener nofollow" target="_blank">Tax on dividends &nearr;</a>'+
@@ -3142,7 +3199,7 @@ function renderSalaryLp(amt){
   '</div>'+
   '<div class="slp-cols">'+
     '<div class="calc-panel">'+
-      '<h3 style="margin-top:0">Where '+g+' goes</h3>'+
+      '<h2 style="margin-top:0">Where '+g+' goes</h2>'+
       '<div class="breakdown">'+
         '<div class="row"><span>Gross salary</span><b>'+fmt(amt)+'</b></div>'+
         '<div class="row"><span>Personal allowance</span><b>'+fmt(pa)+'</b></div>'+
@@ -3170,6 +3227,8 @@ function renderSalaryLp(amt){
   '<p class="disclaimer" style="margin-top:26px">Estimates based on standard 2026/27 UK rates for England, Wales and Northern Ireland. This is not tax advice. <a href="/contact" style="color:var(--blue)">Speak to us &rarr;</a></p>';
   window.scrollTo({top:0,behavior:'instant'});
 }
+function numFmtRaw(raw){if(raw==='')return '';const p=String(raw).split('.');return p[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',')+(p.length>1?'.'+p[1].slice(0,2):'');}
+function numFmt(n){return numFmtRaw(String(Math.round((+n||0)*100)/100));}
 function buildFields(){
   const t=TOOLS[currentTool],w=formEl.querySelector('#fwrap');
   w.innerHTML='';
@@ -3188,12 +3247,63 @@ function buildFields(){
     }else{
       const d=document.createElement('div');d.className='f-group';
       const isNum=f.type==='num';
-      d.innerHTML='<label>'+f.label+'</label><input '+(isNum?'type="number" inputmode="decimal" min="0" step="any"':'type="text"')+' value="'+vals[f.id]+'">';
-      d.querySelector('input').addEventListener('input',function(){vals[f.id]=isNum?parseFloat(this.value)||0:this.value;recalc(true);});
+      const money=isNum&&/\(£\)/.test(f.label), pct=isNum&&/%/.test(f.label);
+      const lab=f.label.replace(/\s*\(£\)/,'');
+      const step=money?(vals[f.id]>=10000||f.def>=10000?1000:100):(pct?1:1);
+      if(isNum){
+        d.innerHTML='<label>'+lab+'</label><div class="num-in'+(money?' is-money':'')+(pct?' is-pct':'')+'"><button type="button" class="st st-dn" aria-label="Decrease '+lab+'">−</button>'+(money?'<span class="cur">£</span>':'')+'<input type="text" inputmode="decimal" autocomplete="off" aria-label="'+lab+'" value="'+(money?numFmt(vals[f.id]):vals[f.id])+'">'+(pct?'<span class="cur pc">%</span>':'')+'<button type="button" class="st st-up" aria-label="Increase '+lab+'">+</button></div>';
+        const inp=d.querySelector('input');
+        const set=(n)=>{n=Math.max(0,Math.round(n*100)/100);vals[f.id]=n;inp.value=money?numFmt(n):String(n);recalc(true);};
+        inp.addEventListener('input',function(){
+          const fromEnd=this.value.length-(this.selectionStart||0);
+          const raw=this.value.replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1');
+          vals[f.id]=parseFloat(raw)||0;
+          if(money){this.value=numFmtRaw(raw);const pos=Math.max(0,this.value.length-fromEnd);try{this.setSelectionRange(pos,pos);}catch(e){}}
+          recalc(true);
+        });
+        d.querySelector('.st-dn').addEventListener('click',()=>set((vals[f.id]||0)-step));
+        d.querySelector('.st-up').addEventListener('click',()=>set((vals[f.id]||0)+step));
+      }else{
+        d.innerHTML='<label>'+f.label+'</label><input type="text" value="'+vals[f.id]+'">';
+        d.querySelector('input').addEventListener('input',function(){vals[f.id]=this.value;recalc(true);});
+      }
       w.appendChild(d);
     }
   });
 }
+function toolChips(t){
+  const c=['Tax year 2026/27'];
+  t.fields.forEach(f=>{
+    if(f.show&&!f.show(vals))return;
+    const v=vals[f.id];
+    if(f.type==='toggle')c.push(f.label+': '+(v?'yes':'no'));
+    else if(f.type==='select'){const o=(f.opts||[]).find(o=>o[0]===v);c.push(o?o[1]:v);}
+    else if(/%/.test(f.label))c.push(f.label.replace(/\s*\(%\)/,'')+': '+v+'%');
+    else if(f.type!=='num'&&v)c.push(f.label+': '+v);
+  });
+  return '<div class="as-chips" aria-label="Assumptions">'+c.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+}
+function toolShareUrl(){
+  const t=TOOLS[currentTool],q=new URLSearchParams();
+  t.fields.forEach(f=>{const v=vals[f.id];if(v!==f.def)q.set(f.id,f.type==='toggle'?(v?'1':'0'):String(v));});
+  const qs=q.toString();
+  return 'https://xconsultants.co.uk/tools/'+currentTool+(qs?'?'+qs:'');
+}
+function toolSummary(){
+  const t=TOOLS[currentTool],r=t.calc(vals);
+  return t.title+' (2026/27 estimate)\n'+r.hero.label+': '+r.hero.value+'\n'+r.minis.map(m=>m.l+': '+m.v).join('\n')+'\n\n'+toolShareUrl();
+}
+function toolActions(){
+  return '<div class="res-actions">'+
+   '<button type="button" onclick="toolCopy(this)">Copy result</button>'+
+   '<button type="button" onclick="toolShare(this)">Share link</button>'+
+   '<button type="button" onclick="window.print()">Print / PDF</button>'+
+   '<a href="/contact?type='+({taxi:'taxi',sa:'sole',dividend:'director',corp:'director'}[currentTool]||'')+'&calc='+encodeURIComponent(currentTool)+'" data-cta="tool-send-'+currentTool+'" onclick="try{sessionStorage.setItem(\'xc-calc\',toolSummary())}catch(e){}">Send to an accountant</a>'+
+  '</div>';
+}
+function toolFlash(b,txt){const o=b.textContent;b.textContent=txt;setTimeout(()=>{b.textContent=o;},1600);}
+function toolCopy(b){const s=toolSummary();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toolFlash(b,'Copied ✓')).catch(()=>{window.prompt('Copy your result:',s);});if(window.gtag)gtag('event','calc_copy',{tool:currentTool});}
+function toolShare(b){const u=toolShareUrl();if(navigator.share){navigator.share({title:TOOLS[currentTool].title,url:u}).catch(()=>{});}else{(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toolFlash(b,'Link copied ✓')).catch(()=>{window.prompt('Copy this link:',u);});}if(window.gtag)gtag('event','calc_share',{tool:currentTool});}
 function recalc(u){
   const t=TOOLS[currentTool],r=t.calc(vals);
   if(u&&window.__xcGateCheck&&window.__xcGateCheck(t,r))return;
@@ -3206,6 +3316,7 @@ function recalc(u){
    '<div class="breakdown">'+r.rows.map(x=>'<div class="row'+(x.total?' total':'')+'"><span>'+x.n+'</span><b>'+(x.v<0?'− ':'')+fmt(Math.abs(x.v))+'</b></div>').join('')+'</div>'+
    (TOOL_GUIDE[currentTool]?'<a class="g-toolbtn" style="margin-top:16px" href="/knowledge/'+TOOL_GUIDE[currentTool][0]+'"><svg class="ico" style="width:18px;height:18px;flex:none"><use href="#i-book"/></svg><span>'+TOOL_GUIDE[currentTool][1]+' →</span></a>':'')+
    (TOOL_SERVICE[currentTool]?'<div class="g-cta" style="margin:18px 0 0;padding:22px 20px"><h3 style="font-size:20px">'+TOOL_SERVICE[currentTool][0]+'</h3><p style="font-size:14px!important;margin-bottom:14px!important">'+TOOL_SERVICE[currentTool][1]+'</p><a class="btn" style="background:#fff;color:#0A1322;padding:11px 22px;border-radius:999px;display:inline-flex" href="'+TOOL_SERVICE[currentTool][3]+'" data-cta="tool-'+currentTool+'">'+TOOL_SERVICE[currentTool][2]+' &rarr;</a></div>':'')+
+   toolChips(t)+toolActions()+
    '<p class="disclaimer">'+r.note+' This is an estimate based on standard 2026/27 UK rates and does not constitute tax advice. <a href="/contact" style="color:var(--blue)">Speak to us →</a></p>'+
    (window.__xcFreeHint?window.__xcFreeHint():'');
   window.__calcFirst=false;
@@ -3240,8 +3351,25 @@ function setAuthMode(m){
   document.getElementById('nameGroup').style.display=m==='signup'?'':'none';
   document.getElementById('authBtn').textContent=m==='signup'?'Create account':'Sign in';
   document.getElementById('authMsg').className='auth-msg';
+  const fw=document.getElementById('forgotWrap');if(fw)fw.style.display=m==='signup'?'none':'';
 }
 tabSignin.addEventListener('click',()=>setAuthMode('signin'));
+/* forgot password: Supabase emails a reset link back to /login */
+document.getElementById('forgotLink').addEventListener('click',async e=>{
+  e.preventDefault();
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email){authMsg('authMsg','Enter your email above, then click "Forgot your password?" again.');document.getElementById('authEmail').focus();return;}
+  if(!sb){authMsg('authMsg','Portal unavailable — please email contact@xconsultants.co.uk');return;}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://xconsultants.co.uk/login'});
+  authMsg('authMsg',error?(error.message||'Could not send the reset email.'):'If that email has an account, a reset link is on its way. Check your inbox.',!error);
+});
+if(sb)sb.auth.onAuthStateChange(async (ev)=>{
+  if(ev!=='PASSWORD_RECOVERY')return;
+  const np=window.prompt('Choose a new password (minimum 8 characters):');
+  if(!np||np.length<8){alert('Password not changed — it must be at least 8 characters.');return;}
+  const {error}=await sb.auth.updateUser({password:np});
+  alert(error?(error.message||'Could not update password.'):'Password updated — you are signed in.');
+});
 tabSignup.addEventListener('click',()=>setAuthMode('signup'));
 document.getElementById('authForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -3446,7 +3574,8 @@ function initCookieBanner(){
   var bar=document.getElementById('cookieBar');
   if(!bar) return;
   var choice; try{choice=localStorage.getItem('xc-cookie');}catch(e){}
-  if(!choice){ setTimeout(function(){bar.classList.add('show');}, 900); }
+  if(!choice){ setTimeout(function(){bar.classList.add('show');}, 350); }
+  window.__xcCookieSettings=function(){bar.style.display='';requestAnimationFrame(function(){bar.classList.add('show');});};
   function decide(v){
     try{localStorage.setItem('xc-cookie',v);}catch(e){}
     if(v==='granted' && typeof gtag==='function'){ gtag('consent','update',{analytics_storage:'granted'}); }
