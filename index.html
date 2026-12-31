@@ -180,6 +180,49 @@ nav.primary a.active{color:var(--txt);background:var(--glass-2)}
 .hero:has(.hero-trust) .hero-scroll{display:none}
 .hero-trust{margin-top:18px;font-size:13px;opacity:.75;position:relative;z-index:2}
 .hero-trust a{color:inherit}
+[hidden]{display:none!important}
+.f-slider{width:100%;margin:12px 0 2px;accent-color:#41ADEC;height:28px;cursor:pointer}
+.tool-banner{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,190,90,.55);background:rgba(255,190,90,.1);font-size:14px;color:var(--txt)}
+.sa-split{max-width:760px;margin:0 auto 16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(65,173,236,.45);background:rgba(65,173,236,.08);font-size:14.5px;text-align:left}.sa-split a{color:var(--blue)}
+.res-panel{margin-top:18px;padding:18px;border-radius:18px;border:1px solid var(--line-2);background:var(--glass-2)}
+.res-offer{font-size:16px;font-weight:600;color:var(--txt);margin-bottom:12px}
+.res-panel-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.btn-wa{background:#1fa855;color:#fff;border:0}.btn-wa:hover{filter:brightness(1.08);color:#fff}
+.res-email label[for]{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--txt)}
+.res-email-row{display:flex;gap:8px;flex-wrap:wrap}.res-email-row input{flex:1;min-width:200px;min-height:44px}
+.res-email-row button{min-height:44px}
+.res-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:10px;color:var(--txt)}.res-consent input{width:18px;height:18px;margin-top:2px;flex:none}
+.res-email-msg{font-size:14px;margin-top:8px;font-weight:600}.res-email-msg.ok{color:#3ddc97}.res-email-msg.err{color:#ff8a8a}
+.tool-src{font-size:12.5px;color:var(--muted);margin-top:14px}.tool-src a{color:var(--blue)}
+.print-only{display:none}
+.price-wrap{margin-top:22px;overflow-x:auto}
+.price-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
+.price-table th,.price-table td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+.price-table thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.price-table tbody th{font-weight:600;color:var(--txt)}
+.price-table td b{color:var(--txt)}
+.price-foot{margin-top:14px;color:var(--muted);font-size:14px}.price-foot a{color:var(--blue)}
+@media(max-width:760px){.price-table{min-width:0}.price-table thead{display:none}.price-table tr{display:block;border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-bottom:12px}.price-table th,.price-table td{display:block;border:0;padding:6px 0}.price-table td::before{content:attr(data-l);display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}}
+.sa-offer{max-width:860px;margin:28px auto 0;padding:20px 22px;border:1px solid rgba(65,173,236,.45);border-radius:18px;background:rgba(65,173,236,.07);font-size:15px}
+.sa-offer p{margin:6px 0}.sa-offer-h{font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);color:var(--txt)}
+.from-p{font-weight:600;color:var(--blue)!important}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.book-panel{margin-top:34px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.form-privacy{font-size:12.5px;color:var(--muted);margin-top:10px}.form-privacy a{color:var(--blue)}
+.form-ok{margin-top:12px;color:#3ddc97;font-weight:600}.form-err{margin-top:12px;color:#ff8a8a;font-weight:600}
+.team{display:flex;justify-content:center}.team-card{max-width:420px;text-align:center}.team-role{color:var(--blue);font-weight:600;margin:4px 0 8px}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1fa855;color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.45)}
+.wa-float:hover{filter:brightness(1.08)}
+body.cookie-open .wa-float{display:none}
+.m-bar{display:none}
+@media(max-width:767px){
+  .wa-float{display:none}
+  .m-bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ink-2);border-top:1px solid var(--line-2);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .m-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 3px;border-radius:12px;font-weight:700;font-size:15px;color:var(--txt);background:var(--glass-2)}
+  .m-bar a:nth-child(2){background:#1fa855;color:#fff}.m-bar a:nth-child(3){background:var(--grad);color:#fff}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.cookie-open .m-bar{display:none}
+}
 :root[data-theme="light"] .cookie-bar{background:rgba(255,255,255,.98);border-color:rgba(14,27,49,.12);box-shadow:0 24px 60px -20px rgba(14,27,49,.35)}
 .foot-note{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .tools-hero{padding:calc(var(--nav-h) + clamp(14px,2.4vw,26px)) 0 clamp(10px,1.6vw,18px)!important}
@@ -211,6 +254,11 @@ section.page:not([data-page="home"]){padding-top:0}
 .pw-tgl{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;border:0;background:var(--glass-2);color:var(--txt);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r,.rv-scale,[data-stagger]>*{transition:none!important;transform:none!important}}
 @media print{
+  .bg-dots,body::before,body::after,.orb,#toolsHero,#calcForm,#calcOut>*:not(.print-only),[data-page="tools"] .page-hero{display:none!important}
+  [data-page="tools"] .calc-shell,[data-page="tools"] #calcOut{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+  @page{margin:14mm}
+  .print-only{display:block!important;color:#000}.print-only h2{font-size:22px;margin:4px 0}.pr-brand{font-weight:700;letter-spacing:.2em}.pr-tab{width:100%;border-collapse:collapse;margin:10px 0}.pr-tab td,.pr-tab th{border:1px solid #bbb;padding:6px;text-align:left;font-size:12px}
+  .res-panel,.tool-src,.wa-float,.m-bar,.f-slider,.as-chips,.tool-banner{display:none!important}
   nav,header,footer,.cookie-bar,.tool-rail,#salaryLinks,#reconcile,.res-actions,.g-cta,.g-toolbtn,.sa-banner,.call-mob,#calcForm .st,.cf-reset{display:none!important}
   body{background:#fff!important;color:#000!important}
   .page:not(.active){display:none!important}
@@ -343,7 +391,10 @@ section{padding:clamp(70px,9vw,130px) 0;position:relative}
 /* ===== /tools first-paint hook: keep the live calculator above the fold & visible instantly ===== */
 .tools-hero{padding:calc(var(--nav-h) + clamp(16px,3.2vw,32px)) 0 clamp(12px,1.8vw,20px)!important}
 .tools-hero .lead{margin-top:12px;max-width:600px}
-[data-page="tools"] .tool-rail{margin-bottom:22px}
+[data-page="tools"] .tool-rail{margin-bottom:18px;gap:8px}
+#toolRail .tool-tab{padding:11px 10px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px}
+#toolRail .tool-tab .ico{margin:0;width:18px;height:18px;flex:none}
+#toolRail .tool-tab b{margin-top:0}
 .calc-in{animation:calcIn .5s var(--ease) both}
 @keyframes calcIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .result-hero.hero-pop{animation:heroPop .6s var(--ease) both}
@@ -896,6 +947,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     </a>
     <nav class="primary" id="navLinks">
       <a href="/services" data-r="services">Services</a>
+      <a href="/pricing" data-r="pricing">Pricing</a>
       <a href="/knowledge" data-r="knowledge">Knowledge Hub</a>
       <a href="/tools" data-r="tools">Tools</a>
       <a href="/about" data-r="about">About</a>
@@ -906,7 +958,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       <svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg>
       <svg class="ico-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
     </button>
-    <a href="/contact" class="btn btn-primary btn-sm cta-nav">Book Consultation</a>
+    <a href="/contact#book" class="btn btn-primary btn-sm cta-nav">Book Consultation</a>
     <a href="tel:+447737347412" class="call-mob" aria-label="Call X Consultants"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -914,12 +966,13 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 <div class="mobile-menu" id="mMenu">
   <a href="/">Home</a>
   <a href="/services">Services</a>
+  <a href="/pricing">Pricing</a>
   <a href="/knowledge">Knowledge <em>Hub</em></a>
   <a href="/tools">Tax <em>Tools</em></a>
   <a href="/about">About</a>
   <a href="/contact">Contact</a>
   <a href="/login" id="mNavPortal">Login</a>
-  <a href="/contact" style="border:none;color:var(--blue)">Book a Consultation →</a>
+  <a href="/contact#book" style="border:none;color:var(--blue)">Book a Consultation →</a>
 </div>
 
 <noscript>
@@ -956,15 +1009,15 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 <section class="page" data-page="home" style="padding:0">
   <div class="hero">
     <canvas id="hero3d"></canvas>
-    <a href="/contact?type=sole" class="sa-banner" id="saBanner" data-cta="hero-sa-deadline">2025/26 tax return &middot; &pound;149 fixed fee &middot; due 31 Jan &rarr;</a>
+    <a href="/pricing" class="sa-banner" id="saBanner" data-cta="hero-sa-deadline">2025/26 Self Assessment from &pound;149 &mdash; due 31 January 2027 &rarr;</a>
     <span class="eyebrow rv vis">Clarity in Numbers &middot; Reading, Berkshire</span>
     <h1 class="display">Accountants in <em>Reading.</em><br>Fixed fees, <em>no jargon.</em></h1>
     <p class="lead">Tax returns, VAT, bookkeeping and limited company accounts for sole traders, landlords, taxi drivers and small businesses across Reading, Wokingham, Bracknell and the Thames Valley.</p>
     <div class="hero-cta">
-      <a href="/contact" class="btn btn-primary" data-cta="hero-quote">Get a Fixed-Fee Quote</a>
+      <a href="/pricing" class="btn btn-primary" data-cta="hero-quote">Get a Fixed-Fee Quote</a>
       <a href="/tools" class="btn btn-ghost">Free Tax Calculators</a>
     </div>
-    <p class="hero-trust">Self Assessment &pound;149 &middot; Fee agreed up front &middot; Reply within one working day &middot; <a href="tel:+447737347412">07737 347412</a></p>
+    <p class="hero-trust">Self Assessment &pound;149<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --> &middot; Fee agreed up front &middot; <a href="/contact">Ask a question</a> &middot; Reply within one working day &middot; <a href="tel:+447737347412">07737 347412</a></p>
     <script>/* hide the deadline banner once the 31 Jan 2027 deadline has passed */
     (function(){try{if(Date.now()>Date.UTC(2027,0,31,23,59)){var b=document.getElementById('saBanner');b&&b.remove();}}catch(e){}})();</script>
     <div class="hero-scroll"><span>Scroll</span><i></i></div>
@@ -972,10 +1025,11 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
   <div class="marquee">
     <div class="marquee-track" id="mTrack">
-      <span>HMRC Registered Agent</span><span>HMRC Compliant</span><span>MTD Ready</span><span>2026/27 Tax Year</span><span>Reading · UK</span><span>Cloud-Native Accounting</span><span>Self Assessment</span><span>Corporation Tax</span><span>VAT Specialists</span>
+      <!-- [OWNER TO CONFIRM: HMRC Registered Agent] --><span>Fixed fees</span><span>English &amp; Urdu</span><span>MTD Ready</span><span>2026/27 Tax Year</span><span>Reading · UK</span><span>Cloud-Native Accounting</span><span>Self Assessment</span><span>Corporation Tax</span><span>VAT Specialists</span>
     </div>
   </div>
 
+  <!-- [OWNER TO SUPPLY: real client quote, first name, client type — sole trader/landlord/taxi driver]. Remove the hidden attribute once real quotes are added. --><section class="testi" hidden data-owner-todo="testimonials-home"><div class="wrap"><h2 class="title">What clients <em>say</em></h2><div class="grid g3"><blockquote class="card">[OWNER TO SUPPLY: quote]<cite>[first name, client type]</cite></blockquote></div><p><!-- [OWNER TO SUPPLY: Google Business Profile review link] --></p></div></section>
   <section style="padding-top:clamp(40px,6vw,72px)"><div class="wrap">
     <div class="sec-head center rv">
       <span class="eyebrow">Precision Instruments</span>
@@ -997,7 +1051,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
   <section><div class="wrap">
     <div class="stats rv" data-stagger>
-      <div class="stat"><b>HMRC</b><span>Registered Agent</span></div>
+      <!-- [OWNER TO CONFIRM: HMRC Registered Agent] --><div class="stat"><b>&pound;149</b><span>Self Assessment, fixed fee</span></div>
       <div class="stat"><b>MTD</b><span>Making Tax Digital Ready</span></div>
       <div class="stat"><b>2026/27</b><span>Rates Current &amp; Verified</span></div>
       <div class="stat"><b>1 Day</b><span>We Reply Within One Working Day</span></div>
@@ -1099,7 +1153,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
             <rect x="10" y="78" width="92" height="34" rx="17" fill="rgba(11,114,231,.2)" stroke="rgba(65,173,236,.5)" stroke-width="1.2"/>
             <text x="56" y="99" text-anchor="middle" fill="#6CC4F4" font-size="11" font-weight="700">55p / mile</text>
             <rect x="240" y="150" width="92" height="34" rx="17" fill="rgba(11,114,231,.2)" stroke="rgba(65,173,236,.5)" stroke-width="1.2"/>
-            <text x="286" y="171" text-anchor="middle" fill="#6CC4F4" font-size="11" font-weight="700">24hr support</text>
+            <text x="286" y="171" text-anchor="middle" fill="#6CC4F4" font-size="11" font-weight="700">Fixed fee</text>
             <circle cx="262" cy="58" r="22" fill="rgba(65,173,236,.14)" stroke="url(#gB)" stroke-width="1.5"/>
             <g transform="translate(250,46)"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" fill="none" stroke="#6CC4F4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" fill="none" stroke="#6CC4F4" stroke-width="1.7"/><path d="M9 17h6" stroke="#6CC4F4" stroke-width="1.7" stroke-linecap="round"/><circle cx="17" cy="17" r="2" fill="none" stroke="#6CC4F4" stroke-width="1.7"/></g>
           </g>
@@ -1190,11 +1244,14 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 
     <section style="padding-bottom:0"><div class="sec-head center rv"><span class="eyebrow">Transparent Pricing</span><h2 class="title">Plans that <em>scale with you.</em></h2><p class="lead">Fixed monthly fees, no surprises. Every engagement begins with a complimentary scoping call.</p></div>
     <div class="grid g3 rv" data-stagger>
-      <a class="card" href="/contact"><span class="kicker">Sole Trader</span><h3>Essential</h3><p><b>Self Assessment return &pound;149 fixed fee.</b> Self assessment, bookkeeping-lite, unlimited email support and HMRC correspondence handled.</p><span class="go" style="color:var(--blue)">Request a quote</span></a>
-      <a class="card" href="/contact" style="border-color:rgba(65,173,236,.5);background:linear-gradient(160deg,rgba(65,173,236,.1),rgba(11,114,231,.04))"><span class="kicker">Limited Company</span><h3>Professional</h3><p>Year-end accounts, CT600, payroll for directors, VAT filings, self assessment and quarterly check-ins.</p><span class="go" style="color:var(--blue)">Request a quote</span></a>
-      <a class="card" href="/contact"><span class="kicker">Scale &amp; Groups</span><h3>Enterprise</h3><p>Multi-entity consolidation, management reporting, CFO-level advisory and dedicated direct access.</p><span class="go" style="color:var(--blue)">Request a quote</span></a>
+      <a class="card" href="/pricing"><span class="kicker">Sole Trader</span><h3>Essential</h3><p><b>Self Assessment return &pound;149 fixed fee<!-- [OWNER TO CONFIRM: including VAT / plus VAT] -->.</b> Self assessment, bookkeeping-lite, unlimited email support and HMRC correspondence handled.</p><span class="go" style="color:var(--blue)">See what&rsquo;s included</span></a>
+      <a class="card" href="/contact" style="border-color:rgba(65,173,236,.5);background:linear-gradient(160deg,rgba(65,173,236,.1),rgba(11,114,231,.04))"><span class="kicker">Limited Company</span><h3>Professional</h3><p class="from-p">Fixed monthly fee, quoted after a free scoping call<!-- [OWNER TO CONFIRM: "from &pound;X/month including/plus VAT"] --></p><p>Year-end accounts, CT600, payroll for directors, VAT filings, self assessment and quarterly check-ins.</p><span class="go" style="color:var(--blue)">Request a quote</span></a>
+      <a class="card" href="/contact"><span class="kicker">Scale &amp; Groups</span><h3>Enterprise</h3><p class="from-p">Fixed monthly fee, quoted after a free scoping call<!-- [OWNER TO CONFIRM: "from &pound;X/month including/plus VAT"] --></p><p>Multi-entity consolidation, management reporting, CFO-level advisory and dedicated direct access.</p><span class="go" style="color:var(--blue)">Request a quote</span></a>
     </div>
-    <div style="text-align:center;margin-top:36px" class="rv"><a class="btn btn-primary" href="/contact">Get Your Tailored Fee — Free Scoping Call</a></div>
+    <h2 class="title" style="font-size:clamp(24px,3vw,34px);text-align:center;margin-top:56px">Fees by <em>service</em></h2>
+    <div class="sa-offer"><p class="sa-offer-h">2025/26 Self Assessment &mdash; &pound;149 fixed fee<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --></p><p><b>Includes:</b> preparing, checking and filing your 2025/26 Self Assessment tax return before 31 January 2027.</p><p><b>Not included:</b> bookkeeping catch-up, limited company accounts, VAT returns, and HMRC enquiry work &mdash; quoted separately before we start.</p><p><b>Deadline:</b> send your records as early in January as you can so we can file before 31 January 2027.<!-- [OWNER TO CONFIRM: cutoff date "Send your records by ... to guarantee filing before the deadline"] --></p></div>
+    <div class="price-wrap" id="priceTableSvc"><!-- [OWNER TO CONFIRM: scope lines and from-prices in this table] --><table class="price-table"><caption class="sr-only">X Consultants fees</caption><thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Billed</th><th scope="col">VAT</th><th scope="col">Included</th><th scope="col">Not included</th></tr></thead><tbody><tr><th scope="row" data-l="Service">Self Assessment tax return</th><td data-l="Price"><b>&pound;149 fixed fee<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --></b></td><td data-l="Billed">One-off, per return</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Preparing, checking and filing your 2025/26 Self Assessment tax return before 31 January 2027.</td><td data-l="Not included">Bookkeeping catch-up, limited company accounts, VAT returns and HMRC enquiry work &mdash; quoted separately before we start.</td></tr><tr><th scope="row" data-l="Service">VAT return</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price, e.g. from &pound;75/quarter] --></b></td><td data-l="Billed">Per quarter</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Preparing and filing your MTD VAT return from your records.</td><td data-l="Not included">VAT registration, bookkeeping catch-up and HMRC enquiries.</td></tr><tr><th scope="row" data-l="Service">Monthly bookkeeping (sole trader)</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price, e.g. from &pound;79/month] --></b></td><td data-l="Billed">Per month</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Categorising and reconciling your bank transactions every month.</td><td data-l="Not included">Your Self Assessment return (priced above) and VAT returns.</td></tr><tr><th scope="row" data-l="Service">Monthly bookkeeping (small business)</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price, e.g. from &pound;149/month] --></b></td><td data-l="Billed">Per month</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Bank and card reconciliation, sales and purchase ledgers, monthly summary.</td><td data-l="Not included">Payroll and year-end accounts.</td></tr><tr><th scope="row" data-l="Service">Limited company accounts</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price] --></b></td><td data-l="Billed">One-off, per year</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Year-end accounts, corporation tax return (CT600) and Companies House filing.</td><td data-l="Not included">Bookkeeping catch-up and directors&rsquo; personal tax returns.</td></tr><tr><th scope="row" data-l="Service">Payroll</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price] --></b></td><td data-l="Billed">Per month</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Payslips and RTI submissions to HMRC for each pay run.</td><td data-l="Not included">Pension scheme set-up and HR advice.</td></tr><tr><th scope="row" data-l="Service">Taxi / Uber driver package</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price and whether one-off or monthly] --></b></td><td data-l="Billed">Per tax year</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Expense review, mileage vs actual-cost comparison and your Self Assessment filing. 24-hour support on the Taxi Package.</td><td data-l="Not included">VAT and limited company work.</td></tr><tr><th scope="row" data-l="Service">Company formation</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price] --></b></td><td data-l="Billed">One-off</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Incorporating your company at Companies House and setting up the share structure.</td><td data-l="Not included">Ongoing accounts, payroll and registered office services.</td></tr></tbody></table><p class="price-foot">Every fee is agreed in writing before we start. Prices not shown are quoted after a free scoping call. <a href="/quote">Get an instant fee range</a> or <a href="/contact#book">book a call</a>.</p></div>
+    <div style="text-align:center;margin-top:30px" class="rv"><a class="btn btn-primary" href="/pricing">See full pricing</a> <a class="btn btn-ghost" href="/contact#book">Book a free scoping call</a></div>
     </section>
   </div>
 </section>
@@ -1343,9 +1400,14 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     </div>
 
     <section style="padding-bottom:0">
+      <div class="sec-head center rv"><span class="eyebrow">Who you&rsquo;ll work with</span><h2 class="title">The <em>team.</em></h2></div>
+      <div class="team rv"><div class="card team-card"><!-- [OWNER TO SUPPLY: photo] --><h3>Nouman Habib</h3><p class="team-role">Founder</p><p>Runs every engagement personally and speaks English and Urdu.<!-- [OWNER TO CONFIRM in writing: qualifications to list here] --></p></div></div>
+    </section>
+    <!-- [OWNER TO SUPPLY: real client quote, first name, client type — sole trader/landlord/taxi driver]. Remove the hidden attribute once real quotes are added. --><section class="testi" hidden data-owner-todo="testimonials"><div class="wrap"><h2 class="title">What clients <em>say</em></h2><div class="grid g3"><blockquote class="card">[OWNER TO SUPPLY: quote]<cite>[first name, client type]</cite></blockquote></div><p><!-- [OWNER TO SUPPLY: Google Business Profile review link] --></p></div></section>
+    <section style="padding-bottom:0">
       <div class="sec-head center rv"><span class="eyebrow">Our Journey</span><h2 class="title">Built on <em>trust.</em></h2></div>
       <div class="timeline rv">
-        <div class="tl-item"><span class="yr">January 2026</span><h3>Founded in Reading</h3><p>Founded by Nouman, an ACCA member. X Consultants opened with a simple conviction: SMEs deserve the strategic tax thinking usually reserved for large corporates.</p></div>
+        <div class="tl-item"><span class="yr">January 2026</span><h3>Founded in Reading</h3><p>Founded by Nouman Habib.<!-- [OWNER TO CONFIRM in writing: any qualification to show] --> X Consultants opened with a simple conviction: SMEs deserve the strategic tax thinking usually reserved for large corporates.</p></div>
         <div class="tl-item"><span class="yr">February 2026</span><h3>Cloud-native from day one</h3><p>No legacy systems, no paper. Every client onboarded straight onto Xero, QuickBooks or FreeAgent — ready for Making Tax Digital before the April go-live.</p></div>
         <div class="tl-item"><span class="yr">April 2026</span><h3>The 2026/27 rate-change clinics</h3><p>Dividend rates rose, BADR stepped up, Scotland added a 48% top rate. We re-modelled every client's position within the month — and published our free calculators so anyone can check theirs.</p></div>
         <div class="tl-item"><span class="yr">Today</span><h3>Who we work with</h3><p>Directors, sole traders, landlords and private-hire drivers across Reading, Berkshire and the Thames Valley. Every one gets expert eyes on their numbers and direct access to the person doing the work.</p></div>
@@ -1360,13 +1422,27 @@ select option:checked,select option:hover{background:#123056;color:#fff}
   </div>
 </section>
 
+<!-- ================= PRICING ================= -->
+<section class="page" data-page="pricing">
+  <div class="page-hero wrap">
+    <span class="eyebrow">Fixed fees &middot; agreed up front</span>
+    <h1 class="display" style="font-size:clamp(34px,5.5vw,64px)">Accountancy <em>pricing.</em></h1>
+    <p class="lead">What each service costs, how it is billed and exactly what is and isn&rsquo;t included. Your fee is confirmed in writing before any work starts.</p>
+  </div>
+  <div class="wrap">
+    <div class="sa-offer"><p class="sa-offer-h">2025/26 Self Assessment &mdash; &pound;149 fixed fee<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --></p><p><b>Includes:</b> preparing, checking and filing your 2025/26 Self Assessment tax return before 31 January 2027.</p><p><b>Not included:</b> bookkeeping catch-up, limited company accounts, VAT returns, and HMRC enquiry work &mdash; quoted separately before we start.</p><p><b>Deadline:</b> send your records as early in January as you can so we can file before 31 January 2027.<!-- [OWNER TO CONFIRM: cutoff date "Send your records by ... to guarantee filing before the deadline"] --></p></div>
+    <div class="price-wrap" id="priceTablePage"><!-- [OWNER TO CONFIRM: scope lines and from-prices in this table] --><table class="price-table"><caption class="sr-only">X Consultants fees</caption><thead><tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">Billed</th><th scope="col">VAT</th><th scope="col">Included</th><th scope="col">Not included</th></tr></thead><tbody><tr><th scope="row" data-l="Service">Self Assessment tax return</th><td data-l="Price"><b>&pound;149 fixed fee<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --></b></td><td data-l="Billed">One-off, per return</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Preparing, checking and filing your 2025/26 Self Assessment tax return before 31 January 2027.</td><td data-l="Not included">Bookkeeping catch-up, limited company accounts, VAT returns and HMRC enquiry work &mdash; quoted separately before we start.</td></tr><tr><th scope="row" data-l="Service">VAT return</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price, e.g. from &pound;75/quarter] --></b></td><td data-l="Billed">Per quarter</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Preparing and filing your MTD VAT return from your records.</td><td data-l="Not included">VAT registration, bookkeeping catch-up and HMRC enquiries.</td></tr><tr><th scope="row" data-l="Service">Monthly bookkeeping (sole trader)</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price, e.g. from &pound;79/month] --></b></td><td data-l="Billed">Per month</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Categorising and reconciling your bank transactions every month.</td><td data-l="Not included">Your Self Assessment return (priced above) and VAT returns.</td></tr><tr><th scope="row" data-l="Service">Monthly bookkeeping (small business)</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price, e.g. from &pound;149/month] --></b></td><td data-l="Billed">Per month</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Bank and card reconciliation, sales and purchase ledgers, monthly summary.</td><td data-l="Not included">Payroll and year-end accounts.</td></tr><tr><th scope="row" data-l="Service">Limited company accounts</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price] --></b></td><td data-l="Billed">One-off, per year</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Year-end accounts, corporation tax return (CT600) and Companies House filing.</td><td data-l="Not included">Bookkeeping catch-up and directors&rsquo; personal tax returns.</td></tr><tr><th scope="row" data-l="Service">Payroll</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price] --></b></td><td data-l="Billed">Per month</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Payslips and RTI submissions to HMRC for each pay run.</td><td data-l="Not included">Pension scheme set-up and HR advice.</td></tr><tr><th scope="row" data-l="Service">Taxi / Uber driver package</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price and whether one-off or monthly] --></b></td><td data-l="Billed">Per tax year</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Expense review, mileage vs actual-cost comparison and your Self Assessment filing. 24-hour support on the Taxi Package.</td><td data-l="Not included">VAT and limited company work.</td></tr><tr><th scope="row" data-l="Service">Company formation</th><td data-l="Price"><b>Fixed quote before we start<!-- [OWNER TO CONFIRM: from-price] --></b></td><td data-l="Billed">One-off</td><td data-l="VAT">Confirmed in your written quote</td><td data-l="Included">Incorporating your company at Companies House and setting up the share structure.</td><td data-l="Not included">Ongoing accounts, payroll and registered office services.</td></tr></tbody></table><p class="price-foot">Every fee is agreed in writing before we start. Prices not shown are quoted after a free scoping call. <a href="/quote">Get an instant fee range</a> or <a href="/contact#book">book a call</a>.</p></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/quote" data-cta="pricing-quote">Get an instant fee range</a><a class="btn btn-ghost" href="/contact#book" data-cta="pricing-book">Book a free call</a><a class="btn btn-ghost" href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20my%20tax%20return." target="_blank" rel="noopener" data-cta="pricing-wa">WhatsApp us</a></div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section class="page" data-page="contact">
   <div class="page-hero wrap">
     <span class="eyebrow">Private Consultation</span>
     <h1 class="display" style="font-size:clamp(42px,7vw,92px)">Let's talk <em>strategy.</em></h1>
     <p class="lead">Tell us where you are and where you're heading. We reply within one working day.</p>
-    <p class="price-note">Self Assessment tax returns: <b>&pound;149 fixed fee</b> &middot; no hidden charges &middot; English or Urdu</p>
+    <p class="price-note">Self Assessment tax returns: <b>&pound;149 fixed fee<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --></b> &middot; <a href="/pricing">what&rsquo;s included</a> &middot; English or Urdu</p>
   </div>
   <div class="wrap">
     <div class="contact-grid">
@@ -1374,14 +1450,17 @@ select option:checked,select option:hover{background:#123056;color:#fff}
         <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-phone"/></svg></div><div><b>Phone</b><a href="tel:+447737347412">07737 347412</a></div></div>
         <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-mail"/></svg></div><div><b>Email</b><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a></div></div>
         <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-pin"/></svg></div><div><b>Location</b><p>Reading, Berkshire, United Kingdom</p></div></div>
-        <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-clock"/></svg></div><div><b>Hours</b><p>Mon–Fri, 9:00–17:00 · 24hr support for Taxi Package clients</p></div></div>
-        <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-badge"/></svg></div><div><b>Self Assessment</b><p>&pound;149 fixed fee per return · no hidden charges</p></div></div>
-        <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-badge"/></svg></div><div><b>Credentials</b><p>HMRC Registered Agent · MTD Compliant</p></div></div>
+        <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-clock"/></svg></div><div><b>Hours</b><p>Mon–Fri, 9:00–17:00 &middot; we reply within one working day &middot; 24-hour support on the Taxi Package</p></div></div>
+        <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-badge"/></svg></div><div><b>Self Assessment</b><p>&pound;149 fixed fee per return<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --> &middot; <a href="/pricing">see scope</a></p></div></div>
+        <!-- [OWNER TO CONFIRM: HMRC Registered Agent status before re-adding "HMRC Registered Agent"] --><div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-badge"/></svg></div><div><b>Software</b><p>MTD-compatible software &middot; cloud-based</p></div></div>
+        <div class="ci"><div class="icon-chip"><svg class="ico"><use href="#i-phone"/></svg></div><div><b>WhatsApp</b><a href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20my%20tax%20return." target="_blank" rel="noopener" data-cta="contact-wa">Message us on WhatsApp</a></div></div>
+        <!-- [OWNER TO SUPPLY: street address and postcode, and a map embed] -->
       </div>
       <div class="calc-panel rv-r">
-        <h2>Book a consultation</h2>
+        <h2>Send an enquiry</h2>
         <p class="calc-sub">Confidential · No obligation</p>
         <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" netlify>
+
           <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <input type="hidden" name="form-name" value="contact">
           <div class="f-row">
@@ -1398,10 +1477,32 @@ select option:checked,select option:hover{background:#123056;color:#fff}
           </div>
           <div class="f-group"><label>How can we help?</label><textarea name="message" required maxlength="3000" placeholder="Briefly describe your situation…"></textarea></div>
           <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Request Consultation</button>
+          <p class="form-privacy">We use your details only to reply to your enquiry. See our <a href="/privacy">privacy notice</a>.</p>
           <div class="form-ok" id="formOk">✓ Thank you — your request has been received. We will reply within one working day.</div>
           <div class="form-ok" id="formErr" style="display:none;background:rgba(255,122,122,.12);border-color:rgba(255,122,122,.4);color:#FF8A8A">We could not save that — please email <a href="mailto:contact@xconsultants.co.uk" style="color:#fff">contact@xconsultants.co.uk</a> and we will pick it up.</div>
         </form>
       </div>
+    </div>
+    <div class="book-panel calc-panel" id="book">
+      <h2>Book a call</h2>
+      <p class="calc-sub">Pick a service and a time that suits you. We confirm by phone or email within one working day.</p>
+      <form id="bookForm" name="booking" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="booking"><p hidden><label>Leave blank <input name="bot-field"></label></p>
+        <div class="f-row">
+          <div class="f-group"><label for="bkSvc">Service</label><select id="bkSvc" name="service" required><option>Self Assessment</option><option>VAT</option><option>Bookkeeping</option><option>Limited company</option><option>Taxi/Uber</option><option>Landlord</option><option>MTD / monthly bookkeeping</option><option>Other</option></select></div>
+          <div class="f-group"><label for="bkName">Name</label><input id="bkName" name="name" required autocomplete="name"></div>
+        </div>
+        <div class="f-row">
+          <div class="f-group"><label for="bkDate">Preferred date</label><input id="bkDate" type="date" name="date" required></div>
+          <div class="f-group"><label for="bkTime">Preferred time</label><select id="bkTime" name="time"><option>9:00–11:00</option><option>11:00–13:00</option><option>13:00–15:00</option><option>15:00–17:00</option></select></div>
+        </div>
+        <div class="f-group"><label for="bkContact">Phone or email</label><input id="bkContact" name="contact" required autocomplete="email"></div>
+        <div class="f-group"><label for="bkMsg">Short message (optional)</label><textarea id="bkMsg" name="message" rows="3"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Request this slot</button>
+        <p class="form-privacy">We use these details only to arrange your call. See our <a href="/privacy">privacy notice</a>.</p>
+        <p class="form-ok" id="bookOk" role="status" style="display:none">Thanks — we reply within one working day, Mon–Fri 9:00–17:00.</p>
+        <p class="form-err" id="bookErr" role="alert" style="display:none">Sorry, that didn&rsquo;t send. Please call 07737 347412 or WhatsApp us.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -1566,14 +1667,15 @@ select option:checked,select option:hover{background:#123056;color:#fff}
           <a href="mailto:contact@xconsultants.co.uk" aria-label="Email"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
         </div>
       </div>
-      <div><h5>Practice</h5><a href="/services">Services</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a>
+      <div><h5>Practice</h5><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a>
           <a href="/answers">Tax Rates 2026/27</a><a href="/contact">Contact</a><a href="/login" id="fNavPortal">Client Portal</a></div>
       <div><h5>Tools</h5><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/sa">Self Assessment</a><a href="/tools/cgt">Capital Gains Tax</a><a href="/tools/sdlt">Stamp Duty (SDLT)</a><a href="/tools/taxi">Taxi Specialist</a></div>
-      <div><h5>Get in touch</h5><span class="foot-note">Mon–Fri 9:00–17:00 · Reading, Berkshire</span><a href="tel:+447737347412">07737 347412</a><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
+      <div><h5>Get in touch</h5><span class="foot-note">Mon–Fri 9:00–17:00 · Reading, Berkshire</span><a href="tel:+447737347412">07737 347412</a><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact#book">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
     </div>
     <div class="foot-base">
       <span>© <span id="yr"></span> X Consultants. All rights reserved. · <a href="/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Privacy &amp; Cookies</a> · <a href="#" onclick="window.__xcCookieSettings&&window.__xcCookieSettings();return false" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Cookie settings</a></span>
       <span>Calculators provide 2026/27 estimates only and do not constitute tax advice.</span>
+      <!-- [OWNER TO SUPPLY: street address, postcode] [OWNER TO SUPPLY: company registration number if limited company] [OWNER TO SUPPLY: VAT number if VAT registered] -->
     </div>
   </div>
 </footer>
@@ -1593,6 +1695,7 @@ const SITE='https://xconsultants.co.uk';
    resolved by Google: it needs @type inline. */
 const ORG={"@type":"Organization","@id":'https://xconsultants.co.uk'+"/#org",name:"X Consultants",url:'https://xconsultants.co.uk'};
 const META={
+  pricing:['Accountancy Pricing | Fixed Fees from £149 | X Consultants Reading','Fixed-fee accountancy in Reading: Self Assessment £149 per return, plus VAT, bookkeeping, company accounts, payroll and taxi driver packages quoted up front. See what is included.'],
   home:['X Consultants | Tax & Business Consultants in Reading, UK','Tax and business consultants in Reading. Expert accountancy, VAT, corporation tax, self assessment and free 2026/27 UK tax calculators for directors, sole traders and SMEs.'],
   services:['Accountancy Services in Reading | VAT, Bookkeeping, Year End Accounts & Payroll','VAT registration and MTD filings, cloud bookkeeping, year end accounts, self assessment, corporation tax, payroll, CIS and company formation - fixed monthly fees from a Reading-based tax and business consultancy.'],
   tools:['Free UK Tax Calculators 2026/27 | Salary, VAT, Corporation Tax, Dividend & More','Eight free UK tax calculators updated for 2026/27: salary take-home pay, VAT, corporation tax with marginal relief, dividend tax, self assessment, taxi driver tax, capital gains and stamp duty.'],
@@ -2317,7 +2420,7 @@ const TOOLMETA={
   sa:['Self Assessment Tax Calculator 2026/27 | Sole Traders & Landlords','Free UK self assessment calculator for 2026/27. Estimate income tax, Class 2 and Class 4 National Insurance and payments on account for sole traders and landlords.'],
   taxi:['Taxi Driver Tax Calculator 2026/27 | Uber & Private Hire','Free Uber, Bolt and taxi driver tax calculator for 2026/27. See your take-home instantly, compare 55p/25p mileage against actual costs, and check every expense you can claim.'],
   cgt:['Capital Gains Tax Calculator UK 2026/27 | Property & Shares','Free UK capital gains tax calculator for 2026/27. Estimate CGT on property and shares after the annual exempt amount, including Business Asset Disposal Relief at 18%.'],
-  sdlt:['Stamp Duty Calculator 2026 | SDLT for First-Time Buyers & Movers','Free UK stamp duty (SDLT) calculator. Work out your bill as a home mover, first-time buyer (300,000 pound relief) or additional property buyer with the 5% surcharge.']
+  sdlt:['Stamp Duty Calculator 2026/27 | SDLT for First-Time Buyers & Movers','Free UK stamp duty (SDLT) calculator. Work out your bill as a home mover, first-time buyer (300,000 pound relief) or additional property buyer with the 5% surcharge.']
 };
 function setJsonLd(id,obj){
   let el=document.getElementById(id);
@@ -2365,7 +2468,7 @@ function applyMeta(path,tool,slug){
       headline:g.t.split(' | ')[0],description:g.d,inLanguage:"en-GB",
       datePublished:g.iso,dateModified:g.iso,
       mainEntityOfPage:{"@type":"WebPage","@id":canon},
-      author:{"@type":"Person",name:"Nouman",jobTitle:"ACCA member and founder",worksFor:ORG,url:SITE+"/about"},
+      author:{"@type":"Person",name:"Nouman",jobTitle:"Founder",worksFor:ORG,url:SITE+"/about"},
       publisher:ORG,
       articleSection:g.tag,keywords:g.t,
       abstract:g.a||g.d,
@@ -2396,7 +2499,7 @@ function route(){
   let guideSlug=null;
   const _mg=path.match(/^knowledge\/([a-z0-9-]+)$/);
   if(_mg){if(GUIDES[_mg[1]]){guideSlug=_mg[1];path='guide';}else{path='knowledge';}}
-  const known=['home','services','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide','answers'];
+  const known=['home','services','pricing','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide','answers'];
   if(!known.includes(path))path='home';
   if(path==='tools'&&!toolSlug){const _q=new URLSearchParams(query||'').get('tab');if(_q&&TOOLS[_q])toolSlug=_q;}
   applyMeta(path,toolSlug,guideSlug);
@@ -2412,7 +2515,8 @@ function route(){
   }
   if(path==='contact'){const _ty=new URLSearchParams(query||'').get('type');const _sel=document.querySelector('#contactForm select[name=type]');
     const _map={taxi:'Taxi / private hire driver',sole:'Sole trader',director:'Limited company director',landlord:'Landlord',startup:'Starting a new business'};
-    if(_ty&&_sel&&_map[_ty])_sel.value=_map[_ty];}
+    if(_ty&&_sel&&_map[_ty])_sel.value=_map[_ty];
+    const _sv=new URLSearchParams(query||'').get('service');const _bs=document.getElementById('bkSvc');if(_sv&&_bs){[..._bs.options].forEach(o=>{if(o.value.toLowerCase()===_sv.toLowerCase())_bs.value=o.value;});}}
   if(path==='salarylp')renderSalaryLp(salaryAmt);
   if(path==='guide')renderGuide(guideSlug);
   if(path==='knowledge')renderGuideIndex();
@@ -2580,6 +2684,24 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
     }
   });
 });
+/* generic lead submit: Netlify Forms + Supabase; success only if one write succeeded */
+function xcLead(formName,fields,label,summary){
+  const nf=fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(Object.assign({'form-name':formName},fields)).toString()});
+  const sbw=supaInsert('contact_messages',{name:fields.name||fields.email||'(web lead)',email:fields.email||(String(fields.contact||'').indexOf('@')>0?fields.contact:null),phone:fields.phone||(String(fields.contact||'').indexOf('@')<0?fields.contact:null)||null,client_type:label,message:summary});
+  return Promise.allSettled([nf,sbw]).then(r=>r.some(x=>x.status==='fulfilled'&&x.value&&x.value.ok));
+}
+window.xcLead=xcLead;
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(this));if(f['bot-field'])return;
+  const btn=this.querySelector('button[type=submit]'),ok=document.getElementById('bookOk'),er=document.getElementById('bookErr'),form=this;
+  ok.style.display='none';er.style.display='none';btn.disabled=true;btn.textContent='Sending...';
+  xcLead('booking',f,'Booking: '+f.service,'Booking request\nService: '+f.service+'\nPreferred: '+f.date+' '+f.time+'\nContact: '+f.contact+'\n\n'+(f.message||'')).then(saved=>{
+    btn.disabled=false;btn.textContent='Request this slot';
+    if(saved){ok.style.display='block';form.reset();if(window.gtag)gtag('event','generate_lead',{form:'booking',service:f.service});}
+    else er.style.display='block';
+  });
+});
 document.getElementById('circForm').addEventListener('submit',function(e){
   e.preventDefault();
   const em=this.querySelector('input[type=email]').value;
@@ -2651,8 +2773,10 @@ function studentLoan(gross,plan){
   const p=Y.SL[plan];if(!p)return 0;
   return Math.max(0,(gross-p.t)*p.r);
 }
-function corpTax(profit){
-  if(profit<=0)return{tax:0,relief:0,rate:0};
+function corpTax(profit,o){
+  o=o||{};const f=((o.months||12)/12)/(1+(o.assoc||0));const LO=Y.CT_LOWER*f,UP=Y.CT_UPPER*f;
+  if(profit<=0)return{tax:0,relief:0,rate:0,lo:LO,up:UP};
+  if(f!==1){if(profit<=LO)return{tax:profit*Y.CT_SMALL,relief:0,rate:Y.CT_SMALL,lo:LO,up:UP};if(profit>=UP)return{tax:profit*Y.CT_MAIN,relief:0,rate:Y.CT_MAIN,lo:LO,up:UP};const rl=(UP-profit)*Y.CT_FRACTION;return{tax:profit*Y.CT_MAIN-rl,relief:rl,rate:(profit*Y.CT_MAIN-rl)/profit,lo:LO,up:UP};}
   if(profit<=Y.CT_LOWER)return{tax:profit*Y.CT_SMALL,relief:0,rate:Y.CT_SMALL};
   if(profit>=Y.CT_UPPER)return{tax:profit*Y.CT_MAIN,relief:0,rate:Y.CT_MAIN};
   const relief=(Y.CT_UPPER-profit)*Y.CT_FRACTION;
@@ -2698,9 +2822,9 @@ function dividendTax(salary,divs,opts={}){
 ================================================================ */
 const C={take:'#41ADEC',tax:'#E25C5C',ni:'#E2A33C',pen:'#8B5CF6',sl:'#5BC8D9',exp:'#6B7C97'};
 const TOOLS={
-salary:{ico:'i-coins',viz:'<svg viewBox="0 0 220 118" preserveAspectRatio="none"><path d="M0 92 C30 86 46 64 72 62 C98 60 112 76 138 56 C164 36 184 44 220 26 L220 118 L0 118 Z" fill="#41ADEC" opacity=".16"/><path d="M0 92 C30 86 46 64 72 62 C98 60 112 76 138 56 C164 36 184 44 220 26" stroke="#41ADEC" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/><circle cx="138" cy="56" r="4" fill="#6CC4F4"/><circle cx="138" cy="56" r="9" fill="#41ADEC" opacity=".22"/><g stroke="rgba(255,255,255,.06)"><path d="M0 30h220M0 60h220M0 90h220"/></g></svg>',label:'Salary & Income',title:'Salary Tax Calculator',sub:'2026/27 UK Tax Year Estimates',
+salary:{ico:'i-coins',viz:'<svg viewBox="0 0 220 118" preserveAspectRatio="none"><path d="M0 92 C30 86 46 64 72 62 C98 60 112 76 138 56 C164 36 184 44 220 26 L220 118 L0 118 Z" fill="#41ADEC" opacity=".16"/><path d="M0 92 C30 86 46 64 72 62 C98 60 112 76 138 56 C164 36 184 44 220 26" stroke="#41ADEC" stroke-width="3" fill="none" vector-effect="non-scaling-stroke"/><circle cx="138" cy="56" r="4" fill="#6CC4F4"/><circle cx="138" cy="56" r="9" fill="#41ADEC" opacity=".22"/><g stroke="rgba(255,255,255,.06)"><path d="M0 30h220M0 60h220M0 90h220"/></g></svg>',label:'Salary & Income',title:'Salary Tax Calculator 2026/27',sub:'Take-home pay after income tax, NI, pension and student loan',
  fields:[
-  {id:'gross',label:'Annual gross salary (£)',type:'num',def:45000},
+  {id:'gross',label:'Annual gross salary (£)',type:'num',def:45000,slider:[0,200000,500]},
   {id:'pension',label:'Pension contribution (%)',type:'num',def:0},
   {id:'sl',label:'Student loan',type:'select',def:'none',opts:[['none','No student loan'],['p1','Plan 1 (Pre-2012)'],['p2','Plan 2 (Post-2012)'],['p4','Plan 4 (Scotland)'],['p5','Plan 5 (New 2023)'],['pg','Postgraduate']]},
   {id:'code',label:'Tax code (optional)',type:'text',def:'1257L'},
@@ -2729,11 +2853,12 @@ salary:{ico:'i-coins',viz:'<svg viewBox="0 0 220 118" preserveAspectRatio="none"
    note:'Estimates use standard 2026/27 rates and a cumulative tax code. Personal circumstances may vary.'
   };
  }},
-vat:{ico:'i-percent',viz:'<svg viewBox="0 0 220 118"><g stroke="rgba(255,255,255,.06)"><path d="M0 95h220"/></g><g fill="rgba(65,173,236,.22)"><rect x="26" y="58" width="22" height="37" rx="5"/><rect x="62" y="44" width="22" height="51" rx="5"/><rect x="134" y="52" width="22" height="43" rx="5"/><rect x="170" y="34" width="22" height="61" rx="5"/></g><rect x="98" y="22" width="22" height="73" rx="5" fill="url(#gB)"/><circle cx="172" cy="28" r="15" fill="#0E1A2F" stroke="#41ADEC" stroke-width="1.4"/><text x="172" y="33" text-anchor="middle" fill="#6CC4F4" font-size="12" font-weight="700">%</text></svg>',label:'VAT Calculator',title:'VAT Calculator',sub:'Add or remove VAT · Standard, reduced & zero rates',
+vat:{ico:'i-percent',viz:'<svg viewBox="0 0 220 118"><g stroke="rgba(255,255,255,.06)"><path d="M0 95h220"/></g><g fill="rgba(65,173,236,.22)"><rect x="26" y="58" width="22" height="37" rx="5"/><rect x="62" y="44" width="22" height="51" rx="5"/><rect x="134" y="52" width="22" height="43" rx="5"/><rect x="170" y="34" width="22" height="61" rx="5"/></g><rect x="98" y="22" width="22" height="73" rx="5" fill="url(#gB)"/><circle cx="172" cy="28" r="15" fill="#0E1A2F" stroke="#41ADEC" stroke-width="1.4"/><text x="172" y="33" text-anchor="middle" fill="#6CC4F4" font-size="12" font-weight="700">%</text></svg>',label:'VAT Calculator',title:'VAT Calculator 2026/27',sub:'Add or remove VAT · Standard, reduced & zero rates',
  fields:[
   {id:'amount',label:'Amount (£)',type:'num',def:1000},
   {id:'rate',label:'VAT rate',type:'select',def:'20',opts:[['20','Standard — 20%'],['5','Reduced — 5%'],['0','Zero — 0%']]},
-  {id:'dir',label:'Direction',type:'select',def:'add',opts:[['add','Add VAT (net → gross)'],['remove','Remove VAT (gross → net)']]}
+  {id:'dir',label:'Direction',type:'select',def:'add',opts:[['add','Add VAT (net → gross)'],['remove','Remove VAT (gross → net)']]},
+  {id:'turnover',label:'Your taxable turnover, last 12 months (£, optional)',type:'num',def:0}
  ],
  calc(v){
   const r=parseFloat(v.rate)/100,a=v.amount||0;
@@ -2744,25 +2869,28 @@ vat:{ico:'i-percent',viz:'<svg viewBox="0 0 220 118"><g stroke="rgba(255,255,255
    minis:[{l:'Net amount',v:fmt(net)},{l:'VAT @ '+(r*100)+'%',v:fmt(vat)}],
    bars:[{l:'Net',v:net,c:C.take},{l:'VAT',v:vat,c:C.ni}],
    rows:[{n:'Net amount',v:net},{n:'VAT',v:vat},{n:'Gross amount',v:grossT,total:true}],
-   note:'UK VAT registration threshold: £90,000 taxable turnover in any rolling 12 months. We handle registration and MTD filings.'
+   note:((v.turnover||0)>=90000?'<b>Registration warning:</b> taxable turnover of '+fmt0(v.turnover)+' is at or above the £90,000 threshold &mdash; you must register within 30 days of the end of the month you went over. ':((v.turnover||0)>=81000?'<b>Close to the threshold:</b> you are within 10% of £90,000 rolling 12-month turnover &mdash; check every month. ':''))+'VAT registration threshold: £90,000 taxable turnover in any rolling 12 months. <b>Flat Rate Scheme:</b> small businesses can pay a fixed percentage of gross turnover instead &mdash; it can save admin but the sector rate decides whether it saves tax.'
   };
  }},
-corp:{ico:'i-building',viz:'<svg viewBox="0 0 220 118"><path d="M40 100 A70 70 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10" stroke-linecap="round"/><path d="M40 100 A70 70 0 0 1 150 44" fill="none" stroke="url(#gB)" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="100" x2="146" y2="58" stroke="#F4F7FB" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="100" r="6" fill="#6CC4F4"/><text x="110" y="86" text-anchor="middle" fill="#93A3BC" font-size="9" class="svg-label">RATE</text></svg>',label:'Corporation Tax',title:'Corporation Tax Calculator',sub:'FY2026 · Small profits rate, main rate & marginal relief',
- fields:[{id:'profit',label:'Taxable profit (£)',type:'num',def:120000}],
+corp:{ico:'i-building',viz:'<svg viewBox="0 0 220 118"><path d="M40 100 A70 70 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10" stroke-linecap="round"/><path d="M40 100 A70 70 0 0 1 150 44" fill="none" stroke="url(#gB)" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="100" x2="146" y2="58" stroke="#F4F7FB" stroke-width="2.5" stroke-linecap="round"/><circle cx="110" cy="100" r="6" fill="#6CC4F4"/><text x="110" y="86" text-anchor="middle" fill="#93A3BC" font-size="9" class="svg-label">RATE</text></svg>',label:'Corporation Tax',title:'Corporation Tax Calculator 2026/27',sub:'Financial year 2026 · small profits rate, main rate & marginal relief',
+ fields:[{id:'profit',label:'Taxable profit (£)',type:'num',def:120000,slider:[0,500000,1000]},{id:'months',label:'Accounting period (months, 1–12)',type:'num',def:12},{id:'losses',label:'Trading losses brought forward (£)',type:'num',def:0},{id:'assoc',label:'Associated companies (number of others)',type:'num',def:0}],
  calc(v){
-  const p=v.profit||0,ct=corpTax(p);
+  const months=Math.min(12,Math.max(1,Math.round(v.months||12))),assoc=Math.max(0,Math.round(v.assoc||0));
+  const lossUsed=Math.min(v.losses||0,v.profit||0);
+  const p=Math.max(0,(v.profit||0)-lossUsed),ct=corpTax(p,{months,assoc});
   const after=p-ct.tax;
-  const marginal=p>Y.CT_LOWER&&p<Y.CT_UPPER;
+  const marginal=p>ct.lo&&p<ct.up;
   return{
    hero:{label:'Corporation tax due',value:fmt(ct.tax)},
    minis:[{l:'Effective rate',v:(ct.rate*100).toFixed(2)+'%'},{l:'Profit after tax',v:fmt(after)}],
    bars:[{l:'Tax',v:ct.tax,c:C.tax},{l:'Retained profit',v:after,c:C.take}],
-   rows:[{n:'Taxable profit',v:p},{n:marginal?'Tax at main rate 25%':'Corporation tax',v:marginal?p*.25:ct.tax},...(marginal?[{n:'Less marginal relief',v:-ct.relief}]:[]),{n:'Tax payable',v:ct.tax,total:true}],
-   note:marginal?'Profits between £50,000 and £250,000 suffer an effective marginal rate of 26.5% on the slice above £50k — talk to us about pension and timing strategies.':'19% small profits rate applies up to £50,000; 25% main rate from £250,000. Associated companies divide these limits.'
+   rows:[...(lossUsed?[{n:'Profit before losses',v:v.profit||0},{n:'Losses brought forward used',v:-lossUsed}]:[]),{n:'Taxable profit',v:p},{n:marginal?'Tax at main rate 25%':'Corporation tax',v:marginal?p*.25:ct.tax},...(marginal?[{n:'Less marginal relief',v:-ct.relief}]:[]),{n:'Tax payable',v:ct.tax,total:true}],
+   note:'Limits used: '+fmt0(ct.lo)+' (19% up to) and '+fmt0(ct.up)+' (25% from)'+(months<12||assoc?' — the £50,000 / £250,000 limits are reduced for a '+months+'-month period and divided by '+(1+assoc)+' because of '+assoc+' associated '+(assoc===1?'company':'companies')+'.':'.')+' Associated companies are other companies under common control (for example, another company you and your spouse control). Losses brought forward are simplified here. '+(marginal?'Profits inside the marginal band pay an effective 26.5% on the slice above the lower limit.':'')
   };
  }},
-dividend:{ico:'i-pie',viz:'<svg viewBox="0 0 220 118"><g transform="rotate(-90 110 59)"><circle cx="110" cy="59" r="40" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="110" cy="59" r="40" fill="none" stroke="url(#gB)" stroke-width="12" stroke-dasharray="138 251" stroke-linecap="round"/><circle cx="110" cy="59" r="40" fill="none" stroke="#5BC8D9" stroke-width="12" stroke-dasharray="50 251" stroke-dashoffset="-150" stroke-linecap="round" opacity=".7"/></g><text x="110" y="64" text-anchor="middle" fill="#F4F7FB" font-size="17" font-weight="600" font-family="Georgia,serif">£</text></svg>',label:'Dividend Tax',title:'Dividend Tax Calculator',sub:'2026/27 — new 10.75% / 35.75% rates applied',
- fields:[{id:'salary',label:'Annual salary (£)',type:'num',def:12570},{id:'divs',label:'Annual dividends (£)',type:'num',def:40000}],
+dividend:{ico:'i-pie',viz:'<svg viewBox="0 0 220 118"><g transform="rotate(-90 110 59)"><circle cx="110" cy="59" r="40" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="110" cy="59" r="40" fill="none" stroke="url(#gB)" stroke-width="12" stroke-dasharray="138 251" stroke-linecap="round"/><circle cx="110" cy="59" r="40" fill="none" stroke="#5BC8D9" stroke-width="12" stroke-dasharray="50 251" stroke-dashoffset="-150" stroke-linecap="round" opacity=".7"/></g><text x="110" y="64" text-anchor="middle" fill="#F4F7FB" font-size="17" font-weight="600" font-family="Georgia,serif">£</text></svg>',label:'Dividend Tax',title:'Dividend Tax Calculator 2026/27',sub:'New 10.75% / 35.75% / 39.35% dividend rates',
+ fields:[{id:'salary',label:'Annual salary (£)',type:'num',def:12570},{id:'divs',label:'Annual dividends (£)',type:'num',def:40000,slider:[0,150000,500]}],
+ chips:v=>['Dividend allowance £500','Dividend rates 10.75% / 35.75% / 39.35%'],
  calc(v){
   const p2=x=>Math.round(x*100)/100;
   const r=dividendTax(v.salary||0,v.divs||0);
@@ -2779,23 +2907,32 @@ dividend:{ico:'i-pie',viz:'<svg viewBox="0 0 220 118"><g transform="rotate(-90 1
    minis:[{l:'Tax on salary',v:fmt(r.salaryTax)},{l:'Total net income*',v:fmt(net)}],
    bars:[{l:'Income Tax',v:totalTax,c:C.tax},{l:'NI',v:ni,c:C.ni},{l:'Net income',v:net,c:C.take}],
    rows:[{n:'Salary + dividends',v:(v.salary||0)+(v.divs||0)},{n:'Personal allowance',v:r.pa},{n:'Dividend allowance (0%)',v:allowUsed},...r.divDetail.map(d=>({n:d.n+' on '+fmt0(d.amt),v:-d.tax})),{n:'Total dividend tax',v:r.divTax,total:true}],
-   note:'*Net income includes employee NI on salary. Dividend rates rose 2pts from April 2026 (10.75% basic / 35.75% higher). Profit-extraction blends should be re-modelled — we can help.'
+   note:((v.salary||0)===0?'<b>Warning: salary is £0.</b> With no salary you may not build National Insurance credits towards your State Pension, and your personal allowance is set against dividends instead. ':'')+'*Net income includes employee NI on salary. <b>Salary/dividend split:</b> many directors take a salary around the personal allowance (£12,570) and the rest as dividends, but the best split depends on employer NI, the Employment Allowance, other income and pension contributions &mdash; book an optimisation call before you take money out.'
   };
  }},
-sa:{ico:'i-clipboard',viz:'<svg viewBox="0 0 220 118"><rect x="72" y="14" width="76" height="92" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(65,173,236,.4)" stroke-width="1.4"/><g stroke="rgba(147,163,188,.55)" stroke-width="2.2" stroke-linecap="round"><path d="M84 34h36M84 48h52M84 62h52M84 76h28"/></g><circle cx="142" cy="88" r="14" fill="url(#gB)"/><path d="m136 88 4 4 8-8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',label:'Self Assessment',title:'Self Assessment Estimator',sub:'Sole trader · Income tax + Class 4 NI · 2026/27',
+sa:{ico:'i-clipboard',viz:'<svg viewBox="0 0 220 118"><rect x="72" y="14" width="76" height="92" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(65,173,236,.4)" stroke-width="1.4"/><g stroke="rgba(147,163,188,.55)" stroke-width="2.2" stroke-linecap="round"><path d="M84 34h36M84 48h52M84 62h52M84 76h28"/></g><circle cx="142" cy="88" r="14" fill="url(#gB)"/><path d="m136 88 4 4 8-8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',label:'Self Assessment',title:'Self Assessment Calculator 2026/27',sub:'Sole traders and landlords · income tax + Class 4 NI · 2026/27 tax year, due 31 January 2028',
  fields:[
-  {id:'profit',label:'Self-employment profit (£)',type:'num',def:38000},
+  {id:'profit',label:'Self-employment profit (£)',type:'num',def:38000,slider:[0,150000,500]},
   {id:'other',label:'Other PAYE income (£)',type:'num',def:0},
+  {id:'rent',label:'Rental income received (£)',type:'num',def:0},
+  {id:'propallow',label:'Use £1,000 property allowance instead of expenses',type:'toggle',def:false},
+  {id:'propexp',label:'Allowable property expenses, excluding mortgage interest (£)',type:'num',def:0,show:v=>!v.propallow},
+  {id:'finance',label:'Mortgage interest / finance costs (£)',type:'num',def:0,show:v=>!v.propallow},
+  {id:'oth2',label:'Other taxable income, e.g. savings interest (£)',type:'num',def:0},
   {id:'scot',label:'Scottish tax rates',type:'toggle',def:false}
  ],
  calc(v){
-  const profit=v.profit||0,other=v.other||0,total=profit+other;
+  const profit=v.profit||0,other=v.other||0;
+  const rent=v.rent||0,rentProfit=Math.max(0,v.propallow?rent-Math.min(rent,1000):rent-(v.propexp||0));
+  const fin=v.propallow?0:(v.finance||0);
+  const total=profit+other+rentProfit+(v.oth2||0);
   const pa=personalAllowance(total,{});
   const taxable=Math.max(0,total-pa);
   const it=incomeTax(taxable,v.scot);
   const otherTaxable=Math.max(0,other-pa);
   const otherTax=incomeTax(otherTaxable,v.scot).tax;
-  const saTax=it.tax-otherTax;
+  const finCredit=Math.min(fin,rentProfit)*0.20;
+  const saTax=Math.max(0,it.tax-otherTax-finCredit);
   const c4=class4NI(profit);
   const bill=saTax+c4;
   const poaDue=bill>1000;
@@ -2805,11 +2942,11 @@ sa:{ico:'i-clipboard',viz:'<svg viewBox="0 0 220 118"><rect x="72" y="14" width=
    hero:{label:'Estimated tax bill',value:fmt(bill)},
    minis:[{l:'Income tax',v:fmt(saTax)},{l:'Class 4 NI',v:fmt(c4)},...(poaDue?[{l:'Payment on account (each)',v:fmt(poa)}]:[]),{l:'Profit after tax',v:fmt(profit-bill)}],
    bars:[{l:'Income Tax',v:saTax,c:C.tax},{l:'Class 4 NI',v:c4,c:C.ni},{l:'Kept',v:Math.max(0,profit-bill),c:C.take}],
-   rows:[{n:'Trading profit',v:profit},{n:'Personal allowance',v:pa},...it.detail.map(d=>({n:d.n+' on '+fmt0(d.amt),v:-d.tax})),{n:'Class 4 NI (6% / 2%)',v:-c4},{n:'2026/27 tax & Class 4 NI',v:bill},...(poaDue?[{n:'1st payment on account (2027/28)',v:poa}]:[]),{n:'Total due 31 Jan 2028',v:janTotal,total:true}],
-   note:(poaDue?'Total shown includes your first payment on account (50% of the bill); a second equal instalment follows 31 July 2028. ':'No payments on account are due — your bill is £1,000 or less. ')+'Class 2 NI is now voluntary. MTD quarterly reporting applies above £50k from April 2026.'
+   rows:[{n:'Trading profit',v:profit},...(rent?[{n:'Rental profit'+(v.propallow?' (after £1,000 allowance)':''),v:rentProfit}]:[]),...((v.oth2||0)?[{n:'Other taxable income',v:v.oth2}]:[]),{n:'Personal allowance',v:pa},...it.detail.map(d=>({n:d.n+' on '+fmt0(d.amt),v:-d.tax})),...(finCredit?[{n:'Finance cost tax credit (20%)',v:finCredit}]:[]),{n:'Class 4 NI (6% / 2%)',v:-c4},{n:'2026/27 tax & Class 4 NI',v:bill},...(poaDue?[{n:'1st payment on account toward 2027/28 (not extra tax)',v:poa}]:[]),{n:'Total due 31 Jan 2028',v:janTotal,total:true}],
+   note:(poaDue?'<b>Includes first payment on account toward next year — this is not extra tax.</b> It is an advance of 50% of this bill, credited against your 2027/28 tax; a second equal instalment follows 31 July 2028. ':'No payments on account are due — your bill is £1,000 or less. ')+'Class 2 NI is now voluntary. MTD quarterly reporting applies above £50k from April 2026.'
   };
  }},
-taxi:{ico:'i-car',viz:'<svg viewBox="0 0 220 118"><path d="M30 104 A84 84 0 0 1 190 104" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7" stroke-linecap="round"/><path d="M30 104 A84 84 0 0 1 122 26" fill="none" stroke="url(#gB)" stroke-width="7" stroke-linecap="round"/><g stroke="rgba(147,163,188,.5)" stroke-width="2" stroke-linecap="round"><path d="M48 70l7 5M110 32v9M172 70l-7 5"/></g><text x="110" y="86" text-anchor="middle" fill="#6CC4F4" font-size="16" font-weight="700">55p</text><text x="110" y="100" text-anchor="middle" fill="#93A3BC" font-size="8" class="svg-label">PER MILE</text></svg>',label:'Taxi Specialist',title:'Taxi Driver Tax Calculator',sub:'Uber · Bolt · Private hire — actual costs or mileage method',
+taxi:{ico:'i-car',viz:'<svg viewBox="0 0 220 118"><path d="M30 104 A84 84 0 0 1 190 104" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7" stroke-linecap="round"/><path d="M30 104 A84 84 0 0 1 122 26" fill="none" stroke="url(#gB)" stroke-width="7" stroke-linecap="round"/><g stroke="rgba(147,163,188,.5)" stroke-width="2" stroke-linecap="round"><path d="M48 70l7 5M110 32v9M172 70l-7 5"/></g><text x="110" y="86" text-anchor="middle" fill="#6CC4F4" font-size="16" font-weight="700">55p</text><text x="110" y="100" text-anchor="middle" fill="#93A3BC" font-size="8" class="svg-label">PER MILE</text></svg>',label:'Taxi Specialist',title:'Taxi Driver Tax Calculator 2026/27',sub:'Uber · Bolt · Private hire — actual costs or mileage method',
  fields:[
   {id:'income',label:'Annual gross fares & bonuses (£)',type:'num',def:42000},
   {id:'method',label:'Expense method',type:'select',def:'actual',opts:[['actual','Actual costs'],['mileage','HMRC mileage rate']]},
@@ -2842,17 +2979,23 @@ taxi:{ico:'i-car',viz:'<svg viewBox="0 0 220 118"><path d="M30 104 A84 84 0 0 1 
    minis:[{l:'Monthly take home',v:fmt(take/12)},{l:'Taxable profit',v:fmt(profit)},{l:'Income tax',v:fmt(it.tax)},{l:'Class 4 NI',v:fmt(c4)}],
    bars:[{l:'Expenses',v:expenses,c:C.exp},{l:'Tax',v:it.tax,c:C.tax},{l:'NI',v:c4,c:C.ni},{l:'Take Home',v:take,c:C.take}],
    rows:[{n:'Gross fares & bonuses',v:income},{n:expLabel,v:-expenses},{n:'Taxable profit',v:profit},{n:'Income tax',v:-it.tax},{n:'Class 4 NI',v:-c4},{n:'Take home',v:take,total:true}],
-   note:'Mileage method: 55p/mile first 10,000 miles, 25p thereafter — it often beats actual costs for high-mileage drivers. Our Taxi Package includes 24hr support and special rates.'
+   note:'Mileage method: 55p/mile first 10,000 miles, 25p thereafter — it often beats actual costs for high-mileage drivers. 24-hour support on the Taxi Package.'
   };
  }},
-cgt:{ico:'i-trend',viz:'<svg viewBox="0 0 220 118"><path d="M20 98h180" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 5"/><path d="M24 92 h34 v-16 h34 v-16 h34 v-18 h34 v-16 h22" fill="none" stroke="url(#gB)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m172 20 12 6-9 9" fill="none" stroke="#6CC4F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="92" r="3.4" fill="#41ADEC"/><circle cx="126" cy="60" r="3.4" fill="#41ADEC"/></svg>',label:'Capital Gains',title:'Capital Gains Tax Calculator',sub:'2026/27 · 18% / 24% · £3,000 annual exemption',
+cgt:{ico:'i-trend',viz:'<svg viewBox="0 0 220 118"><path d="M20 98h180" stroke="rgba(255,255,255,.1)" stroke-dasharray="3 5"/><path d="M24 92 h34 v-16 h34 v-16 h34 v-18 h34 v-16 h22" fill="none" stroke="url(#gB)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m172 20 12 6-9 9" fill="none" stroke="#6CC4F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="92" r="3.4" fill="#41ADEC"/><circle cx="126" cy="60" r="3.4" fill="#41ADEC"/></svg>',label:'Capital Gains',title:'Capital Gains Tax Calculator 2026/27',sub:'2026/27 · 18% / 24% · £3,000 annual exemption',
  fields:[
-  {id:'gain',label:'Total gain (£)',type:'num',def:50000},
+  {id:'gain',label:'Gain before costs (£)',type:'num',def:50000},
+  {id:'costs',label:'Acquisition and disposal costs (£)',type:'num',def:0},
+  {id:'losses',label:'Capital losses brought forward (£)',type:'num',def:0},
   {id:'income',label:'Total annual income (£)',type:'num',def:35000},
   {id:'type',label:'Disposal type',type:'select',def:'std',opts:[['std','Shares / property / other assets'],['badr','Business sale (BADR @ 18%)']]}
  ],
+ chips:v=>['Annual exemption £3,000','CGT rates 18% / 24%'],
+ banner:'<b>Selling a UK home or buy-to-let?</b> The 60-day CGT reporting and payment deadline applies from completion.',
  calc(v){
-  const gain=Math.max(0,(v.gain||0)-Y.CGT_AEA);
+  const netGain=Math.max(0,(v.gain||0)-(v.costs||0));
+  const lossUsed=Math.min(v.losses||0,Math.max(0,netGain-Y.CGT_AEA));
+  const gain=Math.max(0,netGain-lossUsed-Y.CGT_AEA);
   const taxableIncome=Math.max(0,(v.income||0)-Y.PA);
   const basicLeft=Math.max(0,Y.BASIC-taxableIncome);
   let tax,detail;
@@ -2873,27 +3016,30 @@ cgt:{ico:'i-trend',viz:'<svg viewBox="0 0 220 118"><path d="M20 98h180" stroke="
   }
   return{
    hero:{label:'Capital gains tax due',value:fmt(tax)},
-   minis:[{l:'Annual exemption used',v:fmt(Math.min(v.gain||0,Y.CGT_AEA))},{l:'You keep',v:fmt((v.gain||0)-tax)}],
-   bars:[{l:'CGT',v:tax,c:C.tax},{l:'Kept',v:Math.max(0,(v.gain||0)-tax),c:C.take}],
-   rows:[{n:'Total gain',v:v.gain||0},{n:'Annual exempt amount',v:-Math.min(v.gain||0,Y.CGT_AEA)},...detail.map(d=>({n:d.n,v:-d.tax})),{n:'CGT payable',v:tax,total:true}],
-   note:'Residential property disposals must be reported within 60 days. BADR (18% from April 2026) has a £1m lifetime limit — timing an exit deserves planning.'
+   minis:[{l:'Annual exemption used',v:fmt(Math.min(netGain,Y.CGT_AEA))},{l:'You keep',v:fmt(netGain-tax)}],
+   bars:[{l:'CGT',v:tax,c:C.tax},{l:'Kept',v:Math.max(0,netGain-tax),c:C.take}],
+   rows:[{n:'Gain before costs',v:v.gain||0},...((v.costs||0)?[{n:'Acquisition and disposal costs',v:-(v.costs||0)}]:[]),...(lossUsed?[{n:'Losses brought forward used',v:-lossUsed}]:[]),{n:'Annual exempt amount',v:-Math.min(netGain,Y.CGT_AEA)},...detail.map(d=>({n:d.n,v:-d.tax})),{n:'CGT payable',v:tax,total:true}],
+   note:'<b>60-day deadline:</b> UK residential property sales with CGT to pay must be reported and paid within 60 days of completion. Losses brought forward are only used down to the £3,000 annual exemption. BADR (18% from April 2026) has a £1m lifetime limit.'
   };
  }},
-sdlt:{ico:'i-home',viz:'<svg viewBox="0 0 220 118"><path d="m44 58 36-28 36 28v40a5 5 0 0 1-5 5H49a5 5 0 0 1-5-5z" fill="rgba(65,173,236,.1)" stroke="url(#gB)" stroke-width="2.2" stroke-linejoin="round"/><path d="M70 103V76h20v27" fill="none" stroke="rgba(147,163,188,.6)" stroke-width="2"/><g fill="rgba(65,173,236,.25)"><rect x="138" y="38" width="52" height="9" rx="4.5"/><rect x="138" y="56" width="38" height="9" rx="4.5"/></g><rect x="138" y="74" width="26" height="9" rx="4.5" fill="url(#gB)"/><text x="138" y="30" fill="#93A3BC" font-size="8" class="svg-label">SDLT BANDS</text></svg>',label:'Stamp Duty',title:'Stamp Duty (SDLT) Calculator',sub:'England & NI residential · 2026/27 bands',
+sdlt:{ico:'i-home',viz:'<svg viewBox="0 0 220 118"><path d="m44 58 36-28 36 28v40a5 5 0 0 1-5 5H49a5 5 0 0 1-5-5z" fill="rgba(65,173,236,.1)" stroke="url(#gB)" stroke-width="2.2" stroke-linejoin="round"/><path d="M70 103V76h20v27" fill="none" stroke="rgba(147,163,188,.6)" stroke-width="2"/><g fill="rgba(65,173,236,.25)"><rect x="138" y="38" width="52" height="9" rx="4.5"/><rect x="138" y="56" width="38" height="9" rx="4.5"/></g><rect x="138" y="74" width="26" height="9" rx="4.5" fill="url(#gB)"/><text x="138" y="30" fill="#93A3BC" font-size="8" class="svg-label">SDLT BANDS</text></svg>',label:'Stamp Duty',title:'Stamp Duty (SDLT) Calculator 2026/27',sub:'England & Northern Ireland only · residential purchases · 2026/27 bands',
  fields:[
-  {id:'price',label:'Purchase price (£)',type:'num',def:425000},
-  {id:'buyer',label:'Buyer type',type:'select',def:'std',opts:[['std','Home mover (standard)'],['ftb','First-time buyer'],['additional','Additional property (+5%)']]}
+  {id:'price',label:'Purchase price (£)',type:'num',def:425000,slider:[0,2000000,5000]},
+  {id:'buyer',label:'Buyer type',type:'select',def:'std',opts:[['std','Home mover (standard)'],['ftb','First-time buyer'],['additional','Additional property (+5%)']]},
+  {id:'nonres',label:'Non-UK resident buyer (+2%)',type:'toggle',def:false}
  ],
+ chips:v=>['England & Northern Ireland only'],
  calc(v){
   const price=v.price||0;
   const type=v.buyer==='ftb'&&price>500000?'std':v.buyer;
   const r=sdlt(price,type);
+  if(v.nonres&&price>=40000){r.detail.push({n:'Non-resident surcharge 2%',amt:price,tax:price*.02});r.tax+=price*.02;}
   return{
    hero:{label:'Stamp duty payable',value:fmt(r.tax)},
    minis:[{l:'Effective rate',v:price?(r.tax/price*100).toFixed(2)+'%':'0%'},{l:'Total cost',v:fmt(price+r.tax)}],
    bars:[{l:'SDLT',v:r.tax,c:C.tax},{l:'Property',v:price,c:C.take}],
    rows:[...r.detail.map(d=>({n:d.n+' on '+fmt0(d.amt),v:d.tax})),{n:'Total SDLT',v:r.tax,total:true}],
-   note:(v.buyer==='ftb'&&price>500000?'First-time buyer relief is not available above £500,000 — standard rates applied. ':'')+'Scotland (LBTT) and Wales (LTT) use different bands — ask us for a cross-border comparison.'
+   note:(v.buyer==='ftb'&&price>500000?'First-time buyer relief is not available above £500,000 — standard rates applied. ':'')+'England & Northern Ireland only: Scotland (LBTT) and Wales (LTT) use different taxes. Non-UK residents pay a 2% surcharge. Companies buying residential property over £500,000 may pay a flat 17% rate unless a relief applies &mdash; ask us before exchange.'
   };
  }}
 };
@@ -2925,8 +3071,9 @@ function selectTool(k){
   const t=TOOLS[k];
   rail.querySelectorAll('.tool-tab').forEach(b=>b.classList.toggle('active',b.dataset.k===k));
   t.fields.forEach(f=>vals[f.id]=f.def);
+  if(window.gtag)gtag('event','calc_result_view',{tool:k});
   const th=document.getElementById('toolsHero');
-  if(th)th.innerHTML='<span class="eyebrow">Free calculator &middot; 2026/27</span><h1 class="display tool-h1">'+t.title+'</h1><p class="lead">'+t.sub+'. Change any figure and the result updates instantly.</p>';
+  if(th)th.innerHTML=(k==='sa'?'<div class="sa-split"><p><b>Filing your 2025/26 return?</b> It is due 31 January 2027 &mdash; we prepare and file it for &pound;149 fixed fee. <a href="/pricing">What&rsquo;s included</a></p></div>':'')+'<span class="eyebrow">Free calculator &middot; 2026/27</span><h1 class="display tool-h1">'+t.title+'</h1><p class="lead">'+t.sub+'. Change any figure and the result updates instantly.</p>';
   /* share links: /tools/salary?gross=50000&pension=5 pre-fills the form */
   try{const q=new URLSearchParams(location.pathname.replace(/\/+$/,'')==='/tools/'+k?location.search:'');t.fields.forEach(f=>{if(q.has(f.id)){const v=q.get(f.id);vals[f.id]=f.type==='num'?(parseFloat(v)||0):f.type==='toggle'?(v==='1'||v==='true'):v;}});}catch(e){}
   let html='<div class="cf-head"><h2>Your figures</h2><button type="button" class="cf-reset" id="cfReset">Reset</button></div><div id="fwrap"></div>';
@@ -3007,7 +3154,7 @@ function renderGuide(slug){
      '<h1 class="display" style="font-size:clamp(30px,5.2vw,56px);max-width:16ch">'+g.h1+'</h1>'+
      '<p class="lead" style="max-width:640px;margin-top:14px">'+esc(g.kicker)+'</p>'+
      '<div class="g-meta"><b>'+esc(g.tag)+'</b><i>'+esc(g.dateLabel)+'</i><i>&middot;</i><i>'+esc(g.read)+'</i></div>'+
-     '<p class="g-byline">Written by <strong>Nouman</strong>, ACCA member and founder of X Consultants, Reading &middot; Reviewed for the 2026/27 tax year</p>'+
+     '<p class="g-byline">Written by <strong>Nouman Habib</strong>, founder of X Consultants, Reading &middot; Reviewed for the 2026/27 tax year</p>'+
    '</div>'+
    '<div class="wrap">'+
      (g.a?'<div class="g-answer" id="answer"><h2>Short answer</h2><p>'+esc(g.a)+'</p></div>':'')+
@@ -3116,7 +3263,7 @@ function renderAnswers(){
       '<a href="https://www.gov.uk/corporation-tax-rates" rel="noopener nofollow" target="_blank">Corporation Tax rates &nearr;</a>'+
       '<a href="https://www.gov.uk/capital-gains-tax/rates" rel="noopener nofollow" target="_blank">Capital Gains Tax rates &nearr;</a>'+
     '</div>'+
-    '<p class="ans-note" style="max-width:820px;margin-top:20px">Published by X Consultants, Reading. Reviewed for 2026/27 by Nouman, ACCA member. These are standard rates and estimates, not advice on your own circumstances.</p>'+
+    '<p class="ans-note" style="max-width:820px;margin-top:20px">Published by X Consultants, Reading. Reviewed for 2026/27 by Nouman Habib, founder. These are standard rates and estimates, not advice on your own circumstances.</p>'+
     '<div class="g-cta" style="max-width:820px"><h3>Need these applied to your own numbers?</h3>'+
       '<p>Eight free calculators use exactly these figures, or we will do it for you at a fixed fee.</p>'+
       '<a class="btn" style="background:#fff;color:#0A1322" href="/tools">Open the calculators</a></div>'+
@@ -3247,8 +3394,8 @@ function buildFields(){
     }else{
       const d=document.createElement('div');d.className='f-group';
       const isNum=f.type==='num';
-      const money=isNum&&/\(£\)/.test(f.label), pct=isNum&&/%/.test(f.label);
-      const lab=f.label.replace(/\s*\(£\)/,'');
+      const money=isNum&&/£/.test(f.label)&&!/miles|months|number/i.test(f.label), pct=isNum&&/\(%\)/.test(f.label);
+      const lab=f.label.replace(/\s*\(£\)/,'').replace(/\(£\/yr\)/,'(per year)').replace(/\(£, optional\)/,'(optional)');
       const step=money?(vals[f.id]>=10000||f.def>=10000?1000:100):(pct?1:1);
       if(isNum){
         d.innerHTML='<label>'+lab+'</label><div class="num-in'+(money?' is-money':'')+(pct?' is-pct':'')+'"><button type="button" class="st st-dn" aria-label="Decrease '+lab+'">−</button>'+(money?'<span class="cur">£</span>':'')+'<input type="text" inputmode="decimal" autocomplete="off" aria-label="'+lab+'" value="'+(money?numFmt(vals[f.id]):vals[f.id])+'">'+(pct?'<span class="cur pc">%</span>':'')+'<button type="button" class="st st-up" aria-label="Increase '+lab+'">+</button></div>';
@@ -3263,6 +3410,13 @@ function buildFields(){
         });
         d.querySelector('.st-dn').addEventListener('click',()=>set((vals[f.id]||0)-step));
         d.querySelector('.st-up').addEventListener('click',()=>set((vals[f.id]||0)+step));
+        if(f.slider){
+          const sl=document.createElement('input');sl.type='range';sl.className='f-slider';sl.min=f.slider[0];sl.max=f.slider[1];sl.step=f.slider[2];sl.value=Math.min(f.slider[1],vals[f.id]||0);sl.setAttribute('aria-label',lab+' slider');
+          sl.addEventListener('input',()=>{vals[f.id]=parseFloat(sl.value)||0;inp.value=money?numFmt(vals[f.id]):String(vals[f.id]);recalc(true);});
+          inp.addEventListener('input',()=>{sl.value=Math.min(f.slider[1],vals[f.id]||0);});
+          d.querySelector('.st-dn').addEventListener('click',()=>{sl.value=vals[f.id]||0;});d.querySelector('.st-up').addEventListener('click',()=>{sl.value=Math.min(f.slider[1],vals[f.id]||0);});
+          d.appendChild(sl);
+        }
       }else{
         d.innerHTML='<label>'+f.label+'</label><input type="text" value="'+vals[f.id]+'">';
         d.querySelector('input').addEventListener('input',function(){vals[f.id]=this.value;recalc(true);});
@@ -3272,7 +3426,7 @@ function buildFields(){
   });
 }
 function toolChips(t){
-  const c=['Tax year 2026/27'];
+  const c=['Tax year 2026/27'].concat(t.chips?t.chips(vals):[]);
   t.fields.forEach(f=>{
     if(f.show&&!f.show(vals))return;
     const v=vals[f.id];
@@ -3297,14 +3451,87 @@ function toolActions(){
   return '<div class="res-actions">'+
    '<button type="button" onclick="toolCopy(this)">Copy result</button>'+
    '<button type="button" onclick="toolShare(this)">Share link</button>'+
-   '<button type="button" onclick="window.print()">Print / PDF</button>'+
+   '<button type="button" onclick="toolPrintNow()">Print / Save PDF</button>'+
    '<a href="/contact?type='+({taxi:'taxi',sa:'sole',dividend:'director',corp:'director'}[currentTool]||'')+'&calc='+encodeURIComponent(currentTool)+'" data-cta="tool-send-'+currentTool+'" onclick="try{sessionStorage.setItem(\'xc-calc\',toolSummary())}catch(e){}">Send to an accountant</a>'+
   '</div>';
+}
+const TOOL_OFFER={
+ sa:['We can prepare and file this for £149 fixed fee. Deadline 31 January 2027 for 2025/26.','See what&rsquo;s included','/pricing','Self Assessment'],
+ taxi:['Taxi &amp; Uber driver package &mdash; fixed fee, every expense checked. Message us on WhatsApp.','Ask about the Taxi Package','/contact?service=Taxi%2FUber#book','Taxi/Uber'],
+ vat:['Need VAT registration or MTD setup? We check your threshold and set it up for you.','Book a VAT check','/contact?service=VAT#book','VAT'],
+ corp:['Book a salary/dividend optimisation call before you take money out.','Book an optimisation call','/contact?service=Limited%20company#book','Limited company'],
+ dividend:['Book a salary/dividend optimisation call before you take money out.','Book an optimisation call','/contact?service=Limited%20company#book','Limited company'],
+ cgt:['Property gain? The 60-day CGT reporting deadline applies &mdash; we can file it for you.','Ask us to file it','/contact?service=Other#book','Other'],
+ sdlt:['Buying a property? Ask us to check the stamp duty before completion.','Ask for a stamp duty check','/contact?service=Other#book','Other'],
+ salary:['Employers: ask us about payroll. Employees: check your tax code with us.','Ask a question','/contact?service=Other#book','Other']
+};
+const TOOL_SRC={
+ salary:[['GOV.UK: Income Tax rates and allowances','https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past']],
+ vat:[['GOV.UK: VAT rates','https://www.gov.uk/vat-rates'],['GOV.UK: VAT registration','https://www.gov.uk/register-for-vat']],
+ corp:[['GOV.UK: Corporation Tax rates and allowances','https://www.gov.uk/government/publications/rates-and-allowances-corporation-tax/rates-and-allowances-corporation-tax']],
+ dividend:[['GOV.UK: Income Tax and dividend rates','https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past']],
+ sa:[['GOV.UK: Income Tax rates and allowances','https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past'],['GOV.UK: Payments on account','https://www.gov.uk/understand-self-assessment-bill/payments-on-account']],
+ taxi:[['GOV.UK: Simplified expenses for vehicles','https://www.gov.uk/simpler-income-tax-simplified-expenses/vehicles-']],
+ cgt:[['GOV.UK: Capital Gains Tax rates','https://www.gov.uk/capital-gains-tax/rates'],['GOV.UK: Report and pay CGT on UK property','https://www.gov.uk/report-and-pay-your-capital-gains-tax']],
+ sdlt:[['GOV.UK: SDLT residential rates','https://www.gov.uk/stamp-duty-land-tax/residential-property-rates']]
+};
+const TOOL_VERIFIED='31 December 2026';
+function waLink(msg){return 'https://wa.me/447737347412?text='+encodeURIComponent(msg);}
+function toolPanel(){
+  const o=TOOL_OFFER[currentTool]||TOOL_OFFER.salary,name=TOOLS[currentTool].title;
+  return '<div class="res-panel" aria-label="Next steps">'+
+   '<p class="res-offer">'+o[0]+'</p>'+
+   '<div class="res-panel-btns"><a class="btn btn-primary btn-sm" href="'+o[2]+'" data-cta="panel-offer-'+currentTool+'">'+o[1]+'</a>'+
+   '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-cta="panel-wa-'+currentTool+'" href="'+waLink('Hi X Consultants, I used your '+name+' and would like some help.')+'">WhatsApp us</a></div>'+
+   '<form class="res-email" onsubmit="return toolEmail(event,this)" novalidate>'+
+    '<label for="reEmail">Email me this breakdown + deadline reminder</label>'+
+    '<div class="res-email-row"><input id="reEmail" type="email" name="email" autocomplete="email" required><button type="submit" class="btn btn-ghost btn-sm">Email my result</button></div>'+
+    '<label class="res-consent"><input type="checkbox" name="mkt"> Also send me deadline reminders and tax tips. Unsubscribe anytime.</label>'+
+    '<p class="res-email-msg" role="status"></p>'+
+    '<p class="form-privacy">We use your email to send this breakdown. Reminders and tips only if you tick the box. <a href="/privacy">Privacy notice</a>.</p>'+
+   '</form></div>';
+}
+function toolEmail(e,f){
+  e.preventDefault();
+  const em=f.email.value.trim(),msg=f.querySelector('.res-email-msg'),btn=f.querySelector('button');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Please enter a valid email address.';msg.className='res-email-msg err';f.email.focus();return false;}
+  btn.disabled=true;btn.textContent='Sending...';
+  const mk=f.mkt.checked;
+  xcLead('calc-result',{email:em,tool:currentTool,marketing_consent:mk?'yes':'no',consent_time:new Date().toISOString(),page:location.href,result:toolSummary()},'Calculator result: '+TOOLS[currentTool].title,
+    'Email my result request\nMarketing consent: '+(mk?'YES':'no')+' ('+new Date().toISOString()+')\nPage: '+location.href+'\n\n'+toolSummary()).then(ok=>{
+    btn.disabled=false;btn.textContent='Email my result';
+    msg.className='res-email-msg '+(ok?'ok':'err');
+    msg.textContent=ok?'Thanks — we have your request and will email your breakdown within one working day.':'Sorry, that did not send. Use Copy result or Print / PDF instead, or try again.';
+    if(ok&&window.gtag)gtag('event','calc_email_capture',{tool:currentTool,marketing_consent:mk});
+  });
+  return false;
+}
+function toolPrint(t,r){
+  const ins=t.fields.filter(f=>!f.show||f.show(vals)).map(f=>{const v=vals[f.id];let s=f.type==='toggle'?(v?'Yes':'No'):f.type==='select'?(((f.opts||[]).find(o=>o[0]===v)||[,v])[1]):(/£/.test(f.label)&&f.type==='num'?fmt(v||0):String(v));return '<tr><td>'+f.label+'</td><td>'+s+'</td></tr>';}).join('');
+  return '<div class="print-only"><p class="pr-brand">X CONSULTANTS &middot; Clarity in Numbers</p><h2>'+t.title+'</h2><p>Calculated '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'</p>'+
+   '<table class="pr-tab"><tr><th colspan="2">Your inputs</th></tr>'+ins+'</table>'+
+   '<table class="pr-tab"><tr><th colspan="2">Result</th></tr><tr><td>'+r.hero.label+'</td><td><b>'+r.hero.value+'</b></td></tr>'+r.minis.map(m=>'<tr><td>'+m.l+'</td><td>'+m.v+'</td></tr>').join('')+'</table>'+
+   '<table class="pr-tab"><tr><th colspan="2">Breakdown</th></tr>'+(r.rows||[]).map(x=>'<tr><td>'+x.n+'</td><td>'+(x.v<0?'&minus;'+fmt(-x.v):fmt(x.v))+'</td></tr>').join('')+'</table>'+
+   '<p>Assumptions: '+toolChips(t).replace(/<\/span><span>/g,' &middot; ').replace(/<[^>]+>/g,'').trim()+'</p>'+
+   '<p><b>Estimate only, based on 2026/27 rates. Not personal tax advice.</b></p><p>07737 347412 &middot; xconsultants.co.uk</p></div>';
+}
+function toolPrintNow(){
+  const t=TOOLS[currentTool],r=t.calc(vals);
+  const html='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>'+t.title+' | X Consultants</title><style>body{font:14px/1.5 Arial,Helvetica,sans-serif;color:#111;margin:28px;max-width:760px}.print-only{display:block}h2{font-size:22px;margin:6px 0}.pr-brand{font-weight:700;letter-spacing:.18em;color:#0B72E7;margin:0}.pr-tab{width:100%;border-collapse:collapse;margin:12px 0}.pr-tab td,.pr-tab th{border:1px solid #bbb;padding:6px 8px;text-align:left}.pr-tab th{background:#eef4fb}.pr-tab td:last-child{text-align:right}@page{margin:14mm}</style></head><body>'+toolPrint(t,r)+'<script>window.onload=function(){window.print();}<\/script></body></html>';
+  const w=window.open('','_blank');
+  if(!w){alert('Please allow pop-ups to print, or use your browser menu (Print).');return;}
+  w.document.open();w.document.write(html);w.document.close();
+  if(window.gtag)gtag('event','calc_print',{tool:currentTool});
+}
+function toolSources(){
+  return '<p class="tool-src">Last verified: '+TOOL_VERIFIED+' &middot; Sources: '+(TOOL_SRC[currentTool]||[]).map(x=>'<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>').join(' &middot; ')+'</p>';
 }
 function toolFlash(b,txt){const o=b.textContent;b.textContent=txt;setTimeout(()=>{b.textContent=o;},1600);}
 function toolCopy(b){const s=toolSummary();(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toolFlash(b,'Copied ✓')).catch(()=>{window.prompt('Copy your result:',s);});if(window.gtag)gtag('event','calc_copy',{tool:currentTool});}
 function toolShare(b){const u=toolShareUrl();if(navigator.share){navigator.share({title:TOOLS[currentTool].title,url:u}).catch(()=>{});}else{(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toolFlash(b,'Link copied ✓')).catch(()=>{window.prompt('Copy this link:',u);});}if(window.gtag)gtag('event','calc_share',{tool:currentTool});}
+let _calcStarted={};
 function recalc(u){
+  if(u&&!_calcStarted[currentTool]){_calcStarted[currentTool]=1;if(window.gtag)gtag('event','calc_start',{tool:currentTool});}
   const t=TOOLS[currentTool],r=t.calc(vals);
   if(u&&window.__xcGateCheck&&window.__xcGateCheck(t,r))return;
   const barTotal=r.bars.reduce((s,b)=>s+Math.max(0,b.v),0)||1;
@@ -3315,8 +3542,8 @@ function recalc(u){
    '<div class="legend">'+r.bars.filter(b=>b.v>0).map(b=>'<span><i style="background:'+b.c+'"></i>'+b.l+' · '+fmt0(b.v)+'</span>').join('')+'</div>'+
    '<div class="breakdown">'+r.rows.map(x=>'<div class="row'+(x.total?' total':'')+'"><span>'+x.n+'</span><b>'+(x.v<0?'− ':'')+fmt(Math.abs(x.v))+'</b></div>').join('')+'</div>'+
    (TOOL_GUIDE[currentTool]?'<a class="g-toolbtn" style="margin-top:16px" href="/knowledge/'+TOOL_GUIDE[currentTool][0]+'"><svg class="ico" style="width:18px;height:18px;flex:none"><use href="#i-book"/></svg><span>'+TOOL_GUIDE[currentTool][1]+' →</span></a>':'')+
-   (TOOL_SERVICE[currentTool]?'<div class="g-cta" style="margin:18px 0 0;padding:22px 20px"><h3 style="font-size:20px">'+TOOL_SERVICE[currentTool][0]+'</h3><p style="font-size:14px!important;margin-bottom:14px!important">'+TOOL_SERVICE[currentTool][1]+'</p><a class="btn" style="background:#fff;color:#0A1322;padding:11px 22px;border-radius:999px;display:inline-flex" href="'+TOOL_SERVICE[currentTool][3]+'" data-cta="tool-'+currentTool+'">'+TOOL_SERVICE[currentTool][2]+' &rarr;</a></div>':'')+
-   toolChips(t)+toolActions()+
+   (t.banner?'<div class="tool-banner" role="note">'+t.banner+'</div>':'')+
+   toolChips(t)+toolActions()+toolPanel()+toolPrint(t,r)+toolSources()+
    '<p class="disclaimer">'+r.note+' This is an estimate based on standard 2026/27 UK rates and does not constitute tax advice. <a href="/contact" style="color:var(--blue)">Speak to us →</a></p>'+
    (window.__xcFreeHint?window.__xcFreeHint():'');
   window.__calcFirst=false;
@@ -3574,13 +3801,13 @@ function initCookieBanner(){
   var bar=document.getElementById('cookieBar');
   if(!bar) return;
   var choice; try{choice=localStorage.getItem('xc-cookie');}catch(e){}
-  if(!choice){ setTimeout(function(){bar.classList.add('show');}, 350); }
-  window.__xcCookieSettings=function(){bar.style.display='';requestAnimationFrame(function(){bar.classList.add('show');});};
+  if(!choice){ bar.classList.add('show'); document.body.classList.add('cookie-open'); }
+  window.__xcCookieSettings=function(){bar.style.display='';document.body.classList.add('cookie-open');requestAnimationFrame(function(){bar.classList.add('show');});};
   function decide(v){
     try{localStorage.setItem('xc-cookie',v);}catch(e){}
     if(v==='granted' && typeof gtag==='function'){ gtag('consent','update',{analytics_storage:'granted'}); }
-    bar.classList.remove('show');
-    setTimeout(function(){bar.style.display='none';}, 600);
+    bar.classList.remove('show'); document.body.classList.remove('cookie-open');
+    setTimeout(function(){bar.style.display='none';}, 300);
   }
   var a=document.getElementById('cbAccept'), d=document.getElementById('cbDecline');
   a&&a.addEventListener('click',function(){decide('granted');});
@@ -3703,6 +3930,8 @@ addEventListener('load',observeAll);
   </div>
 </div>
 
+<a class="wa-float" href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20my%20tax%20return." target="_blank" rel="noopener" aria-label="Message X Consultants on WhatsApp" data-cta="wa-float"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg></a>
+<nav class="m-bar" aria-label="Quick contact"><a href="tel:+447737347412" data-cta="mbar-call">Call</a><a href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20my%20tax%20return." target="_blank" rel="noopener" data-cta="mbar-wa">WhatsApp</a><a href="/contact#book" data-cta="mbar-book">Book</a></nav>
 <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Cookie consent">
   <p><b>We use cookies.</b> We'd like to use Google Analytics to understand how visitors use our site — this helps us improve it. Nothing is used to identify you personally. See our <a href="/privacy">privacy notice</a>.</p>
   <div class="cb-btns">
