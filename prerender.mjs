@@ -24,6 +24,9 @@ for (const f of ['sitemap.xml', 'sitemap-guides.xml']) {
   for (const m of fs.readFileSync(p, 'utf8').matchAll(/<loc>\s*https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)) urls.add(m[1]);
 }
 
+// pages that exist but are not in the sitemap (noindex): login, portal and the 404 page
+for (const x of ['/login', '/portal', '/404']) urls.add(x);
+
 // ---- find the main app script (the one that defines applyMeta) ----
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const app = scripts.find(s => s.includes('function applyMeta('));
@@ -136,6 +139,7 @@ function patch(head) {
     if (re.test(out)) out = out.replace(re, (m, a, b) => a + esc(val) + b);
   };
   out = out.replace(/<title>[\s\S]*?<\/title>/, '<title>' + escText(head.title) + '</title>');
+  if (['notfound', 'login', 'portal'].includes(head.page)) out = out.replace('</title>', '</title>\n<meta name="robots" content="noindex,follow">');
   setMeta('name', 'description', head.meta.description);
   setMeta('property', 'og:title', head.meta['og:title']);
   setMeta('property', 'og:description', head.meta['og:description']);
@@ -161,7 +165,7 @@ for (const u of urls) {
   if (u === '/' || u === '') continue;           // index.html already is the homepage
   const head = render(u);
   const seg = u.replace(/^\/+|\/+$/g, '');
-  head.page = /^salary\//.test(seg) ? 'salarylp' : /^knowledge\/.+/.test(seg) ? 'guide' : seg.split('/')[0];
+  head.page = seg === '404' ? 'notfound' : /^salary\//.test(seg) ? 'salarylp' : /^knowledge\/.+/.test(seg) ? 'guide' : seg.split('/')[0];
   if (!head.title || !head.links.canonical) { console.warn('prerender: skipped', u); continue; }
   // write /salary/42000 as salary/42000.html (not salary/42000/index.html):
   // Netlify serves the .html file at the slash-less URL, so there is no
@@ -200,7 +204,7 @@ try {
   const head = fs.existsSync(llmsPath) ? fs.readFileSync(llmsPath, 'utf8') : '';
   if (head) parts.push(head.trim());
   for (const u of urls) {
-    if (u === '/' || u === '') continue;
+    if (u === '/' || u === '' || ['/login', '/portal', '/404'].includes(u)) continue;
     const f = path.join(ROOT, u.replace(/^\/+|\/+$/g, '') + '.html');
     if (!fs.existsSync(f)) continue;
     const h = fs.readFileSync(f, 'utf8');
