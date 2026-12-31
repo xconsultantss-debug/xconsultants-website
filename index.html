@@ -182,6 +182,24 @@ nav.primary a.active{color:var(--txt);background:var(--glass-2)}
 .hero-trust a{color:inherit}
 [hidden]{display:none!important}
 .g-hero h1{margin-left:auto;margin-right:auto}
+.recon-card{display:block;max-width:760px;margin:0 auto;text-align:center;border-color:rgba(65,173,236,.45)}
+.res-recon{font-size:14px;margin:-4px 0 12px}.res-recon a{color:var(--blue);font-weight:600}
+.quiz fieldset{border:0;padding:0;margin:0 0 18px}.quiz legend{font-weight:700;font-size:16px;margin-bottom:8px;color:var(--txt)}
+.quiz label{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line-2);border-radius:12px;margin-bottom:8px;cursor:pointer;color:var(--txt)}
+.quiz label input{width:18px;height:18px;flex:none}.quiz label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.q-result{margin-top:18px;padding:16px;border-radius:14px;border:1px solid rgba(65,173,236,.45);background:rgba(65,173,236,.08)}.q-result a{color:var(--blue)}.q-fee{font-size:16.5px;color:var(--txt)}
+.q-email{margin-top:16px}
+.mtd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.mtd-grid{grid-template-columns:1fr}}
+.mtd-h{font-family:var(--serif);font-weight:500;font-size:24px;margin:6px 0}.mtd-list{padding-left:20px;font-size:15.5px}.mtd-list li{margin:8px 0}
+.urdu{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Urdu Typesetting",serif;line-height:1.9}
+.urdu-box{border:1px solid var(--line-2);border-radius:18px;padding:18px 22px;font-size:19px;line-height:2;background:var(--glass)}.urdu-box h2{font-size:24px;margin:0 0 6px}
+.urdu-roman{margin-top:18px}
+.countdown{font-weight:700;color:#ffcf7a;font-size:14.5px;margin:0}
+.ck-box{margin:0 0 26px;padding:18px;border-radius:18px;border:1px solid rgba(65,173,236,.45);background:rgba(65,173,236,.07)}.ck-box h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 6px}
+.emb-code{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}.emb-code summary{cursor:pointer;font-weight:600}.emb-code textarea{width:100%;min-height:80px;margin-top:8px;font:13px ui-monospace,Menlo,monospace;background:rgba(0,0,0,.2);color:var(--txt);border:1px solid var(--line-2);border-radius:10px;padding:10px}
+body.calc-embed header,body.calc-embed footer,body.calc-embed .mobile-menu,body.calc-embed .wa-float,body.calc-embed .m-bar,body.calc-embed .cookie-bar,body.calc-embed .tool-rail,body.calc-embed #salaryLinks,body.calc-embed #reconcile,body.calc-embed .emb-code,body.calc-embed .page-hero .eyebrow,body.calc-embed .sa-split{display:none!important}
+body.calc-embed{padding-bottom:0!important}body.calc-embed .tools-hero{padding-top:12px!important}
+.emb-badge{display:block;width:max-content;margin:16px auto;font-size:13px;font-weight:600;color:var(--txt);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;text-decoration:none}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:#0A1322;padding:10px 16px;border-radius:10px;font-weight:700}
 .skip-link:focus{top:12px}
 main:focus{outline:none}
@@ -943,6 +961,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<script>if(window.top!==window.self&&!/\/embed$/.test(location.pathname)){try{window.top.location=window.self.location;}catch(e){document.documentElement.style.display='none';}}</script>
 <div class="bg-dots"></div>
 <div id="progress"></div>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -1048,6 +1067,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       <a href="/pricing" class="btn btn-primary" data-cta="hero-quote">Get a Fixed-Fee Quote</a>
       <a href="/tools" class="btn btn-ghost">Free Tax Calculators</a>
     </div>
+    <p class="countdown" data-countdown></p>
     <p class="hero-trust">Self Assessment &pound;149<!-- [OWNER TO CONFIRM: including VAT / plus VAT] --> &middot; Fee agreed up front &middot; <a href="/contact">Ask a question</a> &middot; Reply within one working day &middot; <a href="tel:+447737347412">07737 347412</a></p>
     <script>/* hide the deadline banner once the 31 Jan 2027 deadline has passed */
     (function(){try{if(Date.now()>Date.UTC(2027,0,31,23,59)){var b=document.getElementById('saBanner');b&&b.remove();}}catch(e){}})();</script>
@@ -1076,7 +1096,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       <span class="eyebrow" style="position:relative">New · Free Tool</span>
       <h2 class="title" style="margin-top:16px">Reconcile two files <em>in seconds.</em></h2>
       <p class="lead">Bank vs cashbook, ledger vs sub-ledger, intercompany or VAT — upload two Excel/CSV files and our reconciliation tool auto-matches every transaction, flags the differences and exports the result. Everything runs in your browser; your data never leaves your device.</p>
-      <div style="margin-top:26px;position:relative"><a href="/tools#reconcile" class="btn btn-primary">Try the Reconciliation Tool →</a></div>
+      <div style="margin-top:26px;position:relative"><a href="/tools/reconciliation" class="btn btn-primary">Try the free bank reconciliation tool →</a></div>
     </div>
   </div></section>
 
@@ -1111,7 +1131,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     </div>
     <div class="grid g4 rv" data-stagger>
       <a class="card tilt" href="/services"><span class="kicker">Compliance Mastery</span><div class="icon-chip"><svg class="ico"><use href="#i-receipt"/></svg></div><h3>VAT Services</h3><p>Strategic VAT planning, registration and Making Tax Digital compliance.</p><svg class="wm"><use href="#i-receipt"/></svg><span class="go">Learn more</span></a>
-      <a class="card tilt" href="/services"><span class="kicker">Precision First</span><div class="icon-chip"><svg class="ico"><use href="#i-book"/></svg></div><h3>Bookkeeping</h3><p>Cloud-native ledger management for complete financial health and visibility.</p><svg class="wm"><use href="#i-book"/></svg><span class="go">Learn more</span></a>
+      <a class="card tilt" href="/services"><span class="kicker">Precision First</span><div class="icon-chip"><svg class="ico"><use href="#i-book"/></svg></div><h3>Bookkeeping</h3><p>Cloud-native ledger management for complete financial health and visibility. <a href="/tools/reconciliation" style="color:var(--blue)">Try our free bank reconciliation tool</a>.</p><svg class="wm"><use href="#i-book"/></svg><span class="go">Learn more</span></a>
       <a class="card tilt" href="/services"><span class="kicker">Statutory Excellence</span><div class="icon-chip"><svg class="ico"><use href="#i-filecheck"/></svg></div><h3>Year End Accounts</h3><p>Statutory accounts preparation and filing, on time and stress-free.</p><svg class="wm"><use href="#i-filecheck"/></svg><span class="go">Learn more</span></a>
       <a class="card tilt" href="/services"><span class="kicker">Personal Tax</span><div class="icon-chip"><svg class="ico"><use href="#i-usercheck"/></svg></div><h3>Self Assessment</h3><p>Personal tax returns with proactive, strategic planning built in.</p><svg class="wm"><use href="#i-usercheck"/></svg><span class="go">Learn more</span></a>
     </div>
@@ -1300,65 +1320,14 @@ select option:checked,select option:hover{background:#123056;color:#fff}
     <div id="salaryLinks" style="margin-top:30px"></div>
 
     <!-- ===== Reconciliation tool (public) ===== -->
-    <section id="reconcile" style="padding:clamp(54px,7vw,96px) 0 0">
-      <div class="sec-head center rv">
-        <span class="eyebrow">Free Tool · Runs in your browser</span>
-        <h2 class="title">Bank &amp; ledger <em>reconciliation.</em></h2>
-        <p class="lead">Match two sets of transactions in seconds — bank vs cashbook, ledger vs sub-ledger, intercompany, or a VAT/control account. Upload two files, we auto-match every line, you review and export. Your files never leave your device.</p>
-      </div>
-      <div class="grid g3 rv" data-stagger style="margin-bottom:32px">
-        <div class="card"><span class="kicker">Step 1</span><h3>Upload two files</h3><p>Drop in your two sources as Excel or CSV — a bank statement and your cashbook, or any two ledgers you need to tie out.</p></div>
-        <div class="card"><span class="kicker">Step 2</span><h3>We auto-match</h3><p>Columns are detected automatically and every transaction is matched by amount and date — exact matches, near-matches and suggestions, instantly.</p></div>
-        <div class="card"><span class="kicker">Step 3</span><h3>Review &amp; export</h3><p>See what is matched, what needs a look and what is outstanding — then export the full reconciliation to CSV. Nothing is ever uploaded to a server.</p></div>
-      </div>
-    <div class="calc-panel recon" id="rcPanel" style="margin-top:22px">
-      <h3>Reconciliation tool</h3>
-      <p class="calc-sub">Match two sources — bank vs cashbook, GL vs subledger, intercompany, or a VAT/control account. Everything runs in your browser; your files never leave this device.</p>
-      <div class="rc-types" id="rcTypes"></div>
-      <div class="rc-grid2" style="margin-top:16px">
-        <div>
-          <div class="rc-slabel" id="rcLblA">Source A</div>
-          <div class="rc-drop" id="rcDropA"><div class="rc-ico">📄</div><b>Choose or drop a file</b><small>.xlsx · .xls · .csv</small><input type="file" id="rcFileA" accept=".xlsx,.xls,.csv" hidden></div>
-          <div id="rcTagA"></div>
-        </div>
-        <div>
-          <div class="rc-slabel" id="rcLblB">Source B</div>
-          <div class="rc-drop" id="rcDropB"><div class="rc-ico">📄</div><b>Choose or drop a file</b><small>.xlsx · .xls · .csv</small><input type="file" id="rcFileB" accept=".xlsx,.xls,.csv" hidden></div>
-          <div id="rcTagB"></div>
-        </div>
-      </div>
-      <div id="rcMap" class="rc-hide" style="margin-top:18px">
-        <div class="rc-slabel">Map your columns</div>
-        <p class="calc-sub" style="margin:-4px 0 12px">Auto-detected — adjust if needed. Amount can be one column, or a Debit/Credit pair.</p>
-        <div class="rc-grid2">
-          <div><div class="rc-mtitle" id="rcMapTitleA">Source A</div><div id="rcMapA"></div></div>
-          <div><div class="rc-mtitle" id="rcMapTitleB">Source B</div><div id="rcMapB"></div></div>
-        </div>
-        <div class="rc-grid2" style="margin-top:6px">
-          <div class="f-group"><label>Date match window (days)</label><input type="number" id="rcWin" value="5" min="0" max="60"></div>
-          <div class="f-group"><label>Amount matching</label><select id="rcSign"><option value="abs">Absolute value (ignore +/− sign)</option><option value="signed">Exact signed value</option><option value="flipB">Flip Source B sign, then match</option></select></div>
-        </div>
-        <button class="btn btn-primary btn-sm" id="rcRun" style="margin-top:6px">Reconcile →</button>
-        <div id="rcWarn"></div>
-      </div>
-      <div id="rcResults" class="rc-hide" style="margin-top:22px">
-        <div class="rc-tiles" id="rcTiles"></div>
-        <div id="rcBanner"></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn btn-ghost btn-sm" id="rcExport">⭳ Export result (CSV)</button>
-          <button class="btn btn-ghost btn-sm" id="rcReset">Start over</button>
-        </div>
-        <div class="rc-sect"><span class="rc-dot g"></span> Matched <span class="calc-sub" id="rcCM"></span></div>
-        <div class="rc-tw"><table id="rcTM"></table></div>
-        <div class="rc-sect"><span class="rc-dot a"></span> Suggested — confirm each <span class="calc-sub" id="rcCS"></span></div>
-        <div class="rc-tw"><table id="rcTS"></table></div>
-        <div class="rc-sect"><span class="rc-dot r"></span> Unmatched</div>
-        <div class="rc-grid2">
-          <div><div class="calc-sub" id="rcUAt"></div><div class="rc-tw"><table id="rcTUA"></table></div></div>
-          <div><div class="calc-sub" id="rcUBt"></div><div class="rc-tw"><table id="rcTUB"></table></div></div>
-        </div>
-      </div>
-    </div>
+    <details class="emb-code"><summary>Embed this calculator on your website (free)</summary><p>Copy this code. It shows the calculator you have open, with a link back to X Consultants.</p><label for="embCalc" class="sr-only">Embed code</label><textarea id="embCalc" readonly onfocus="this.value='<iframe src=&quot;https://xconsultants.co.uk/tools/'+(currentTool||'salary')+'/embed&quot; title=&quot;'+TOOLS[currentTool||'salary'].title+' by X Consultants&quot; width=&quot;100%&quot; height=&quot;1100&quot; style=&quot;border:0;max-width:100%&quot; loading=&quot;lazy&quot;></iframe>';this.select()">Click to generate the embed code</textarea></details>
+    <section id="reconcile" style="padding:clamp(40px,6vw,72px) 0 0">
+      <a class="card recon-card" href="/tools/reconciliation" data-cta="tools-recon-card">
+        <span class="kicker">Free tool &middot; no bank login</span>
+        <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.6vw,30px);margin:6px 0">Bank reconciliation</h2>
+        <p>Match statement to books in seconds &mdash; free, no bank login.</p>
+        <span class="go" style="color:var(--blue)">Open the bank reconciliation tool &rarr;</span>
+      </a>
     </section>
 
     <section style="padding-bottom:0">
@@ -1399,6 +1368,12 @@ select option:checked,select option:hover{background:#123056;color:#fff}
   </div>
   <div class="wrap">
     <h2 class="sr-only">All guides</h2>
+    <section class="ck-box" aria-labelledby="ckH"><h2 id="ckH">Free Self Assessment expense checklist</h2><p>A two-page PDF of the records and allowable expenses to gather for your 2025/26 return &mdash; for sole traders, landlords and taxi drivers.</p>
+      <form id="ckForm" name="checklist" method="POST" data-netlify="true" novalidate><input type="hidden" name="form-name" value="checklist">
+        <div class="res-email-row"><label for="ckEmail" class="sr-only">Email address</label><input id="ckEmail" type="email" name="email" placeholder="you@example.co.uk" autocomplete="email" required><button type="submit" class="btn btn-primary btn-sm">Get the checklist</button></div>
+        <label class="res-consent"><input type="checkbox" name="marketing_consent" value="yes"> Also send me deadline reminders and tax tips. Unsubscribe anytime.</label>
+        <p class="form-privacy">Enter your email to download the checklist straight away. Reminders and tips only if you tick the box. <a href="/privacy">Privacy notice</a>.</p>
+        <p class="res-email-msg" id="ckMsg" role="status"></p></form></section>
     <div class="g-tools" id="gTools"></div>
     <div class="rv g-index" data-stagger id="articleList"></div>
     </div>
@@ -1451,6 +1426,101 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       <p class="lead">Book a no-obligation call and see whether we're the right fit for your next chapter.</p>
       <a href="/contact" class="btn btn-primary" style="position:relative">Start the Conversation</a>
     </div></section>
+  </div>
+</section>
+
+<!-- ================= QUOTE QUIZ ================= -->
+<section class="page" data-page="quote">
+  <div class="page-hero wrap">
+    <span class="eyebrow">60-second fee check</span>
+    <h1 class="display" style="font-size:clamp(32px,5vw,58px)">What will your <em>accountant cost?</em></h1>
+    <p class="lead">Four quick questions, then your fixed fee or an instant range. No obligation.</p>
+  </div>
+  <div class="wrap" style="max-width:760px">
+    <form class="calc-panel quiz" id="quizForm" name="quote" method="POST" data-netlify="true" novalidate>
+      <input type="hidden" name="form-name" value="quote">
+      <fieldset class="q-step"><legend>1. What best describes you?</legend>
+        <label><input type="radio" name="q_type" value="sole" required> Sole trader / self-employed</label>
+        <label><input type="radio" name="q_type" value="taxi"> Taxi or private-hire driver</label>
+        <label><input type="radio" name="q_type" value="landlord"> Landlord</label>
+        <label><input type="radio" name="q_type" value="ltd"> Limited company</label>
+      </fieldset>
+      <fieldset class="q-step"><legend>2. Annual turnover or income</legend>
+        <label><input type="radio" name="q_turnover" value="under30k" required> Under &pound;30,000</label>
+        <label><input type="radio" name="q_turnover" value="30-90k"> &pound;30,000 &ndash; &pound;90,000</label>
+        <label><input type="radio" name="q_turnover" value="90-250k"> &pound;90,000 &ndash; &pound;250,000</label>
+        <label><input type="radio" name="q_turnover" value="over250k"> Over &pound;250,000</label>
+      </fieldset>
+      <fieldset class="q-step"><legend>3. Are you VAT registered?</legend>
+        <label><input type="radio" name="q_vat" value="no" required> No</label>
+        <label><input type="radio" name="q_vat" value="yes"> Yes</label>
+      </fieldset>
+      <fieldset class="q-step"><legend>4. Do you have employees (including yourself on payroll)?</legend>
+        <label><input type="radio" name="q_emp" value="no" required> No</label>
+        <label><input type="radio" name="q_emp" value="yes"> Yes</label>
+      </fieldset>
+      <button type="button" class="btn btn-primary" id="quizGo" style="width:100%">Show my fee</button>
+      <div class="q-result" id="quizResult" role="status" aria-live="polite" hidden></div>
+      <div class="q-email" id="quizEmail" hidden>
+        <div class="f-group"><label for="qEmail">Email me this quote</label><input id="qEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="f-group"><label for="qName">First name (optional)</label><input id="qName" name="name" autocomplete="given-name"></div>
+        <label class="res-consent"><input type="checkbox" name="marketing_consent" value="yes"> Also send me deadline reminders and tax tips. Unsubscribe anytime.</label>
+        <input type="hidden" name="quote_summary" id="qSummary">
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px">Send my quote</button>
+        <p class="form-privacy">We use your email to send this quote and your answers so we can confirm your fee. Tips only if you tick the box. <a href="/privacy">Privacy notice</a>.</p>
+        <p class="res-email-msg" id="quizMsg" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= MTD ================= -->
+<section class="page" data-page="mtd">
+  <div class="page-hero wrap">
+    <span class="eyebrow">Making Tax Digital for Income Tax</span>
+    <h1 class="display" style="font-size:clamp(32px,5vw,58px)">MTD for sole traders <em>and landlords.</em></h1>
+    <p class="lead">Quarterly digital updates to HMRC are already here for higher earners and widen in April 2027. Here is who is affected and how we can keep you compliant.</p>
+  </div>
+  <div class="wrap" style="max-width:860px">
+    <div class="mtd-grid">
+      <div class="card"><span class="kicker">From 6 April 2026</span><h2 class="mtd-h">Income over &pound;50,000</h2><p>Sole traders and landlords whose combined self-employment and property income was over &pound;50,000 (based on the 2024/25 return) must keep digital records and send quarterly updates.</p></div>
+      <div class="card"><span class="kicker">From 6 April 2027</span><h2 class="mtd-h">Income over &pound;30,000</h2><p>The threshold falls to &pound;30,000, based on your 2025/26 return &mdash; the one due by 31 January 2027. If your income is above &pound;30,000, now is the time to get ready.</p></div>
+    </div>
+    <h2 class="title" style="font-size:clamp(22px,2.6vw,30px);margin-top:34px">What MTD means in practice</h2>
+    <ul class="mtd-list">
+      <li><b>Digital records</b> of income and expenses in MTD-compatible software.</li>
+      <li><b>Four quarterly updates</b> a year, due by 7 August, 7 November, 7 February and 7 May.</li>
+      <li><b>A final declaration</b> after the tax year, still due by 31 January.</li>
+      <li>Income below the threshold? You can keep filing a normal Self Assessment return.</li>
+    </ul>
+    <div class="sa-offer"><p class="sa-offer-h">Monthly MTD package</p><p>Bookkeeping, every quarterly update filed for you and your final declaration &mdash; one fixed monthly fee, quoted after a free call.<!-- [OWNER TO CONFIRM: monthly package from-price] --></p></div>
+    <div class="cta-row"><a class="btn btn-primary" href="/contact?service=MTD%20%2F%20monthly%20bookkeeping#book" data-cta="mtd-book">Book a free MTD check</a><a class="btn btn-wa" href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20Making%20Tax%20Digital." target="_blank" rel="noopener" data-cta="mtd-wa">WhatsApp us</a><a class="btn btn-ghost" href="/knowledge/mtd-income-tax">Read the full MTD guide</a></div>
+    <p class="tool-src">Source: <a href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax" target="_blank" rel="noopener">GOV.UK: Making Tax Digital for Income Tax</a> &middot; Last checked 31 December 2026</p>
+  </div>
+</section>
+
+<!-- ================= URDU ================= -->
+<!-- [OWNER TO APPROVE: Urdu wording on this page] -->
+<section class="page" data-page="urdu">
+  <div class="page-hero wrap">
+    <span class="eyebrow">English &amp; Urdu</span>
+    <h1 class="display urdu" lang="ur" dir="rtl" style="font-size:clamp(30px,4.6vw,52px)">ٹیکس ریٹرن اب آسان &mdash; اردو میں بات کریں</h1>
+    <p class="lead">Tax help in Urdu and English, from Reading. <span lang="ur-Latn">Tax return ki tension? Hum Urdu aur English dono mein baat karte hain.</span></p>
+  </div>
+  <div class="wrap" style="max-width:860px">
+    <div class="urdu-box" lang="ur" dir="rtl">
+      <h2>ہماری خدمات</h2>
+      <ul>
+        <li>سیلف اسیسمنٹ ٹیکس ریٹرن &mdash; صرف £149 فکسڈ فیس</li>
+        <li>ٹیکسی اور اوبر ڈرائیوروں کے اخراجات اور ٹیکس</li>
+        <li>لینڈ لارڈز کے لیے کرایے کی آمدنی کا ٹیکس</li>
+        <li>وی اے ٹی، بک کیپنگ اور لمیٹڈ کمپنی کے اکاؤنٹس</li>
+      </ul>
+      <p>2025/26 کے ٹیکس ریٹرن کی آخری تاریخ 31 جنوری 2027 ہے۔</p>
+    </div>
+    <p class="urdu-roman" lang="ur-Latn"><b>Roman Urdu:</b> Self Assessment tax return sirf &pound;149 fixed fee mein. Taxi aur Uber drivers, landlords aur sole traders ke liye. Deadline 31 January 2027. Call ya WhatsApp karein: 07737 347412.</p>
+    <p><b>English:</b> We prepare and file Self Assessment returns for a &pound;149 fixed fee, and help taxi drivers, landlords, sole traders and limited companies. Speak to us in Urdu or English.</p>
+    <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/447737347412?text=Assalam%20o%20alaikum%2C%20mujhe%20tax%20return%20mein%20madad%20chahiye." target="_blank" rel="noopener" data-cta="urdu-wa">WhatsApp karein</a><a class="btn btn-primary" href="tel:+447737347412" data-cta="urdu-call">Call 07737 347412</a><a class="btn btn-ghost" href="/pricing">See pricing (English)</a></div>
   </div>
 </section>
 
@@ -1739,7 +1809,7 @@ select option:checked,select option:hover{background:#123056;color:#fff}
       </div>
       <div><h2 class="foot-h">Practice</h2><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/about">About</a><a href="/knowledge">Knowledge Hub</a>
           <a href="/answers">Tax Rates 2026/27</a><a href="/contact">Contact</a><a href="/login" id="fNavPortal">Client Portal</a></div>
-      <div><h2 class="foot-h">Tools</h2><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/sa">Self Assessment</a><a href="/tools/cgt">Capital Gains Tax</a><a href="/tools/sdlt">Stamp Duty (SDLT)</a><a href="/tools/taxi">Taxi Specialist</a></div>
+      <div><h2 class="foot-h">Tools</h2><a href="/tools/salary">Salary &amp; Income</a><a href="/tools/vat">VAT Calculator</a><a href="/tools/corp">Corporation Tax</a><a href="/tools/dividend">Dividend Tax</a><a href="/tools/sa">Self Assessment</a><a href="/tools/cgt">Capital Gains Tax</a><a href="/tools/sdlt">Stamp Duty (SDLT)</a><a href="/tools/taxi">Taxi Specialist</a><a href="/tools/reconciliation">Bank reconciliation</a></div>
       <div><h2 class="foot-h">Get in touch</h2><span class="foot-note">Mon–Fri 9:00–17:00 · Reading, Berkshire</span><a href="tel:+447737347412">07737 347412</a><a href="mailto:contact@xconsultants.co.uk">contact@xconsultants.co.uk</a><a href="/contact#book">Book Consultation</a><a href="/knowledge">Director's Circular</a></div>
     </div>
     <div class="foot-base">
@@ -1765,6 +1835,9 @@ const SITE='https://xconsultants.co.uk';
    resolved by Google: it needs @type inline. */
 const ORG={"@type":"Organization","@id":'https://xconsultants.co.uk'+"/#org",name:"X Consultants",url:'https://xconsultants.co.uk'};
 const META={
+  quote:['Accountant Fee Calculator | Instant Fixed-Fee Quote | X Consultants','Answer four questions and get your fixed accountancy fee or an instant range: Self Assessment from £149, VAT, bookkeeping, payroll and limited company accounts.'],
+  mtd:['Making Tax Digital for Income Tax 2026–2027 | MTD Help in Reading | X Consultants','Who must join MTD for Income Tax: over £50,000 from April 2026, over £30,000 from April 2027. Quarterly updates, deadlines and a fixed monthly MTD package.'],
+  urdu:['Urdu Speaking Accountant in Reading | Tax Return £149 | X Consultants','Urdu and English speaking accountants in Reading. Self Assessment tax returns for a £149 fixed fee, taxi drivers, landlords and small businesses. Call or WhatsApp 07737 347412.'],
   notfound:['Page not found | X Consultants','This page does not exist. Browse our tax calculators, pricing and guides, or contact X Consultants in Reading.'],
   pricing:['Accountancy Pricing | Fixed Fees from £149 | X Consultants Reading','Fixed-fee accountancy in Reading: Self Assessment £149 per return, plus VAT, bookkeeping, company accounts, payroll and taxi driver packages quoted up front. See what is included.'],
   home:['X Consultants | Tax & Business Consultants in Reading, UK','Tax and business consultants in Reading. Expert accountancy, VAT, corporation tax, self assessment and free 2026/27 UK tax calculators for directors, sole traders and SMEs.'],
@@ -2563,6 +2636,8 @@ function route(){
   let query=location.search.replace(/^\?/,'');
   path=path||'home';
   let toolSlug=null,salaryAmt=null;
+  const _me=path.match(/^tools\/([a-z]+)\/embed$/);
+  if(_me&&TOOLS[_me[1]]){document.body.classList.add('calc-embed');path='tools/'+_me[1];if(!document.getElementById('embBadge')){const bdg=document.createElement('a');bdg.id='embBadge';bdg.className='emb-badge';bdg.target='_blank';bdg.rel='noopener';bdg.href='https://xconsultants.co.uk/tools/'+_me[1]+'?utm_source=embed&utm_medium=widget&utm_campaign=calculator';bdg.textContent='Free calculator by X Consultants →';document.body.appendChild(bdg);}}
   const _mt=path.match(/^tools\/([a-z]+)$/);
   if(_mt){if(TOOLS[_mt[1]])toolSlug=_mt[1];path='tools';}
   const _ms=path.match(/^salary\/(\d{4,7})$/);
@@ -2570,7 +2645,7 @@ function route(){
   let guideSlug=null;
   const _mg=path.match(/^knowledge\/([a-z0-9-]+)$/);
   if(_mg){if(GUIDES[_mg[1]]){guideSlug=_mg[1];path='guide';}else{path='knowledge';}}
-  const known=['home','services','pricing','notfound','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide','answers'];
+  const known=['home','services','pricing','notfound','quote','mtd','urdu','tools','knowledge','about','contact','login','portal','privacy','salarylp','guide','answers'];
   if(path==='tools'&&location.hash==='#reconcile'){location.replace('/tools/reconciliation');return;}
   if(!known.includes(path))path='notfound';
   if(path==='tools'&&!toolSlug){const _q=new URLSearchParams(query||'').get('tab');if(_q&&TOOLS[_q])toolSlug=_q;}
@@ -2617,6 +2692,7 @@ document.addEventListener('click',e=>{
   if(!a)return;
   const href=a.getAttribute('href');
   if(!href||!href.startsWith('/')||href.startsWith('//'))return;
+  if(/^\/(tools\/reconciliation|embed\/|recon\/)/.test(href))return;
   if(e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank')return;
   e.preventDefault();go(href);
 });
@@ -2776,6 +2852,75 @@ document.getElementById('bookForm').addEventListener('submit',function(e){
     else er.style.display='block';
   });
 });
+/* ===== /quote fixed-fee quiz =====
+   Only the Self Assessment price is confirmed. Other combinations show a range only once the owner sets one. */
+const QUOTE_RANGE={ /* [OWNER TO CONFIRM: fee ranges per combination, e.g. 'ltd':[X,Y] per month] */ };
+function quoteResult(a){
+  const simple=(a.q_type==='sole'||a.q_type==='taxi'||a.q_type==='landlord')&&a.q_vat==='no'&&a.q_emp==='no'&&a.q_turnover!=='over250k';
+  const lines=[];
+  if(simple)lines.push('<p class="q-fee">Self Assessment tax return: <b>&pound;149 fixed fee</b><!-- [OWNER TO CONFIRM: including VAT / plus VAT] --></p><p>One-off, per return. Includes preparing, checking and filing your 2025/26 return before 31 January 2027.</p>');
+  const extra=[];
+  if(a.q_vat==='yes')extra.push('VAT returns');
+  if(a.q_emp==='yes')extra.push('payroll');
+  if(a.q_type==='ltd')extra.push('limited company accounts and corporation tax');
+  if(a.q_turnover==='over250k'||a.q_turnover==='90-250k')extra.push('monthly bookkeeping');
+  if(a.q_turnover==='30-90k'&&a.q_type!=='ltd')extra.push('Making Tax Digital quarterly updates from April 2027');
+  if(extra.length){const k=a.q_type+'|'+a.q_turnover+'|'+a.q_vat+'|'+a.q_emp,r=QUOTE_RANGE[k];
+    lines.push('<p class="q-fee">'+(simple?'Plus, if you need it: ':'You&rsquo;ll need: ')+extra.join(', ')+'.</p><p>'+(r?'Typical fee: <b>&pound;'+r[0]+'&ndash;&pound;'+r[1]+'</b>.':'We confirm a fixed fee in writing within one working day &mdash; no obligation.')+'</p>');}
+  if(!lines.length)lines.push('<p class="q-fee">We confirm a fixed fee in writing within one working day.</p>');
+  return lines.join('')+'<p><a href="/pricing">See all pricing</a> &middot; <a href="/contact#book">Book a free call</a></p>';
+}
+(function(){
+  const f=document.getElementById('quizForm');if(!f)return;
+  let started=false;
+  f.addEventListener('change',()=>{if(!started){started=true;if(window.gtag)gtag('event','quote_start');}});
+  document.getElementById('quizGo').addEventListener('click',()=>{
+    const d=Object.fromEntries(new FormData(f));
+    const miss=['q_type','q_turnover','q_vat','q_emp'].filter(k=>!d[k]);
+    const out=document.getElementById('quizResult');out.hidden=false;
+    if(miss.length){out.innerHTML='<p class="res-email-msg err">Please answer all four questions.</p>';return;}
+    out.innerHTML=quoteResult(d);
+    document.getElementById('qSummary').value=['Type: '+d.q_type,'Turnover: '+d.q_turnover,'VAT: '+d.q_vat,'Employees: '+d.q_emp].join(' | ');
+    document.getElementById('quizEmail').hidden=false;
+    if(window.gtag)gtag('event','quote_result',{type:d.q_type,turnover:d.q_turnover});
+  });
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(f)),msg=document.getElementById('quizMsg');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){msg.className='res-email-msg err';msg.textContent='Please enter a valid email address.';return;}
+    msg.className='res-email-msg';msg.textContent='Sending...';
+    delete d['form-name'];
+    xcLead('quote',d,'Quote quiz','Fee quiz lead\n'+d.quote_summary+'\nMarketing consent: '+(d.marketing_consent?'YES':'no')+' ('+new Date().toISOString()+')').then(ok=>{
+      msg.className='res-email-msg '+(ok?'ok':'err');
+      msg.textContent=ok?'Thanks — we have your answers and will email your fixed-fee quote within one working day.':'Sorry, that did not send. Please call or WhatsApp 07737 347412.';
+      if(ok&&window.gtag)gtag('event','quote_submit',{type:d.q_type});
+    });
+  });
+})();
+/* ===== Self Assessment checklist lead magnet ===== */
+(function(){
+  const f=document.getElementById('ckForm');if(!f)return;
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(f)),msg=document.getElementById('ckMsg');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email||'')){msg.className='res-email-msg err';msg.textContent='Please enter a valid email address.';return;}
+    delete d['form-name'];
+    xcLead('checklist',d,'Checklist download','Self Assessment checklist download\nMarketing consent: '+(d.marketing_consent?'YES':'no')+' ('+new Date().toISOString()+')').then(()=>{
+      msg.className='res-email-msg ok';
+      msg.innerHTML='Here is your checklist: <a href="/downloads/self-assessment-expense-checklist-2025-26.pdf" target="_blank" rel="noopener" download>Download the PDF</a>';
+      if(window.gtag)gtag('event','lead_magnet_download');
+    });
+  });
+})();
+/* ===== deadline countdown (31 January 2027, 23:59 UK) ===== */
+(function(){
+  const end=Date.UTC(2027,0,31,23,59);
+  document.querySelectorAll('[data-countdown]').forEach(el=>{
+    const days=Math.floor((end-Date.now())/86400000);
+    if(days<0){el.hidden=true;return;}
+    el.textContent=days===0?'The 2025/26 Self Assessment deadline is today':days+' day'+(days===1?'':'s')+' left to file your 2025/26 Self Assessment (deadline 31 January 2027)';
+  });
+})();
 document.getElementById('circForm').addEventListener('submit',function(e){
   e.preventDefault();
   const em=this.querySelector('input[type=email]').value;
@@ -3147,7 +3292,8 @@ function selectTool(k){
   t.fields.forEach(f=>vals[f.id]=f.def);
   if(window.gtag)gtag('event','calc_result_view',{tool:k});
   const th=document.getElementById('toolsHero');
-  if(th)th.innerHTML=(k==='sa'?'<div class="sa-split"><p><b>Filing your 2025/26 return?</b> It is due 31 January 2027 &mdash; we prepare and file it for &pound;149 fixed fee. <a href="/pricing">What&rsquo;s included</a></p></div>':'')+'<span class="eyebrow">Free calculator &middot; 2026/27</span><h1 class="display tool-h1">'+t.title+'</h1><p class="lead">'+t.sub+'. Change any figure and the result updates instantly.</p>';
+  setTimeout(()=>{const c=document.querySelector('[data-countdown-sa]');if(c){const d=Math.floor((Date.UTC(2027,0,31,23,59)-Date.now())/86400000);if(d<0)c.remove();else c.textContent=d+' day'+(d===1?'':'s')+' left (deadline 31 January 2027)';}},0);
+  if(th)th.innerHTML=(k==='sa'?'<div class="sa-split"><p><b>Filing your 2025/26 return?</b> It is due 31 January 2027 &mdash; we prepare and file it for &pound;149 fixed fee. <a href="/pricing">What&rsquo;s included</a></p><p class="countdown" data-countdown-sa></p></div>':'')+'<span class="eyebrow">Free calculator &middot; 2026/27</span><h1 class="display tool-h1">'+t.title+'</h1><p class="lead">'+t.sub+'. Change any figure and the result updates instantly.</p>';
   /* share links: /tools/salary?gross=50000&pension=5 pre-fills the form */
   try{const q=new URLSearchParams(location.pathname.replace(/\/+$/,'')==='/tools/'+k?location.search:'');t.fields.forEach(f=>{if(q.has(f.id)){const v=q.get(f.id);vals[f.id]=f.type==='num'?(parseFloat(v)||0):f.type==='toggle'?(v==='1'||v==='true'):v;}});}catch(e){}
   let html='<div class="cf-head"><h2>Your figures</h2><button type="button" class="cf-reset" id="cfReset">Reset</button></div><div id="fwrap"></div>';
@@ -3593,7 +3739,7 @@ function waLink(msg){return 'https://wa.me/447737347412?text='+encodeURIComponen
 function toolPanel(){
   const o=TOOL_OFFER[currentTool]||TOOL_OFFER.salary,name=TOOLS[currentTool].title;
   return '<div class="res-panel" aria-label="Next steps">'+
-   '<p class="res-offer">'+o[0]+'</p>'+
+   '<p class="res-offer">'+o[0]+'</p>'+((currentTool==='sa'||currentTool==='vat')?'<p class="res-recon">Check your records first with our free <a href="/tools/reconciliation">bank reconciliation tool</a> &mdash; no bank login.</p>':'')+
    '<div class="res-panel-btns"><a class="btn btn-primary btn-sm" href="'+o[2]+'" data-cta="panel-offer-'+currentTool+'">'+o[1]+'</a>'+
    '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-cta="panel-wa-'+currentTool+'" href="'+waLink('Hi X Consultants, I used your '+name+' and would like some help.')+'">WhatsApp us</a></div>'+
    '<form class="res-email" onsubmit="return toolEmail(event,this)" novalidate>'+
@@ -3801,114 +3947,7 @@ async function loadDocs(){
   }));
 }
 
-/* ===== RECONCILIATION TOOL (client portal) ===== */
-(function(){
-  const el=id=>document.getElementById(id);
-  if(!el('rcPanel'))return;
-  const TYPES=[
-    {k:'bank',name:'Bank reconciliation',desc:'Statement vs cashbook',a:'Bank statement',b:'Cashbook / ledger',sign:'abs'},
-    {k:'gl',name:'Ledger / GL',desc:'GL vs subledger',a:'GL account',b:'Subledger',sign:'abs'},
-    {k:'inter',name:'Intercompany',desc:'Entity 1 vs Entity 2',a:'Entity 1 ledger',b:'Entity 2 ledger',sign:'flipB'},
-    {k:'vat',name:'VAT / control',desc:'Control vs transactions',a:'Control account',b:'Transactions',sign:'abs'}
-  ];
-  let cur=TYPES[0];
-  const FIELDS=[
-    {id:'date',label:'Date',hint:'transaction date',kw:['date','dt','posted','value']},
-    {id:'amount',label:'Amount',hint:'single amount column',kw:['amount','amt','value','total','gbp']},
-    {id:'debit',label:'Debit (optional)',hint:'if split dr/cr',kw:['debit','dr','paid out','withdrawal','payment']},
-    {id:'credit',label:'Credit (optional)',hint:'if split dr/cr',kw:['credit','cr','paid in','receipt','deposit']},
-    {id:'desc',label:'Description',hint:'narrative / payee',kw:['desc','narrative','detail','payee','particular','memo','name']},
-    {id:'ref',label:'Reference (optional)',hint:'cheque / invoice no',kw:['ref','reference','cheque','chq','invoice','inv','doc']}
-  ];
-  const S={A:null,B:null,map:{A:{},B:{}},result:null};
-  let xlsxP=null;
-  function ensureXLSX(){if(window.XLSX)return Promise.resolve();if(xlsxP)return xlsxP;xlsxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=()=>res();s.onerror=rej;document.head.appendChild(s);});return xlsxP;}
-  const tw=el('rcTypes');
-  TYPES.forEach(t=>{const d=document.createElement('div');d.className='rc-type'+(t.k===cur.k?' on':'');d.innerHTML='<b>'+t.name+'</b><small>'+t.desc+'</small>';d.onclick=()=>{cur=t;tw.querySelectorAll('.rc-type').forEach(x=>x.classList.remove('on'));d.classList.add('on');labels();};tw.appendChild(d);});
-  function labels(){el('rcLblA').textContent='Source A · '+cur.a;el('rcLblB').textContent='Source B · '+cur.b;el('rcMapTitleA').textContent='Source A · '+cur.a;el('rcMapTitleB').textContent='Source B · '+cur.b;el('rcSign').value=cur.sign;}
-  labels();
-  function wire(side){const drop=el('rcDrop'+side),input=el('rcFile'+side);drop.onclick=()=>input.click();drop.ondragover=e=>{e.preventDefault();drop.classList.add('hover')};drop.ondragleave=()=>drop.classList.remove('hover');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('hover');if(e.dataTransfer.files[0])read(side,e.dataTransfer.files[0])};input.onchange=()=>{if(input.files[0])read(side,input.files[0])};}
-  wire('A');wire('B');
-  async function read(side,file){
-    try{await ensureXLSX();}catch(e){alert('Could not load the spreadsheet engine — check your connection.');return;}
-    const r=new FileReader();
-    r.onload=e=>{try{
-      const wb=XLSX.read(e.target.result,{type:'array',cellDates:true});
-      const ws=wb.Sheets[wb.SheetNames[0]];
-      const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
-      let hi=rows.findIndex(r=>r.filter(c=>c!=='').length>=2);if(hi<0)hi=0;
-      const headers=rows[hi].map((h,i)=>String(h).trim()||('Column '+(i+1)));
-      const data=rows.slice(hi+1).filter(r=>r.some(c=>c!=='')).map(r=>{const o={};headers.forEach((h,i)=>o[h]=r[i]);return o;});
-      S[side]={file:file.name,headers,data};tag(side,file.name,data.length);mapping();
-    }catch(err){alert('Could not read '+file.name+': '+err.message);}};
-    r.readAsArrayBuffer(file);
-  }
-  function tag(side,name,n){el('rcDrop'+side).classList.add('rc-hide');const t=el('rcTag'+side);t.innerHTML='<div class="rc-tag"><span>✓ <b>'+esc(name)+'</b> — '+n+' rows</span><button class="x" type="button">✕</button></div>';t.querySelector('.x').onclick=()=>clr(side);}
-  function clr(side){S[side]=null;el('rcTag'+side).innerHTML='';el('rcDrop'+side).classList.remove('rc-hide');el('rcFile'+side).value='';mapping();}
-  function guess(headers,kws){const low=headers.map(h=>h.toLowerCase());const words=headers.map(h=>h.toLowerCase().replace(/[^a-z0-9]/g,' ').split(/\s+/).filter(Boolean));for(const kw of kws){const i=low.findIndex(h=>h===kw);if(i>=0)return headers[i];}for(const kw of kws){const i=words.findIndex(w=>w.includes(kw));if(i>=0)return headers[i];}for(const kw of kws){if(kw.length<4)continue;const i=low.findIndex(h=>h.includes(kw));if(i>=0)return headers[i];}return '';}
-  function mapping(){const box=el('rcMap');if(!S.A||!S.B){box.classList.add('rc-hide');el('rcResults').classList.add('rc-hide');return;}box.classList.remove('rc-hide');['A','B'].forEach(side=>{const h=S[side].headers,b=el('rcMap'+side);b.innerHTML='';FIELDS.forEach(f=>{const g=guess(h,f.kw);S.map[side][f.id]=g;const opts='<option value="">— none —</option>'+h.map(x=>'<option'+(x===g?' selected':'')+'>'+esc(x)+'</option>').join('');const row=document.createElement('div');row.className='rc-mrow';row.innerHTML='<div>'+f.label+'<small>'+f.hint+'</small></div><select data-side="'+side+'" data-f="'+f.id+'">'+opts+'</select>';b.appendChild(row);});});box.querySelectorAll('select[data-side]').forEach(s=>s.onchange=()=>{S.map[s.dataset.side][s.dataset.f]=s.value;});}
-  const toNum=v=>{if(v==null||v==='')return null;if(typeof v==='number')return v;let s=String(v).replace(/[£$,\s]/g,'').replace(/[()]/g,m=>m==='('?'-':'');return s===''?null:parseFloat(s);};
-  const toDate=v=>{if(v==null||v==='')return null;if(v instanceof Date)return v;if(typeof v==='number'){const d=XLSX.SSF?XLSX.SSF.parse_date_code(v):null;if(d)return new Date(d.y,d.m-1,d.d);}const p=new Date(v);return isNaN(p)?null:p;};
-  const dISO=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
-  function normRows(side){const m=S.map[side],out=[];S[side].data.forEach((r,idx)=>{let amt=null;if(m.amount)amt=toNum(r[m.amount]);if(amt==null&&(m.debit||m.credit)){const dr=toNum(r[m.debit])||0,cr=toNum(r[m.credit])||0;amt=cr-dr;}if(amt==null)return;out.push({idx,amt,date:toDate(r[m.date]),desc:String(r[m.desc]||'').trim(),ref:String(r[m.ref]||'').trim()});});return out;}
-  const nd=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-  function sim(a,b){a=nd(a);b=nd(b);if(!a||!b)return 0;if(a===b)return 1;const ta=new Set(a.split(' ')),tb=new Set(b.split(' '));let x=0;ta.forEach(t=>{if(tb.has(t))x++;});return x/Math.max(ta.size,tb.size);}
-  const keyAmt=(amt,mode,side)=>mode==='abs'?Math.round(Math.abs(amt)*100):(mode==='flipB'&&side==='B'?Math.round(-amt*100):Math.round(amt*100));
-  function reconcile(){
-    const mode=el('rcSign').value,win=parseInt(el('rcWin').value)||0;
-    const A=normRows('A'),B=normRows('B');A.forEach(x=>x.k=keyAmt(x.amt,mode,'A'));B.forEach(x=>x.k=keyAmt(x.amt,mode,'B'));
-    const usedB=new Set(),matched=[],suggested=[],bByAmt={};
-    B.forEach((b,i)=>{(bByAmt[b.k]=bByAmt[b.k]||[]).push(i);});
-    function pick(a,cands,rq){let best=-1,bs=-1;cands.forEach(i=>{if(usedB.has(i))return;const b=B[i];let dd=(a.date&&b.date)?Math.abs((a.date-b.date)/864e5):999;if(rq&&dd>win)return;const s=sim(a.desc,b.desc);const sc=(a.date&&b.date?Math.max(0,1-dd/(win+1)):0.4)+s;if(sc>bs){bs=sc;best=i;}});return best;}
-    A.forEach(a=>{const c=bByAmt[a.k]||[];const i=pick(a,c,true);if(i>=0){usedB.add(i);a.done=1;matched.push({a,b:B[i],type:(a.date&&B[i].date&&Math.round(a.date/864e5)===Math.round(B[i].date/864e5))?'exact':'near'});}});
-    A.forEach(a=>{if(a.done)return;const c=bByAmt[a.k]||[];const i=pick(a,c,false);if(i>=0){usedB.add(i);a.done=1;suggested.push({a,b:B[i]});}});
-    const unA=A.filter(a=>!a.done),unB=B.filter((b,i)=>!usedB.has(i)),sum=arr=>arr.reduce((s,x)=>s+x.amt,0);
-    S.result={matched,suggested,unA,unB,totA:sum(A),totB:sum(B),nA:A.length,nB:B.length};render();
-  }
-  const fmt=n=>(n<0?'−£':'£')+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const amtCell=n=>'<td class="num '+(n<0?'neg':'pos')+'">'+fmt(n)+'</td>';
-  /* Cells come from a spreadsheet the user was sent by someone else, so they
-     are untrusted: escape before they touch innerHTML. */
-  const rowCells=x=>'<td>'+(x.date?dISO(x.date):'—')+'</td><td>'+esc(x.desc||'—')+(x.ref?' <span style="color:var(--muted)">['+esc(x.ref)+']</span>':'')+'</td>'+amtCell(x.amt);
-  function render(){
-    const R=S.result;el('rcResults').classList.remove('rc-hide');
-    const unAs=R.unA.reduce((s,x)=>s+x.amt,0),unBs=R.unB.reduce((s,x)=>s+x.amt,0),diff=R.totA-R.totB,bal=Math.abs(diff)<0.005;
-    const tile=(l,v,c)=>'<div class="rc-tile '+c+'"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>';
-    el('rcTiles').innerHTML=tile('Matched',R.matched.length+' / '+Math.max(R.nA,R.nB),'')+tile('Unmatched '+cur.a,R.unA.length,R.unA.length?'bad':'ok')+tile('Unmatched '+cur.b,R.unB.length,R.unB.length?'bad':'ok')+tile('Difference',fmt(diff),bal?'ok':'bad');
-    el('rcBanner').innerHTML=bal?'<div class="rc-warn ok">✓ The two sources balance. '+(R.unA.length+R.unB.length)+' timing item(s) to review.</div>':'<div class="rc-warn">△ Sources differ by '+fmt(diff)+' — equal to unmatched '+cur.a+' ('+fmt(unAs)+') less unmatched '+cur.b+' ('+fmt(unBs)+').</div>';
-    el('rcCM').textContent='· '+R.matched.length;el('rcCS').textContent='· '+R.suggested.length;
-    const mh='<tr><th>Date</th><th>'+cur.a+'</th><th class="num">Amount</th><th>Date</th><th>'+cur.b+'</th><th class="num">Amount</th><th></th></tr>';
-    el('rcTM').innerHTML=R.matched.length?mh+R.matched.map(p=>'<tr>'+rowCells(p.a)+rowCells(p.b)+'<td><span class="pill '+p.type+'">'+(p.type==='exact'?'EXACT':'±date')+'</span></td></tr>').join(''):'<tr><td class="rc-empty">No matches</td></tr>';
-    el('rcTS').innerHTML=R.suggested.length?mh+R.suggested.map((p,i)=>'<tr>'+rowCells(p.a)+rowCells(p.b)+'<td><button class="cbtn" type="button" data-sug="'+i+'">✓ confirm</button></td></tr>').join(''):'<tr><td class="rc-empty">None — nothing ambiguous</td></tr>';
-    el('rcTS').querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sug,p=S.result.suggested.splice(i,1)[0];p.type='near';S.result.matched.push(p);render();});
-    el('rcUAt').innerHTML='<b style="color:var(--txt)">Only in '+cur.a+'</b> · '+R.unA.length+' · '+fmt(unAs);
-    el('rcUBt').innerHTML='<b style="color:var(--txt)">Only in '+cur.b+'</b> · '+R.unB.length+' · '+fmt(unBs);
-    const uh='<tr><th>Date</th><th>Description</th><th class="num">Amount</th></tr>';
-    el('rcTUA').innerHTML=R.unA.length?uh+R.unA.map(x=>'<tr>'+rowCells(x)+'</tr>').join(''):'<tr><td class="rc-empty">✓ all matched</td></tr>';
-    el('rcTUB').innerHTML=R.unB.length?uh+R.unB.map(x=>'<tr>'+rowCells(x)+'</tr>').join(''):'<tr><td class="rc-empty">✓ all matched</td></tr>';
-  }
-  el('rcRun').onclick=()=>{const okA=S.map.A.amount||S.map.A.debit||S.map.A.credit,okB=S.map.B.amount||S.map.B.debit||S.map.B.credit;if(!okA||!okB){el('rcWarn').innerHTML='<div class="rc-warn">Please map an Amount column (or a Debit/Credit pair) for both sources.</div>';return;}el('rcWarn').innerHTML='';if(window.__xcReconGate){window.__xcReconGate(reconcile);}else{reconcile();}};
-  el('rcReset').onclick=()=>{clr('A');clr('B');el('rcResults').classList.add('rc-hide');};
-  el('rcExport').onclick=()=>{const R=S.result;if(!R)return;const rows=[['status',cur.a+' date',cur.a+' desc',cur.a+' amount',cur.b+' date',cur.b+' desc',cur.b+' amount']];R.matched.forEach(p=>rows.push([p.type==='exact'?'matched-exact':'matched',dISO(p.a.date),p.a.desc,p.a.amt,dISO(p.b.date),p.b.desc,p.b.amt]));R.suggested.forEach(p=>rows.push(['suggested',dISO(p.a.date),p.a.desc,p.a.amt,dISO(p.b.date),p.b.desc,p.b.amt]));R.unA.forEach(x=>rows.push(['unmatched-'+cur.a,dISO(x.date),x.desc,x.amt,'','','']));R.unB.forEach(x=>rows.push(['unmatched-'+cur.b,'','','',dISO(x.date),x.desc,x.amt]));const csv=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='reconciliation.csv';a.click();};
-})();
-
-/* theme toggle (initial theme is set by the inline <head> script to avoid a flash) */
-(function(){
-  var root=document.documentElement;
-  var b=document.getElementById('themeTgl');
-  if(b) b.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('xc-theme',next);}catch(e){}
-  });
-  /* follow the device setting live, but only until the visitor makes their own choice */
-  try{
-    var mq=window.matchMedia('(prefers-color-scheme: light)');
-    var onChange=function(e){ if(!localStorage.getItem('xc-theme')) root.setAttribute('data-theme', e.matches?'light':'dark'); };
-    mq.addEventListener? mq.addEventListener('change',onChange) : mq.addListener(onChange);
-  }catch(e){}
-})();
-
+/* The bank reconciliation tool now lives at /tools/reconciliation (recon/engine.js + recon/recon.js). */
 /* cookie consent banner (init after the banner markup below has parsed) */
 function initCookieBanner(){
   var bar=document.getElementById('cookieBar');
@@ -4043,6 +4082,7 @@ addEventListener('load',observeAll);
   </div>
 </div>
 
+<form name="calc-result" netlify hidden><input name="email"><input name="tool"><input name="marketing_consent"><input name="consent_time"><input name="page"><textarea name="result"></textarea></form>
 <a class="wa-float" href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20my%20tax%20return." target="_blank" rel="noopener" aria-label="Message X Consultants on WhatsApp" data-cta="wa-float"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.9 18L.2 24l6.2-1.6A11.8 11.8 0 1 0 12 .2z"/></svg></a>
 <nav class="m-bar" aria-label="Quick contact"><a href="tel:+447737347412" data-cta="mbar-call">Call</a><a href="https://wa.me/447737347412?text=Hi%20X%20Consultants%2C%20I%20need%20help%20with%20my%20tax%20return." target="_blank" rel="noopener" data-cta="mbar-wa">WhatsApp</a><a href="/contact#book" data-cta="mbar-book">Book</a></nav>
 <div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Cookie consent">

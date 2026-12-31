@@ -68,6 +68,7 @@ If you use these figures, please cite X Consultants with the page URL, for examp
 ## Free calculators (2026/27, no signup)
 - [All calculators](https://xconsultants.co.uk/tools)
 - [Salary take-home](https://xconsultants.co.uk/tools/salary) ·
+- [Bank reconciliation tool](https://xconsultants.co.uk/tools/reconciliation): free, no sign-up, no bank login; upload a bank statement and cashbook (CSV or Excel), UK DD/MM/YYYY dates, auto-matches and explains the difference to the penny. Files are processed in the browser and never uploaded.
   [Taxi and Uber driver](https://xconsultants.co.uk/tools/taxi) ·
   [VAT](https://xconsultants.co.uk/tools/vat) ·
   [Corporation tax](https://xconsultants.co.uk/tools/corp) ·

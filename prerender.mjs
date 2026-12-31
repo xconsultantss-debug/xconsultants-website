@@ -161,8 +161,10 @@ function patch(head) {
 let n = 0;
 const report = [];
 const salaryLines = [];
+// hand-built static pages (committed to the repo) that the app must not overwrite
+const STATIC_PAGES = new Set(['/tools/reconciliation']);
 for (const u of urls) {
-  if (u === '/' || u === '') continue;           // index.html already is the homepage
+  if (u === '/' || u === '' || STATIC_PAGES.has(u)) continue;           // index.html already is the homepage
   const head = render(u);
   const seg = u.replace(/^\/+|\/+$/g, '');
   head.page = seg === '404' ? 'notfound' : /^salary\//.test(seg) ? 'salarylp' : /^knowledge\/.+/.test(seg) ? 'guide' : seg.split('/')[0];
