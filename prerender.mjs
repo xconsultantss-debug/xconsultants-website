@@ -65,7 +65,7 @@ function makeHead() {
 // Containers the app fills with JavaScript. Their HTML is copied into the
 // static page so crawlers that don't run JavaScript (most AI crawlers: GPTBot,
 // ClaudeBot, PerplexityBot...) still read the real answer.
-const BODY_IDS = ['guideBody', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut', 'toolsHero', 'priceTableSvc', 'priceTablePage', 'svcFromVat', 'svcFromBk', 'svcFromSa', 'svcFromAcc', 'svcFromCt', 'svcFromPay', 'svcFromTaxi', 'svcFromForm'];
+const BODY_IDS = ['guideBody', 'toolInfo', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut', 'toolsHero', 'priceTableSvc', 'priceTablePage', 'svcFromVat', 'svcFromBk', 'svcFromSa', 'svcFromAcc', 'svcFromCt', 'svcFromPay', 'svcFromTaxi', 'svcFromForm'];
 function capture(store, id) {
   return new Proxy({}, {
     get(t, k) {
@@ -145,6 +145,14 @@ function patch(head) {
   setMeta('property', 'og:description', head.meta['og:description']);
   setMeta('property', 'og:url', head.meta['og:url']);
   setMeta('property', 'og:type', head.meta['og:type']);
+  setMeta('name', 'twitter:title', head.title);
+  setMeta('name', 'twitter:description', head.meta.description);
+  // the homepage FAQ schema belongs to the homepage only
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, body, c) => {
+    try { const d = JSON.parse(body); if (d['@graph']) { d['@graph'] = d['@graph'].filter(x => x['@type'] !== 'FAQPage'); return a + JSON.stringify(d) + c; } } catch (e) {}
+    return m; });
+  // the no-JavaScript summary is only needed on the homepage; every other route is already static HTML
+  out = out.replace(/<noscript>\s*<section[\s\S]*?<\/noscript>/, '');
   if (head.links.canonical) out = out.replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + esc(head.links.canonical) + '">');
   const ld = Object.entries(head.ld).map(([id, txt]) =>
     '<script type="application/ld+json" id="' + id + '">' + String(txt).replace(/</g, '\\u003c') + '</script>').join('\n');
@@ -157,6 +165,35 @@ function patch(head) {
   /* the source index.html shows the home page without waiting for JS; other routes show only their own page */
   if (head.page && head.page !== 'home') out = out.replace('<section class="page active" data-page="home"', '<section class="page" data-page="home"');
   if (head.page) out = out.replace('<section class="page" data-page="' + head.page + '"', '<section class="page active" data-page="' + head.page + '"');
+  if (head.page && !process.env.KEEP_ALL_PAGES) out = keepOnly(out, head.page);
+  return out;
+}
+
+
+// Each route's HTML keeps ONLY its own page section: other pages' content, the 404 copy and the
+// portal/login screens are removed so crawlers see one page per URL. Moving to another page does a
+// normal page load (see route() in index.html).
+function pageSpan(out, page) {
+  const start = out.indexOf('<section class="page');
+  const re = /<section class="page(?: active)?" data-page="([^"]+)"/g;
+  const spans = [];
+  let m;
+  while ((m = re.exec(out))) {
+    let i = m.index, depth = 0;
+    const tag = /<(\/?)section\b[^>]*>/g; tag.lastIndex = i;
+    let t;
+    while ((t = tag.exec(out))) { depth += t[1] ? -1 : 1; if (depth === 0) { spans.push([m[1], m.index, tag.lastIndex]); break; } }
+    re.lastIndex = tag.lastIndex;
+  }
+  return spans;
+}
+function keepOnly(out, page) {
+  const spans = pageSpan(out, page);
+  for (let k = spans.length - 1; k >= 0; k--) {
+    const [pg, a, b] = spans[k];
+    if (pg === page) continue;
+    out = out.slice(0, a) + '<section class="page" data-page="' + pg + '" hidden></section>' + out.slice(b);
+  }
   return out;
 }
 
@@ -222,6 +259,13 @@ try {
   fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), parts.join(''));
   console.log('llms-full.txt: ' + (parts.length - 1) + ' pages');
 } catch (e) { console.log('llms-full.txt: skipped (' + e.message + ')'); }
+
+// ---- on Netlify, the homepage (index.html) also keeps only its own section. The repo copy stays
+// complete because it is the template every route above is built from.
+if (process.env.NETLIFY === 'true' || process.env.STRIP_HOME) {
+  fs.writeFileSync(path.join(ROOT, 'index.html'), keepOnly(html, 'home'));
+  console.log('index.html: homepage only');
+}
 
 // ---- IndexNow: tell Bing (which feeds ChatGPT search and Copilot), Yandex etc.
 // about every URL on each production deploy. Key file lives in the site root.

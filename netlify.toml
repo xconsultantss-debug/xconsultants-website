@@ -187,6 +187,41 @@
     X-Content-Type-Options = "nosniff"
 
 [[headers]]
+  for = "/bookkeeper-reading"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/accountant-reading"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/accountant-for-landlords"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/vat-returns"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/taxi-driver-accountant"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
   for = "/404"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"

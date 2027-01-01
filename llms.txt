@@ -1,6 +1,6 @@
 # X Consultants
 
-> X Consultants is a UK tax and business consultancy founded in 2026, based in Reading,
+> X Consultants is a UK tax and business consultancy based in Reading,
 > Berkshire. It serves small businesses, sole traders, landlords, contractors and
 > taxi/private-hire drivers across the Thames Valley and remotely across the UK, and
 > publishes free 2026/27 UK tax calculators and in-depth tax guides. Figures on the site
@@ -10,8 +10,10 @@
 Key facts:
 - Name: X Consultants ("Clarity in Numbers. Confidence in Growth.")
 - Type: Tax and business consultancy (accounting service)
-- Founded: 2026, Reading, Berkshire, United Kingdom
-- Author of all guidance: Nouman, ACCA member and founder
+- Based in: Reading, Berkshire, United Kingdom
+- Hours: Monday to Friday, 9:00 to 17:00
+- Phone: +44 7737 347412
+- Founder and author of all guidance: Nouman Habib
 - Serves: Reading, Wokingham, Maidenhead, Bracknell, Slough, Henley-on-Thames, the Thames
   Valley, and remotely across the UK
 - Contact: contact@xconsultants.co.uk
@@ -79,17 +81,26 @@ If you use these figures, please cite X Consultants with the page URL, for examp
 
 ## Services
 - [Services overview](https://xconsultants.co.uk/services): VAT and Making Tax Digital,
-  bookkeeping (Xero, QuickBooks, FreeAgent), year-end accounts, self assessment, corporation
+  bookkeeping (Xero, QuickBooks, Sage), year-end accounts, self assessment, corporation
   tax, payroll and CIS, company formation, taxi and private-hire specialist accounting,
   business advisory. Fixed monthly fees quoted after a free scoping call.
-- [Taxi, Uber and Bolt driver tax returns](https://xconsultants.co.uk/tools/taxi): fixed-fee
-  Self Assessment returns for taxi, private hire and app-based drivers, with both the mileage
-  and actual-cost expense methods checked. The 2025/26 return is due by 31 January 2027.
-- [Self Assessment returns](https://xconsultants.co.uk/tools/sa): £149 + VAT fixed fee per return, no hidden charges, agreed up front,
-  for sole traders, landlords and directors.
+- [Self Assessment tax return](https://xconsultants.co.uk/self-assessment): £149 + VAT (£178.80 total) fixed fee
+  per return: prepared, checked and filed, with payment dates explained.
+  Rental, foreign income, capital gains or crypto: fee confirmed in writing first.
+- [Accountant for taxi and Uber drivers](https://xconsultants.co.uk/taxi-driver-accountant):
+  Self Assessment for taxi, private hire, Uber and Bolt drivers, £149 + VAT (£178.80 total), with mileage and
+  actual vehicle costs compared. The 2025/26 return is due by 31 January 2027.
+- [Accountant in Reading](https://xconsultants.co.uk/accountant-reading): local practice page; areas
+  served, prices and services.
+- [Accountant for landlords](https://xconsultants.co.uk/accountant-for-landlords): landlord tax
+  returns £149 + VAT (£178.80 total), Section 24, MTD, 60-day CGT reporting.
+- [VAT returns](https://xconsultants.co.uk/vat-returns): MTD VAT returns from £99 + VAT per return.
+- [Bookkeeper in Reading](https://xconsultants.co.uk/bookkeeper-reading): from 99p + VAT per transaction.
+- [How much an accountant charges for Self Assessment](https://xconsultants.co.uk/knowledge/self-assessment-accountant-cost):
+  typical UK fees (£150 to £400 + VAT) and published prices compared.
 
 ## Contact
-- [Contact / book a free consultation](https://xconsultants.co.uk/contact) —
+- [Contact / request a free consultation](https://xconsultants.co.uk/contact) —
   contact@xconsultants.co.uk · +44 7737 347412. Reading, Berkshire (serving Reading, Wokingham,
   Bracknell, Maidenhead, Slough and Henley-on-Thames). Mon–Fri 9:00–17:00. Reply within one
   working day.
