@@ -985,6 +985,61 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{-
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.calc-panel,.res-panel,.sa-offer,.g-faq details,.g-src,.g-note,.g-toc,.g-author,.ck-box,.price-wrap,.urdu-box,.q-result,.tool-tab,.legal-tab-wrap,.emb-code,.recon-card,.ans-block,.g-item,.portal-why,.sa-split,.g-early,.tool-banner,.as-chips span,.num-in{background:#13213c!important}:root[data-theme="light"] :is(.card,.calc-panel,.res-panel,.sa-offer,.g-faq details,.g-src,.g-note,.g-toc,.g-author,.ck-box,.price-wrap,.urdu-box,.q-result,.tool-tab,.legal-tab-wrap,.emb-code,.recon-card,.ans-block,.g-item,.portal-why,.sa-split,.g-early,.tool-banner,.as-chips span,.num-in){background:#fff!important}}
 @media (prefers-reduced-transparency:reduce){.card,.calc-panel,.res-panel,.sa-offer,.g-faq details,.g-src,.g-note,.g-toc,.g-author,.ck-box,.price-wrap,.urdu-box,.q-result,.tool-tab,.legal-tab-wrap,.emb-code,.recon-card,.ans-block,.g-item,.portal-why,.sa-split,.g-early,.tool-banner,.as-chips span,.num-in,header,.m-bar,.cookie-bar{background:#13213c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}:root[data-theme="light"] :is(.card,.calc-panel,.res-panel,.sa-offer,.g-faq details,.g-src,.g-note,.g-toc,.g-author,.ck-box,.price-wrap,.urdu-box,.q-result,.tool-tab,.legal-tab-wrap,.emb-code,.recon-card,.ans-block,.g-item,.portal-why,.sa-split,.g-early,.tool-banner,.as-chips span,.num-in,header,.m-bar,.cookie-bar){background:#fff!important}}
 @media print{.card,.calc-panel,.res-panel,.sa-offer,.g-faq details,.g-src,.g-note,.g-toc,.g-author,.ck-box,.price-wrap,.urdu-box,.q-result,.tool-tab,.legal-tab-wrap,.emb-code,.recon-card,.ans-block,.g-item,.portal-why,.sa-split,.g-early,.tool-banner,.as-chips span,.num-in{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}}
+
+/* ================= LIQUID GLASS (floating controls) =================
+   Specular top edge, rim light, inner glow and, in Chromium, real refraction of
+   what sits behind (SVG displacement via backdrop-filter:url(#xcLiquid)). */
+nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar{
+  background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.05) 46%,rgba(255,255,255,.02) 54%,rgba(255,255,255,.08) 100%),rgba(120,170,255,.06)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(190%) brightness(1.05)!important;backdrop-filter:blur(14px) saturate(190%) brightness(1.05)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.14),inset 0 0 14px rgba(255,255,255,.07),0 10px 28px -12px rgba(0,0,0,.55)!important}
+html.lg-ok :is(nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar){backdrop-filter:url(#xcLiquid) blur(10px) saturate(190%) brightness(1.05)!important}
+:root[data-theme="light"] :is(nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar){
+  background:linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,.6) 100%)!important;
+  border-color:rgba(255,255,255,.95)!important;
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -1px 1px rgba(13,32,64,.06),0 10px 28px -14px rgba(13,32,64,.35)!important}
+nav.primary,.theme-tgl,.call-mob,.btn-ghost,.sa-banner,.cf-reset,.res-actions button,.g-chip,.btn-primary{position:relative}
+:root[data-theme="light"] .sa-banner{color:#0B4FA8!important}
+.wa-float{background:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),#1fa855!important;color:#fff!important;border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,70,30,.35),0 14px 30px -10px rgba(31,168,85,.6)!important}
+.wa-float::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(60px 40px at var(--lx,50%) var(--ly,0%),rgba(255,255,255,.35),transparent 70%);opacity:0;transition:opacity .3s}.wa-float:hover::after{opacity:1}
+:root[data-theme="light"] .countdown{color:#9a4f00}
+nav.primary{padding:5px;border-radius:999px}
+nav.primary a{border-radius:999px}
+.wa-float{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),#1fa855!important;border-color:rgba(255,255,255,.35)!important}
+.m-bar a:nth-child(2){background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 52%),#1fa855}
+.m-bar a:nth-child(3){background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 52%),var(--grad)}
+/* glossy liquid primary buttons: brand gradient kept, glass highlight on top */
+.btn-primary{background:linear-gradient(180deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),var(--grad)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,40,120,.35),0 10px 26px -8px rgba(11,114,231,.6)!important}
+.btn:active{transform:scale(.97)}
+/* pointer-following specular highlight on liquid controls */
+:is(nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar,.btn-primary)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120px 60px at var(--lx,50%) var(--ly,0%),rgba(255,255,255,.32),transparent 70%);opacity:0;transition:opacity .3s}
+:is(nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar,.btn-primary):hover::after{opacity:1}
+.cookie-bar::after,.m-bar::after{display:none}
+
+/* ================= SPATIAL UI (depth) ================= */
+.calc-panel,.result-hero,.res-panel,.price-wrap,.sa-offer,.ck-box,.book-panel{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.25),0 14px 32px -14px rgba(0,0,0,.5),0 48px 90px -48px rgba(11,114,231,.45)!important}
+.result-hero{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 55%),linear-gradient(150deg,rgba(65,173,236,.22),rgba(11,114,231,.08))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.35),0 30px 70px -30px rgba(11,114,231,.6)!important}
+html.lg-ok .result-hero{backdrop-filter:url(#xcLiquid) blur(16px) saturate(170%)}
+.card{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s!important;transform-style:preserve-3d}
+.card .icon-chip{transform:translateZ(38px);transition:transform .5s}
+.card h3{transform:translateZ(26px)}
+.card .kicker{transform:translateZ(18px)}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 4px rgba(0,0,0,.25),0 24px 50px -20px rgba(0,0,0,.6),0 60px 110px -50px rgba(11,114,231,.55)!important}
+:root[data-theme="light"] .card:hover{box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(13,32,64,.08),0 24px 50px -22px rgba(13,32,64,.3),0 60px 110px -50px rgba(11,114,231,.35)!important}
+/* edge light that follows the pointer round the card rim */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(260px 160px at var(--mx,50%) var(--my,0%),rgba(140,210,255,.75),transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.card:hover::after{opacity:1}
+.bg-dots{transition:transform .9s cubic-bezier(.2,.8,.2,1);will-change:transform}
+@media (prefers-reduced-motion:reduce),(pointer:coarse){.card .icon-chip,.card h3,.card .kicker{transform:none}.bg-dots{transform:none!important}}
+@media (prefers-reduced-transparency:reduce){:is(nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar){background:#13213c!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media print{:is(nav.primary,.theme-tgl,.call-mob,.btn-ghost,.m-bar,.sa-banner,.cf-reset,.res-actions button,.g-chip:not(.on),.cookie-bar,.btn-primary)::after,.card::after{display:none}}
 </style>
 <!-- Google Analytics 4 (Consent Mode v2) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1PDWGTJYBC"></script>
@@ -1001,6 +1056,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{-
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="xcLiquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <script>if(window.top!==window.self&&!/\/embed$/.test(location.pathname)){try{window.top.location=window.self.location;}catch(e){document.documentElement.style.display='none';}}</script>
 <div class="bg-dots"></div>
 <div id="progress"></div>
@@ -2787,10 +2843,24 @@ document.addEventListener('mousemove',e=>{
     if(c!==t){c.style.transform='';return;}
     const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     c.style.setProperty('--mx',(x*100)+'%');c.style.setProperty('--my',(y*100)+'%');
-    if(c.classList.contains('tilt'))c.style.transform=`perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-3px)`;
+    const k=c.classList.contains('tilt')?7:4.5;
+    c.style.transform=`perspective(1000px) rotateY(${(x-.5)*k}deg) rotateX(${(.5-y)*k}deg) translateY(-6px)`;
   });
 },{passive:true});
-document.addEventListener('mouseleave',()=>document.querySelectorAll('.tilt').forEach(c=>c.style.transform=''),true);
+document.addEventListener('mouseleave',()=>document.querySelectorAll('.tilt,.card').forEach(c=>c.style.transform=''),true);
+/* liquid glass: refraction only where the browser can render it (Chromium), specular follows the pointer */
+(function(){
+  try{const ch=(navigator.userAgentData&&navigator.userAgentData.brands||[]).some(b=>/Chrom/i.test(b.brand));if(ch&&CSS.supports('backdrop-filter','url(#xcLiquid)'))document.documentElement.classList.add('lg-ok');}catch(e){}
+  if(!fine)return;
+  const LG='nav.primary,.theme-tgl,.call-mob,.btn-ghost,.wa-float,.sa-banner,.cf-reset,.res-actions button,.g-chip,.btn-primary';
+  document.addEventListener('pointermove',e=>{
+    const el=e.target.closest&&e.target.closest(LG);
+    if(el){const r=el.getBoundingClientRect();el.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');el.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');}
+  },{passive:true});
+  /* spatial depth: the ambient light drifts a little with the pointer */
+  const bg=document.querySelector('.bg-dots');let raf=0;
+  if(bg)document.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const dx=(e.clientX/innerWidth-.5)*-18,dy=(e.clientY/innerHeight-.5)*-12;bg.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale(1.04)';});},{passive:true});
+})();
 
 /* ================= HERO PARTICLE FIELD ================= */
 (function(){
