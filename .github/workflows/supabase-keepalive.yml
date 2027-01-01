@@ -3,14 +3,14 @@ name: Supabase keep-alive
 # The Supabase free tier pauses a project after ~7 days of inactivity.
 # When it pauses, the hostname stops resolving (NXDOMAIN) and the signup
 # gate, client portal and newsletter all break silently. This pings the
-# database every 3 days so the project never sits idle long enough to pause.
+# database every day so the project never sits idle long enough to pause.
 #
 # No key is stored here: the publishable key is read from the live site at
 # runtime, so it stays correct if the key is ever rotated.
 
 on:
   schedule:
-    - cron: "23 7 */3 * *"
+    - cron: "23 7 * * *"
   workflow_dispatch:
 
 jobs:
