@@ -7,3 +7,4 @@
 /tools/:tool/embed          /index.html                                200
 # Every real page is a pre-rendered .html file (see prerender.mjs), so
 # anything else is a genuine 404: Netlify serves 404.html with status 404.
+/urdu  /contact  301

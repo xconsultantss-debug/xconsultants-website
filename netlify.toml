@@ -180,13 +180,6 @@
     X-Content-Type-Options = "nosniff"
 
 [[headers]]
-  for = "/urdu"
-  [headers.values]
-    X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "frame-ancestors 'self'"
-    X-Content-Type-Options = "nosniff"
-
-[[headers]]
   for = "/404"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
