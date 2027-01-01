@@ -53,3 +53,6 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* copyright year */
+(function(){var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();})();
