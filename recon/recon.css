@@ -250,3 +250,24 @@ a{color:var(--blue)}
 @media(max-width:600px){.rc-hdr .btn-sm{font-size:var(--fs-label);padding-inline:var(--s-2);min-height:44px}.rc-hdr .brand-tag{display:none}}
 .ex-grid>*{min-width:0;overflow-x:auto}
 .ex-grid table{font-size:var(--fs-label)}
+/* ================= LIQUID NAVIGATION =================
+   One indicator per menu that slides and stretches between items: the leading edge moves first
+   and the trailing edge catches up, so it reads as a drop of liquid. Without JS the plain
+   .active background is used; with reduced motion it jumps without animating. */
+.lq-host{position:relative;isolation:isolate}
+.lq-pill{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;
+  border-radius:var(--r-pill);background:color-mix(in srgb,var(--c-blue) 22%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-blue) 45%,transparent);
+  transition:opacity .2s var(--ease)}
+.lq-pill.on{opacity:1}
+.lq-pill.anim{transition:left var(--lq-l,.32s) var(--lq-e),top var(--lq-t,.32s) var(--lq-e),width var(--lq-w,.32s) var(--lq-e),height var(--lq-h,.32s) var(--lq-e),opacity .2s var(--ease),transform .32s var(--lq-e)}
+.lq-host{--lq-e:cubic-bezier(.34,1.32,.5,1)}
+.lq-pill.moving{transform:scaleY(.86)}
+.rc-nav.lq-host a,.rc-nav.lq-host a:hover,.rc-nav.lq-host a[aria-current=page]{background:transparent!important}
+.rc-nav.lq-host a{transition:color .2s var(--ease)}
+.rc-nav.lq-host a.lq-hot,.rc-nav.lq-host a[aria-current=page]{color:var(--txt)!important}
+/* calculator switcher: the indicator is a blue ring that flows between tool cards */
+#toolRail.lq-host .lq-pill{border-radius:var(--r-pill);background:color-mix(in srgb,var(--c-blue) 6%,transparent);box-shadow:inset 0 0 0 2px var(--c-blue);z-index:2}
+#toolRail.lq-host .tool-tab.active{border-color:transparent!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.lq-pill,.lq-pill.anim{transition:none!important;transform:none!important}}
+@media(forced-colors:active){.lq-pill{display:none}.rc-nav.lq-host a[aria-current=page]{outline:2px solid CanvasText}}
