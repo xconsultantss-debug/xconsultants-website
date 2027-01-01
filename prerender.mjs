@@ -65,7 +65,7 @@ function makeHead() {
 // Containers the app fills with JavaScript. Their HTML is copied into the
 // static page so crawlers that don't run JavaScript (most AI crawlers: GPTBot,
 // ClaudeBot, PerplexityBot...) still read the real answer.
-const BODY_IDS = ['guideBody', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut', 'toolsHero'];
+const BODY_IDS = ['guideBody', 'answersBody', 'salaryLpBody', 'calcForm', 'calcOut', 'toolsHero', 'priceTableSvc', 'priceTablePage', 'svcFromVat', 'svcFromBk', 'svcFromSa', 'svcFromAcc', 'svcFromCt', 'svcFromPay', 'svcFromTaxi', 'svcFromForm'];
 function capture(store, id) {
   return new Proxy({}, {
     get(t, k) {
@@ -154,6 +154,8 @@ function patch(head) {
     const re = new RegExp('(<div[^>]*\\sid="' + id + '"[^>]*>)(</div>)');
     out = out.replace(re, (m, a, b) => a + inner + b);
   }
+  /* the source index.html shows the home page without waiting for JS; other routes show only their own page */
+  if (head.page && head.page !== 'home') out = out.replace('<section class="page active" data-page="home"', '<section class="page" data-page="home"');
   if (head.page) out = out.replace('<section class="page" data-page="' + head.page + '"', '<section class="page active" data-page="' + head.page + '"');
   return out;
 }
